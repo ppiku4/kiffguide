@@ -64,7 +64,14 @@ img { display: block; }
 
 .marquee { margin: 48px -24px 0; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .marquee-track { display: flex; gap: 14px; width: max-content; }
+.marquee button { flex: none; padding: 0; border-radius: 12px; transition: transform .25s var(--ease), box-shadow .25s; -webkit-tap-highlight-color: transparent; }
+.marquee button:hover { transform: translateY(-4px); box-shadow: 0 0 0 2px var(--mustard); }
+.marquee button:active { transform: scale(.96); transition-duration: .1s; }
 .marquee img { width: 128px; aspect-ratio: 2/3; object-fit: cover; border-radius: 12px; background: var(--surface); box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.summary { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.summary b { color: var(--text); font-weight: 600; }
+.clear-film { padding: 6px 14px; border-radius: 999px; background: var(--butter); color: var(--on-accent); font-size: .82rem; font-weight: 600; }
+.clear-film:active { transform: scale(.96); }
 
 /* ---------- Language switch (top of page) ---------- */
 .lang { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 16px; z-index: 30; display: inline-flex; padding: 3px; border-radius: 999px;
@@ -132,7 +139,7 @@ select.sec-filter option { background: #261d1a; }
 
 /* ---------- Schedule ---------- */
 main { max-width: 1280px; margin: 0 auto; padding: 28px 20px 120px; min-height: 70vh; }
-.summary { color: var(--text-3); font-size: .88rem; margin-bottom: 18px; }
+.summary { color: var(--text-2); font-size: .9rem; margin-bottom: 18px; }
 .group + .group { margin-top: 56px; }
 .group-h { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; margin-bottom: 6px; }
 .group-sub { color: var(--text-3); font-size: .9rem; margin-bottom: 22px; }
@@ -316,7 +323,7 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
     <div class="stat"><b data-count="venues">0</b><span data-i18n="venues">Venues</span></div>
   </div>
   <p class="notice" role="note" data-i18n="notice"></p>
-  <div class="marquee" aria-hidden="true"><div class="marquee-track"></div></div>
+  <div class="marquee"><div class="marquee-track"></div></div>
 </header>
 
 <nav class="bar" aria-label="Schedule controls">
@@ -403,6 +410,7 @@ const I18N = {
     longDate: d => `${dayName(d)}, ${d} December`, medDate: d => `${dayName(d)}, ${d} Dec`, pillDate: d => `${dayShort(d)} ${d} Dec`,
     shortDate: d => `${dayShort(d)} ${d}`, month: "December",
     matches: (n, q, sec) => `${n} match${n === 1 ? "" : "es"}${q ? ` for “${q}”` : ""}${sec ? ` in ${sec}` : ""}`,
+    filmShows: (n, f) => `${n} screening${n === 1 ? "" : "s"} of <b>${f}</b>`, showAll: "Show all films", seeShows: f => `See screenings of ${f}`,
     nothing: "Nothing found", tryAnother: "Try another title, director or country.",
     pkgTitle: "Short &amp; Documentary programme", dir: "Dir.", screenings: "Screenings", thisShow: "This show", inShorts: " · in shorts programme",
     trailer: "▶ Watch trailer", onKiff: "View on kiff.in ↗", inProgramme: "In this programme", also: "Also screening", synopsis: "Synopsis",
@@ -420,6 +428,7 @@ const I18N = {
     longDate: d => `${dayName(d)}, ${num(d)} ডিসেম্বর`, medDate: d => `${dayName(d)}, ${num(d)} ডিসেম্বর`, pillDate: d => `${dayShort(d)} ${num(d)} ডিসে`,
     shortDate: d => `${dayShort(d)} ${num(d)}`, month: "ডিসেম্বর",
     matches: (n, q, sec) => `${q ? `“${q}”-এর জন্য ` : ""}${num(n)}টি ফল${sec ? ` · ${sec}` : ""}`,
+    filmShows: (n, f) => `<b>${f}</b>-এর ${num(n)}টি প্রদর্শন`, showAll: "সব ছবি দেখুন", seeShows: f => `${f}-এর প্রদর্শন দেখুন`,
     nothing: "কিছু পাওয়া যায়নি", tryAnother: "অন্য কোনো ছবি, পরিচালক বা দেশের নাম লিখে দেখুন।",
     pkgTitle: "স্বল্পদৈর্ঘ্য ও তথ্যচিত্রের অনুষ্ঠান", dir: "পরিচালক:", screenings: "প্রদর্শনী", thisShow: "এই শো", inShorts: " · স্বল্পদৈর্ঘ্যের অনুষ্ঠানে",
     trailer: "▶ ট্রেলার দেখুন", onKiff: "kiff.in-এ দেখুন ↗", inProgramme: "এই অনুষ্ঠানে", also: "অন্য প্রদর্শন", synopsis: "কাহিনিসংক্ষেপ",
@@ -482,11 +491,12 @@ const ICON = {
 };
 
 // ---------- state ----------
-const state = { mode: "date", group: { date: DAYS.find(d => d === new Date().getDate() && new Date().getMonth() === 11 && new Date().getFullYear() === 2026) ?? DAYS[0], venue: VENUES[0] }, q: "", section: "" };
+const state = { mode: "date", group: { date: DAYS.find(d => d === new Date().getDate() && new Date().getMonth() === 11 && new Date().getFullYear() === 2026) ?? DAYS[0], venue: VENUES[0] }, q: "", section: "", film: "" };
 const groupsFor = mode => mode === "date" ? DAYS : VENUES;
 const groupKey = (s, mode = state.mode) => mode === "date" ? s.day : s.venue;
 
 function matches(s) {
+  if (state.film && !filmsOf(s).some(f => f.title === state.film)) return false;
   if (state.section && s.section !== state.section) return false;
   if (!state.q) return true;
   const hay = [s.title, s.venue, s.section, vName(s.venue), secName(s.section), s.note, ...filmsOf(s).flatMap(f => [f.title, f.eng, f.dir, f.country, f.year])].join(" ").toLowerCase();
@@ -541,14 +551,15 @@ function groupHTML(g, list) {
 const main = $("#schedule");
 let lastGroupIndex = 0;
 function render({ animate = true, dir = 0 } = {}) {
-  const filtering = !!(state.q || state.section);
+  const filtering = !!(state.q || state.section || state.film);
   const visible = screenings.filter(matches);
   const groups = groupsFor(state.mode);
   const counts = new Map(groups.map(g => [g, visible.filter(s => groupKey(s) === g).length]));
   renderPills(counts, filtering);
 
   const shown = filtering ? groups.filter(g => counts.get(g)) : [state.group[state.mode]];
-  main.innerHTML = (filtering ? `<p class="summary">${t("matches", visible.length, esc(state.q), esc(secName(state.section)))}</p>` : "") +
+  main.innerHTML = (state.film ? `<p class="summary"><span>${t("filmShows", visible.length, esc(state.film))}</span><button class="clear-film">${t("showAll")}</button></p>`
+    : filtering ? `<p class="summary">${t("matches", visible.length, esc(state.q), esc(secName(state.section)))}</p>` : "") +
     (shown.length ? shown.map(g => groupHTML(g, visible.filter(s => groupKey(s) === g))).join("")
       : `<div class="empty-state"><b>${t("nothing")}</b>${t("tryAnother")}</div>`);
 
@@ -595,21 +606,21 @@ $(".pills").addEventListener("click", e => {
   const g = state.mode === "date" ? +b.dataset.group : b.dataset.group;
   const from = groups.indexOf(state.group[state.mode]), to = groups.indexOf(g);
   // clear filters when a group is chosen, so the pill always does what it says
-  state.q = ""; $(".search input").value = ""; state.section = ""; secSel.value = ""; secSel.parentElement.classList.remove("on");
+  state.q = ""; $(".search input").value = ""; state.section = ""; secSel.value = ""; secSel.parentElement.classList.remove("on"); state.film = "";
   state.group[state.mode] = g;
   render({ dir: Math.sign(to - from) });
   scrollToSchedule();
 });
 
 let qTimer;
-$(".search input").addEventListener("input", e => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = e.target.value.trim(); render({ animate: false }); }, 120); });
+$(".search input").addEventListener("input", e => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = e.target.value.trim(); state.film = ""; render({ animate: false }); }, 120); });
 const secSel = $(".sec-filter");
 const fillSections = () => { // labels in the current language, values stay the English section names
   secSel.length = 1; secSel.options[0].textContent = t("allSections");
   [...new Set(screenings.map(s => s.section))].map(s => [secName(s), s]).sort((a, b) => a[0].localeCompare(b[0], LOC())).forEach(([l, s]) => secSel.add(new Option(l, s)));
   secSel.value = state.section; };
 fillSections();
-secSel.addEventListener("change", () => { state.section = secSel.value; secSel.parentElement.classList.toggle("on", !!state.section); render(); scrollToSchedule(); });
+secSel.addEventListener("change", () => { state.section = secSel.value; state.film = ""; secSel.parentElement.classList.toggle("on", !!state.section); render(); scrollToSchedule(); });
 
 function scrollToSchedule() {
   const top = main.getBoundingClientRect().top + scrollY - $(".bar").offsetHeight - 8;
@@ -719,7 +730,18 @@ addEventListener("keydown", e => {
 const featureFilms = [...new Map(screenings.filter(s => s.kind === "film" && KIFF[s.film.title] && s.film.mins >= 60).map(s => [s.film.title, s.film])).values()];
 const totalFilms = new Set(screenings.flatMap(s => filmsOf(s).map(f => f.title))).size;
 const picks = gsap.utils.shuffle(featureFilms.slice()).slice(0, 22);
-$(".marquee-track").innerHTML = [...picks, ...picks].map(f => `<img src="${esc(KIFF[f.title].thumb)}" alt="" loading="lazy">`).join("");
+const marquee = $(".marquee-track");
+const drawMarquee = () => marquee.innerHTML = [...picks, ...picks].map((f, i) => i < picks.length
+  ? `<button data-film="${esc(f.title)}" aria-label="${esc(t("seeShows", f.title))}"><img src="${esc(KIFF[f.title].thumb)}" alt="" loading="lazy"></button>`
+  : `<button data-film="${esc(f.title)}" tabindex="-1" aria-hidden="true"><img src="${esc(KIFF[f.title].thumb)}" alt="" loading="lazy"></button>`).join(""); // second copy only makes the loop seamless
+drawMarquee();
+function showFilm(title) {
+  Object.assign(state, { film: title, q: "", section: "" });
+  $(".search input").value = ""; secSel.value = ""; secSel.parentElement.classList.remove("on");
+  render(); scrollToSchedule();
+}
+marquee.addEventListener("click", e => { const b = e.target.closest("button[data-film]"); if (b) showFilm(b.dataset.film); });
+main.addEventListener("click", e => { if (e.target.closest(".clear-film")) { state.film = ""; render(); scrollToSchedule(); } });
 const stats = { films: totalFilms, shows: screenings.length, venues: VENUES.length };
 
 const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
@@ -733,7 +755,10 @@ else {
     .from(".stat", { y: 16, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, "<0.1")
     .to(counts, { ...stats, duration: 1.4, ease: "power2.out", onUpdate: writeStats }, "<")
     .from(".marquee", { autoAlpha: 0, y: 30, duration: 1 }, "<0.2");
-  gsap.to(".marquee-track", { xPercent: -50, duration: 90, ease: "none", repeat: -1 });
+  const loop = gsap.to(".marquee-track", { xPercent: -50, duration: 90, ease: "none", repeat: -1 });
+  const mq = $(".marquee");
+  mq.addEventListener("pointerenter", () => loop.pause()); mq.addEventListener("pointerleave", () => loop.resume());
+  mq.addEventListener("focusin", () => loop.pause()); mq.addEventListener("focusout", () => loop.resume());
 }
 
 let visits = 0;
@@ -746,7 +771,7 @@ function applyLang() {
   $(".close").setAttribute("aria-label", t("close"));
   if (visits) $("[data-visits]").textContent = t("visits", visits);
   langBox.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  writeStats(); fillSections();
+  writeStats(); fillSections(); drawMarquee();
 }
 const langBox = $(".lang"), langPill = $(".lang .pill");
 const moveLangPill = instant => { const b = langBox.querySelector('[aria-pressed="true"]');
