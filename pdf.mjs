@@ -10,7 +10,7 @@ const DIR = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(DIR, "kiff32-schedule.pdf");
 const SITE = "https://kiffguide.vercel.app";
 
-const m = fs.readFileSync(path.join(DIR, "index.html"), "utf8").match(/window\.SCHEDULE = (\{[\s\S]*?\});\n/);
+const m = fs.readFileSync(path.join(DIR, "index.html"), "utf8").match(/window\.SCHEDULE = (\{[\s\S]*?\});\r?\n/);
 if (!m) throw new Error("no schedule data in index.html");
 const D = JSON.parse(m[1]);
 const films = D.films, venues = D.venues.map(v => v.name);
@@ -64,7 +64,7 @@ const updated = new Date(D.generatedAt).toLocaleString("en-GB", { timeZone: "Asi
 const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>KIFF 32 Schedule</title><style>
 @page { size: 100mm 178mm; margin: 7mm 6mm 8mm; }  /* 9:16, reads at full width on a phone */
 * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { margin: 0; font: 9.5pt/1.38 "Segoe UI", "DejaVu Sans", Arial, sans-serif; color: #1f1512; }
+body { margin: 0; font: 9.5pt/1.38 "Segoe UI", "DejaVu Sans", Arial, sans-serif; color: #1f1512; font-variant-ligatures: none; }  /* ligatures break copy/search ("o ffi cial") */
 a { color: #c2410c; text-decoration: none; }
 .cover { text-align: center; padding-top: 8mm; }
 .cover h1 { margin: 0; font-size: 20pt; line-height: 1.1; color: #e65747; letter-spacing: -.02em; }

@@ -60,6 +60,9 @@ img { display: block; }
 .hero h1 .line { display: block; overflow: hidden; padding-bottom: .06em; }
 /* gradient lives on the moving span: background-clip:text doesn't reach transformed children */
 .hero h1 .line > span { display: inline-block; text-wrap: balance; background: linear-gradient(180deg, var(--butter) 30%, var(--mustard)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* desktop: always exactly two lines, broken after the city */
+.dbr { display: none; }
+@media (min-width: 641px) { .dbr { display: inline; } .hero h1 { max-width: none; font-size: clamp(2.2rem, 5.2vw, 4.6rem); } .hero h1 .line > span { white-space: nowrap; } }
 .subhead { margin-top: 14px; font-size: clamp(1.1rem, 2.4vw, 1.5rem); font-weight: 700; letter-spacing: .02em; color: var(--coral); }
 .howto { max-width: 52ch; margin: 10px auto 0; font-size: .95rem; line-height: 1.55; color: var(--text-2); }
 .hero .dates { margin-top: 18px; font-size: clamp(1.05rem, 2.2vw, 1.35rem); color: var(--text-2); letter-spacing: -.01em; }
@@ -179,6 +182,9 @@ main { max-width: 1280px; margin: 0 auto; padding: 28px 20px 120px; min-height: 
   .sec-wrap { flex: none; width: 40px; height: 38px; border-radius: 12px; background: rgba(253,248,230,.08); align-items: center; justify-content: center; }
   .sec-wrap svg { display: block; width: 18px; color: var(--text-2); }
   .sec-wrap.on { background: var(--coral); }
+  .dl { flex: none; width: 40px; padding: 0; justify-content: center; }
+  .dl span { display: none; }
+  .dl svg { width: 18px; }
   .sec-wrap.on svg { color: var(--on-accent); }
   .sec-wrap select.sec-filter { position: absolute; inset: 0; width: 100%; max-width: none; opacity: 0; font-size: 16px; }
   .pills { padding: 0 12px 10px; gap: 6px; scroll-padding: 12px; }
@@ -297,15 +303,16 @@ main { max-width: 1280px; margin: 0 auto; padding: 28px 20px 120px; min-height: 
 .map-btn:active, .map:active { transform: scale(.96); }
 .notice { max-width: 640px; margin: 24px auto 0; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--text-2); font-size: .76rem; line-height: 1.5; text-align: center; }
 .notice b { color: var(--text); }
-.cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
-.pdf { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border-radius: 999px; background: var(--mustard); color: var(--on-accent); font-size: .88rem; font-weight: 700; text-decoration: none; transition: transform .1s ease-out, filter .2s; }
-.pdf:hover { filter: brightness(1.06); }
-.pdf:active { transform: scale(.96); }
-.pdf:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
-.tea { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border-radius: 999px; background: var(--coral); color: var(--on-accent); font-size: .88rem; font-weight: 700; text-decoration: none; transition: transform .1s ease-out, filter .2s; }
+.dl { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 12px; background: var(--mustard); color: var(--on-accent); font-size: .84rem; font-weight: 700; text-decoration: none; transition: transform .1s ease-out, filter .2s; }
+.dl svg { width: 15px; }
+.dl:hover { filter: brightness(1.06); }
+.dl:active { transform: scale(.95); }
+.dl:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+footer .tea { margin-bottom: 18px; }
+.tea { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border-radius: 999px; background: var(--mint); color: var(--on-accent); font-size: .88rem; font-weight: 700; text-decoration: none; transition: transform .1s ease-out, filter .2s; }
 .tea:hover { filter: brightness(1.08); }
 .tea:active { transform: scale(.96); }
-.tea:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.tea:focus-visible { outline: 2px solid var(--butter); outline-offset: 3px; }
 .notice a, footer a { color: var(--mint); }
 .notice { border-color: rgba(245,196,107,.22); background: rgba(245,196,107,.06); }
 .visits { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 16px; z-index: 30; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 999px;
@@ -334,7 +341,7 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
 <p class="visits" hidden aria-live="polite">👁 <span data-visits></span></p>
 
 <header class="hero">
-  <h1><span class="line"><span data-i18n="h1">32nd Kolkata International Film Festival</span></span></h1>
+  <h1><span class="line"><span data-i18n="h1">32nd Kolkata<br class="dbr"> International Film Festival</span></span></h1>
   <p class="subhead" data-i18n="subhead">KIFF 32 Schedule</p>
   <p class="howto" data-i18n="howto"></p>
   <p class="dates" data-i18n="dates">16 – 23 December 2026 · Kolkata</p>
@@ -344,10 +351,6 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
     <div class="stat"><b data-count="venues">0</b><span data-i18n="venues">Venues</span></div>
   </div>
   <p class="notice" role="note" data-i18n="notice"></p>
-  <div class="cta">
-    <a class="pdf" href="kiff32-schedule.pdf" download><span aria-hidden="true">⬇</span> <span data-i18n="pdf">Download schedule (PDF)</span></a>
-    <a class="tea" href="https://buymeatea.in/guinsubham" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> <span data-i18n="tea">Buy Me a Cha</span></a>
-  </div>
   <div class="marquee"><div class="marquee-track"></div></div>
 </header>
 
@@ -367,6 +370,9 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>
       <select class="sec-filter"><option value="" data-i18n="allSections">All sections</option></select>
     </label>
+    <a class="dl" href="kiff32-schedule.pdf" download aria-label="Download schedule (PDF)" title="Download schedule (PDF)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M2.5 13.5h11"/></svg><span>PDF</span>
+    </a>
   </div>
   <div class="pills" role="tablist"></div>
 </nav>
@@ -374,6 +380,7 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
 <main id="schedule" aria-live="polite"></main>
 
 <footer>
+  <a class="tea" href="https://buymeatea.in/guinsubham" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> <span data-i18n="tea">Buy Me a Cha</span></a>
   <p data-i18n="foot1"></p>
   <p data-i18n="foot2"></p>
 </footer>
@@ -423,9 +430,9 @@ const SEL_A = '<a href="https://www.kiff.in/official-selection" target="_blank" 
 const SCHED_A = '<a href="https://www.kiff.in/schedule" target="_blank" rel="noopener">kiff.in/schedule</a>';
 const I18N = {
   en: {
-    h1: "32nd Kolkata International Film Festival", subhead: "KIFF 32 Schedule", howto: "Every screening in one place. Switch between <b>Date</b> and <b>Venue</b>, search by film, director or country, and tap any card or poster for its synopsis, all show times and a map.", tea: "Buy Me a Cha", pdf: "Download schedule (PDF)", dates: "16 – 23 December 2026 · Kolkata",
+    h1: "32nd Kolkata<br class=\"dbr\"> International Film Festival", subhead: "KIFF 32 Schedule", howto: "Every screening in one place. Switch between <b>Date</b> and <b>Venue</b>, search by film, director or country, and tap any card or poster for its synopsis, all show times and a map.", tea: "Buy Me a Cha", pdf: "Download schedule (PDF)", dates: "16 – 23 December 2026 · Kolkata",
     films: "Films", shows: "Screenings", venues: "Venues", brand: "KIFF <em>32</em> Schedule", byDate: "Date", byVenue: "Venue",
-    search: "Search films, directors, countries", searchShort: "Search films…", filter: "Filter by section", allSections: "All sections",
+    search: "Search films, directors, countries", searchShort: "Search…", filter: "Filter by section", allSections: "All sections",
     notice: u => `<b>Unofficial guide.</b> Data from ${KIFF_A}, refreshed daily · Made with AI agents · Updated ${u}`,
     foot1: u => `All data fetched from the official KIFF website, ${SCHED_A} and ${SEL_A}. Updates daily · last updated ${u}.`,
     foot2: "Unofficial page, made with the help of AI agents. Not affiliated with the festival. Spellings of some names corrected against IMDb and Wikipedia.",
@@ -441,7 +448,7 @@ const I18N = {
     map: "Map", onMaps: v => `${v} on Google Maps`, poster: t => `Poster for ${t}`, visits: n => `${n} visit${n === 1 ? "" : "s"}`, close: "Close",
   },
   bn: {
-    h1: "৩২তম কলকাতা আন্তর্জাতিক চলচ্চিত্র উৎসব", subhead: "KIFF ৩২ সূচি", howto: "সব প্রদর্শন এক জায়গায়। <b>তারিখ</b> বা <b>প্রেক্ষাগৃহ</b> ধরে দেখুন, ছবি, পরিচালক বা দেশের নাম দিয়ে খুঁজুন, আর যেকোনো কার্ড বা পোস্টারে ট্যাপ করে কাহিনিসংক্ষেপ, সব শো-এর সময় ও ম্যাপ দেখুন।", tea: "এক কাপ চা খাওয়ান", pdf: "সূচি ডাউনলোড (PDF)", dates: "১৬ – ২৩ ডিসেম্বর ২০২৬ · কলকাতা",
+    h1: "৩২তম কলকাতা<br class=\"dbr\"> আন্তর্জাতিক চলচ্চিত্র উৎসব", subhead: "KIFF ৩২ সূচি", howto: "সব প্রদর্শন এক জায়গায়। <b>তারিখ</b> বা <b>প্রেক্ষাগৃহ</b> ধরে দেখুন, ছবি, পরিচালক বা দেশের নাম দিয়ে খুঁজুন, আর যেকোনো কার্ড বা পোস্টারে ট্যাপ করে কাহিনিসংক্ষেপ, সব শো-এর সময় ও ম্যাপ দেখুন।", tea: "এক কাপ চা খাওয়ান", pdf: "সূচি ডাউনলোড (PDF)", dates: "১৬ – ২৩ ডিসেম্বর ২০২৬ · কলকাতা",
     films: "ছবি", shows: "প্রদর্শন", venues: "প্রেক্ষাগৃহ", brand: "KIFF <em>৩২</em> সূচি", byDate: "তারিখ", byVenue: "প্রেক্ষাগৃহ",
     search: "ছবি, পরিচালক, দেশ খুঁজুন", searchShort: "খুঁজুন…", filter: "বিভাগ অনুযায়ী দেখুন", allSections: "সব বিভাগ",
     notice: u => `<b>অনানুষ্ঠানিক গাইড।</b> তথ্য ${KIFF_A} থেকে, প্রতিদিন আপডেট · এআই এজেন্টের সাহায্যে তৈরি · শেষ আপডেট ${u}`,
@@ -818,6 +825,7 @@ function applyLang() {
   document.querySelectorAll("[data-i18n]").forEach(el => el.innerHTML = t(el.dataset.i18n, updated()));
   $(".search input").placeholder = t(matchMedia("(max-width: 640px)").matches ? "searchShort" : "search");
   $(".close").setAttribute("aria-label", t("close"));
+  $(".dl").setAttribute("aria-label", t("pdf")); $(".dl").title = t("pdf");
   if (visits) $("[data-visits]").textContent = t("visits", visits);
   langBox.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   writeStats(); fillSections(); drawMarquee();
