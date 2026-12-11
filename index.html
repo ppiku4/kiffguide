@@ -289,6 +289,10 @@ main { max-width: 1280px; margin: 0 auto; padding: 28px 20px 120px; min-height: 
 .map-btn:active, .map:active { transform: scale(.96); }
 .notice { max-width: 640px; margin: 24px auto 0; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--text-2); font-size: .76rem; line-height: 1.5; text-align: center; }
 .notice b { color: var(--text); }
+.tea { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; min-height: 40px; padding: 0 18px; border-radius: 999px; background: var(--coral); color: var(--on-accent); font-size: .88rem; font-weight: 700; text-decoration: none; transition: transform .1s ease-out, filter .2s; }
+.tea:hover { filter: brightness(1.08); }
+.tea:active { transform: scale(.96); }
+.tea:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
 .notice a, footer a { color: var(--mint); }
 .notice { border-color: rgba(245,196,107,.22); background: rgba(245,196,107,.06); }
 .visits { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 16px; z-index: 30; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 999px;
@@ -318,7 +322,7 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
 
 <header class="hero">
   <p class="eyebrow" data-i18n="eyebrow">32nd Kolkata International Film Festival</p>
-  <h1><span class="line"><span data-i18n="h1a">Eight days.</span></span><span class="line"><span data-i18n="h1b">Endless stories.</span></span></h1>
+  <h1><span class="line"><span data-i18n="h1a">Eight days</span></span><span class="line"><span data-i18n="h1b">Endless stories</span></span></h1>
   <p class="dates" data-i18n="dates">16 – 23 December 2026 · Kolkata</p>
   <div class="stats">
     <div class="stat"><b data-count="films">0</b><span data-i18n="films">Films</span></div>
@@ -326,6 +330,7 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
     <div class="stat"><b data-count="venues">0</b><span data-i18n="venues">Venues</span></div>
   </div>
   <p class="notice" role="note" data-i18n="notice"></p>
+  <a class="tea" href="https://buymeatea.in/guinsubham" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> <span data-i18n="tea">Buy Me a Cha</span></a>
   <div class="marquee"><div class="marquee-track"></div></div>
 </header>
 
@@ -401,7 +406,7 @@ const SEL_A = '<a href="https://www.kiff.in/official-selection" target="_blank" 
 const SCHED_A = '<a href="https://www.kiff.in/schedule" target="_blank" rel="noopener">kiff.in/schedule</a>';
 const I18N = {
   en: {
-    eyebrow: "32nd Kolkata International Film Festival", h1a: "Eight days", h1b: "Endless stories", dates: "16 – 23 December 2026 · Kolkata",
+    eyebrow: "32nd Kolkata International Film Festival", h1a: "Eight days", h1b: "Endless stories", tea: "Buy Me a Cha", dates: "16 – 23 December 2026 · Kolkata",
     films: "Films", shows: "Screenings", venues: "Venues", brand: "KIFF <em>32</em> Schedule", byDate: "Date", byVenue: "Venue",
     search: "Search films, directors, countries", searchShort: "Search films…", filter: "Filter by section", allSections: "All sections",
     notice: u => `<b>Unofficial guide.</b> Data from ${KIFF_A}, refreshed daily · Made with AI agents · Updated ${u}`,
@@ -419,7 +424,7 @@ const I18N = {
     map: "Map", onMaps: v => `${v} on Google Maps`, poster: t => `Poster for ${t}`, visits: n => `${n} visit${n === 1 ? "" : "s"}`, close: "Close",
   },
   bn: {
-    eyebrow: "৩২তম কলকাতা আন্তর্জাতিক চলচ্চিত্র উৎসব", h1a: "আট দিন", h1b: "অফুরন্ত গল্প", dates: "১৬ – ২৩ ডিসেম্বর ২০২৬ · কলকাতা",
+    eyebrow: "৩২তম কলকাতা আন্তর্জাতিক চলচ্চিত্র উৎসব", h1a: "আট দিন", h1b: "অফুরন্ত গল্প", tea: "এক কাপ চা খাওয়ান", dates: "১৬ – ২৩ ডিসেম্বর ২০২৬ · কলকাতা",
     films: "ছবি", shows: "প্রদর্শন", venues: "প্রেক্ষাগৃহ", brand: "KIFF <em>৩২</em> সূচি", byDate: "তারিখ", byVenue: "প্রেক্ষাগৃহ",
     search: "ছবি, পরিচালক, দেশ খুঁজুন", searchShort: "খুঁজুন…", filter: "বিভাগ অনুযায়ী দেখুন", allSections: "সব বিভাগ",
     notice: u => `<b>অনানুষ্ঠানিক গাইড।</b> তথ্য ${KIFF_A} থেকে, প্রতিদিন আপডেট · এআই এজেন্টের সাহায্যে তৈরি · শেষ আপডেট ${u}`,
