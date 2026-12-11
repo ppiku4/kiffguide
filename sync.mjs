@@ -1,0 +1,173 @@
+// Rebuilds the schedule inside index.html from the official KIFF website (kiff.in).
+// Run daily:  node sync.mjs        (exits non-zero and leaves index.html untouched on any problem)
+import fs from "node:fs";
+
+const YEAR = 2026;
+const BASE = "https://www.kiff.in";
+const PAGE = new URL("./index.html", import.meta.url);
+
+// ---------- corrections: spellings checked against IMDb / Wikipedia (Dec 2026) ----------
+const DIRECTOR_FIX = {
+  "Shōhei Imammura": "Shōhei Imamura",
+  "Javier Ambrossi, Javier Ambrossi": "Javier Calvo, Javier Ambrossi",
+  "Tom Moore, Ross Stewart": "Tomm Moore, Ross Stewart",
+  "Lance Dally": "Lance Daly",
+  "Felix de Girvy": "Félix de Givry",
+  "Rodrigo Pla": "Rodrigo Plá",
+  "Ruthy": "Ruthy Pribar",
+  "JATLA SIDDARTHA, LOVE AND SHUKLA": "Jatla Siddartha", // "Love and Shukla" is his earlier film, not a co-director
+  "Yash Raj Chopra": "Yash Chopra",
+  "John Abrahams": "John Abraham",
+  "HAMAGUCHI Ryusuke": "Ryusuke Hamaguchi",
+  "Andreï ZVIAGUINTSEV": "Andrey Zvyagintsev",
+  "Pawel PAWLIKOWSKI": "Paweł Pawlikowski",
+};
+const TITLE_FIX = { "Bhavagad Geeta": "Bhagavad Geeta", "The Curious Little Rabit": "The Curious Little Rabbit", "FInding Their Voice": "Finding Their Voice" };
+const SWAPPED = new Set(["Dreams for Whom", "The Initiation"]); // site has original and English titles the wrong way round
+const YEAR_FIX = { "Bhavagad Geeta": 1993 }; // site says 1933; G. V. Iyer's Bhagavad Gita is 1993 (Wikipedia)
+const CATEGORY_FIX = { "Alexzander Cluge": "Alexander Kluge", "Janesh Mukherjee": "Gyanesh Mukherjee", "50 Year's of Rocky: A Restored Glory": "50 Years of Rocky: A Restored Glory", "Competition on Indian Language's Films": "Competition on Indian Language Films" };
+const EVENT_FIX = { "Fous Ireland": "Focus Ireland", "Utam Kumar at 100": "Uttam Kumar at 100", "opinoins": "opinions" };
+const SECTION_PREFIX = { "Focus: Ireland": "Focus Ireland: ", "Centenary Tribute": "Centenary Tribute: ", "Special Tribute": "Special Tribute: ", "Short & Documentary": "" };
+// Speaker details for talks, from the official KIFF programme PDF (the website lists none). Key: venue|date|time
+const EVENT_NOTES = {
+  "Sisir Mancha|2026-12-17|3:00 PM": "Speaker: Anupam Kher · Introduced by Prosenjit Chatterjee",
+  "Sisir Mancha|2026-12-18|3:00 PM": "Delegation from Ireland · Speaker: Swapan Mallick · Moderator: Ashoke Viswanathan",
+  "Sisir Mancha|2026-12-19|3:00 PM": "Speakers: Dr. Swapan Dasgupta, Ashutosh Gowariker, Mithun Chakraborty, Prosenjit Chatterjee · Moderator: Dr. Swarup Prasad",
+  "Sisir Mancha|2026-12-20|3:00 PM": "Speakers: Swapan Mallick, Atanu Ghosh, Prosenjit Chatterjee, Ratnottama Sengupta · Moderator: Shiladitya Sen",
+  "Nandan-III|2026-12-21|2:00 PM": "Speakers: Cecilia Cenciarelli, Shivendra Singh Dungarpur, Shandilya Banerjee · Moderator: Malavika Banerjee",
+  "Sisir Mancha|2026-12-21|3:00 PM": "Conversation with Michał Kwieciński · Panel: S V Raman, Sekhar Das, Amaresh Chakraborty, Delegation from Poland",
+  "Nandan-III|2026-12-22|2:00 PM": "Panel: FIPRESCI Jury Members, Sekhar Das, Swapan Mallick",
+  "Sisir Mancha|2026-12-22|3:00 PM": "Conducted by Ratnottama Sengupta & Kaushik Ganguly",
+};
+// Venues in display order, with the Google Maps search each one opens.
+const VENUES = [
+  ["Nandan-I", "Nandan, 1/1 AJC Bose Road, Kolkata"],
+  ["Nandan-II", "Nandan, 1/1 AJC Bose Road, Kolkata"],
+  ["Nandan-III", "Nandan, 1/1 AJC Bose Road, Kolkata"],
+  ["Rabindra Sadan", "Rabindra Sadan, Kolkata"],
+  ["Sisir Mancha", "Sisir Mancha, Kolkata"],
+  ["Mohar Kunja", "Mohor Kunja, Kolkata"],
+  ["Radha Studio", "Radha Studio, Kolkata"],
+  ["New Empire", "New Empire Cinema, Kolkata"],
+  ["Nazrul Tirtha I", "Nazrul Tirtha, New Town, Kolkata"],
+  ["Nazrul Tirtha II", "Nazrul Tirtha, New Town, Kolkata"],
+  ["Rabindra Okakura Bhavan", "Rabindra Okakura Bhavan, Salt Lake, Kolkata"],
+  ["PVR Diamond Plaza", "PVR Diamond Plaza, Jessore Road, Kolkata"],
+  ["PVR Mani Square", "PVR Mani Square Mall, Kolkata"],
+  ["Inox South City", "INOX South City Mall, Kolkata"],
+  ["Inox Quest Mall", "INOX Quest Mall, Kolkata"],
+];
+const VENUE_NAME = { "Nazrul Tirtha - II": "Nazrul Tirtha II", "PVR (Mani Square)": "PVR Mani Square", "PVR Cinema (Diamond Plaza)": "PVR Diamond Plaza", "Inox (Quest Mall)": "Inox Quest Mall", "Inox (South City)": "Inox South City" };
+
+// ---------- helpers ----------
+const clean = s => String(s ?? "").replace(/\s+/g, " ").trim();
+const isCaps = s => /[A-Z]/.test(s) && !/[a-zà-ÿ]/.test(s);
+const titleCase = s => s.toLowerCase().replace(/(^|[\s(\-–—:"'])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+const punct = s => clean(s).replace(/\s*—\s*/g, " — ").replace(/\s+:/g, ":").replace(/\.$/, "");
+// original-language titles: keep the site's casing, but fix ALL-CAPS words and a lowercase first letter
+const tidy = s => { s = punct(s).split(" ").map(w => isCaps(w) && w.length > 1 ? titleCase(w) : w).join(" "); return s[0].toUpperCase() + s.slice(1); };
+// English titles: standard title case ("The cave" -> "The Cave", "My Mother is a Liar" -> "My Mother Is a Liar")
+const SMALL = new Set("a an and as at but by for from in into nor of on or the to vs".split(" "));
+const engCase = s => punct(s).replace(/[\p{L}\p{N}'’]+/gu, (w, i, all) => {
+  const lw = w.toLowerCase(), first = i === 0 || /([:—(]|\s-)\s*$/.test(all.slice(0, i));
+  if (!first && SMALL.has(lw)) return lw;
+  return w === lw || isCaps(w) ? lw[0].toUpperCase() + lw.slice(1) : w;
+});
+const tidyName = s => clean(s).split(" ").map(w => isCaps(w) && w.length > 2 ? titleCase(w) : w).join(" ");
+const dedupe = s => [...new Set(s.split(/\s*,\s*/))].join(", ");
+const to24 = t => { let [, h, m, ap] = t.match(/(\d+):(\d+)\s*(AM|PM)/i); h = +h % 12 + (/pm/i.test(ap) ? 12 : 0); return `${String(h).padStart(2, "0")}:${m}`; };
+const get = async (path, tries = 3) => {
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetch(BASE + path, { headers: { "User-Agent": "Mozilla/5.0 (KIFF schedule sync)" }, signal: AbortSignal.timeout(30000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return await r.json();
+    } catch (e) { if (i >= tries) throw new Error(`${path}: ${e.message}`); await new Promise(r => setTimeout(r, 2000 * i)); }
+  }
+};
+
+// ---------- fetch ----------
+const [sched, sel] = await Promise.all([get(`/api/public/schedule?year=${YEAR}`), get("/api/public/official-selection")]);
+if (!Array.isArray(sched) || sched.length < 100) throw new Error(`schedule looks wrong: ${sched?.length} rows`);
+const selById = new Map(sel.films.map(f => [String(f.id), f]));
+const parentOf = new Map(sel.categories.map(c => [clean(c.name), clean(c.parent_name)]));
+
+const ids = [...new Set(sched.flatMap(x => x.films.map(f => String(f.movie_id))))];
+const details = new Map();
+for (let i = 0; i < ids.length; i += 4) // 4 at a time: polite to the festival server
+  await Promise.all(ids.slice(i, i + 4).map(async id => details.set(id, (await get(`/api/public/movie/${id}`)).movie ?? {})));
+
+// ---------- build ----------
+const films = {};
+for (const x of sched) for (const f of x.films) {
+  const id = String(f.movie_id);
+  if (films[id]) continue;
+  let org = clean(f.org_title), eng = clean(f.title);
+  if (SWAPPED.has(org)) [org, eng] = [eng, org];
+  const rawOrg = org;
+  const english = org.toLowerCase() === eng.toLowerCase();
+  org = TITLE_FIX[org] ?? org; eng = TITLE_FIX[eng] ?? eng;
+  const both = english && org.match(/^(.+?)\s*\((.+)\)$/); // "NATI (The female actor)" in both fields
+  if (both) [org, eng] = [both[1], both[2]];
+  org = english && !both ? engCase(org) : tidy(org); eng = engCase(eng);
+  const paren = eng.match(/^(.+?)\s*\((.+)\)$/); // "Gaangshalik (River Bird)" -> "River Bird"
+  if (paren && paren[1].toLowerCase() === org.toLowerCase()) eng = paren[2];
+  const orgParen = org.match(/^(.+?)\s*\((.+)\)$/);
+  if (orgParen && orgParen[2].toLowerCase() === eng.toLowerCase()) org = orgParen[1];
+  if (eng.toLowerCase() === org.toLowerCase()) eng = "";
+  const dir = DIRECTOR_FIX[clean(f.director)] ?? tidyName(dedupe(clean(f.director)));
+  const s = selById.get(id) || {}, m = details.get(id) || {};
+  films[id] = {
+    id: +id, title: org, eng, dir,
+    year: YEAR_FIX[rawOrg] ?? (+f.prod_year || null),
+    country: clean(f.country).replace("United States of America (USA)", "USA"),
+    mins: +f.film_length ? Math.round(+f.film_length) : null,
+    poster: s.film_poster ? `${BASE}/uploads/film_poster/${s.film_poster}` : "",
+    thumb: s.poster_url ? BASE + s.poster_url : "",
+    synopsis: clean(m.synopsis),
+    trailer: (m.trailer_link || "").trim().split(/\s+/)[0].match(/^https?:\/\/\S+$/)?.[0] ?? "", // URL only: some entries have notes pasted after it
+  };
+}
+const titles = Object.values(films).map(f => f.title);
+const dupTitles = titles.filter((t, i) => titles.indexOf(t) !== i);
+if (dupTitles.length) throw new Error("two films share a title (page looks films up by title): " + dupTitles.join(", "));
+
+const sectionOf = cat => {
+  const name = CATEGORY_FIX[clean(cat)] ?? clean(cat), parent = parentOf.get(clean(cat)) || "";
+  return parent in SECTION_PREFIX ? SECTION_PREFIX[parent] + name : parent ? `${parent}: ${name}` : name;
+};
+const fixEvent = t => Object.entries(EVENT_FIX).reduce((s, [a, b]) => s.replace(a, b), clean(t));
+
+const order = new Map(VENUES.map(([v], i) => [v, i]));
+const rows = sched.filter(x => x.status == 1 && x.del == 0)
+  .map(x => ({ x, venue: VENUE_NAME[x.venue_name] ?? clean(x.venue_name), time: to24(x.start_time) }))
+  .sort((a, b) => a.x.date.localeCompare(b.x.date) || a.time.localeCompare(b.time) || (order.get(a.venue) ?? 99) - (order.get(b.venue) ?? 99));
+const screenings = rows.map(({ x, venue, time }, id) => {
+  const s = { id, venue, day: +x.date.slice(8, 10), time };
+  if (x.films.length) {
+    s.section = sectionOf(x.films[0].category);
+    s.filmIds = x.films.map(f => +f.movie_id);
+    s.kind = x.films.length > 1 ? "package" : "film";
+    s.title = s.kind === "film" ? films[x.films[0].movie_id].title : s.section;
+  } else {
+    const e = x.events[0] || {};
+    s.kind = "event"; s.title = fixEvent(e.title); s.section = clean(e.type_label) || "Event";
+    s.note = EVENT_NOTES[`${x.venue_name}|${x.date}|${x.start_time}`] ?? (clean(e.description) === s.section ? "" : clean(e.description));
+  }
+  return s;
+});
+const venueList = [...new Set(screenings.map(s => s.venue))].sort((a, b) => (order.get(a) ?? 99) - (order.get(b) ?? 99));
+const venues = venueList.map(v => ({ name: v, maps: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((VENUES.find(([n]) => n === v)?.[1]) ?? v + ", Kolkata") }));
+
+const data = { generatedAt: new Date().toISOString(), source: `${BASE}/schedule`, venues, films, screenings };
+
+// ---------- write ----------
+const html = fs.readFileSync(PAGE, "utf8");
+const re = /(<script id="data">)[\s\S]*?(<\/script>)/;
+if (!re.test(html)) throw new Error('index.html has no <script id="data"> block');
+const json = JSON.stringify(data).replace(/</g, "\\u003c"); // can't close the script tag early
+const out = html.replace(re, (m, a, b) => `${a}\nwindow.SCHEDULE = ${json};\n${b}`);
+const TMP = new URL("./index.html.tmp", import.meta.url);
+fs.writeFileSync(TMP, out);
+fs.renameSync(TMP, PAGE); // atomic: never leaves a half-written page
+console.log(`${new Date().toLocaleString()}  synced ${screenings.length} screenings, ${Object.keys(films).length} films, ${venues.length} venues`);
