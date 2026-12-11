@@ -155,7 +155,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 28px 20px 120px; min-height: 
   .stats { gap: 28px; margin-top: 24px; }
   .stat b { font-size: 1.75rem; }
   .stat span { font-size: .7rem; }
-  .notice { margin-top: 22px; padding: 12px 14px; font-size: .8rem; border-radius: 14px; }
+  .notice { margin-top: 18px; padding: 7px 12px; font-size: .72rem; border-radius: 10px; }
   .marquee { margin: 28px -18px 0; }
   .marquee-track { gap: 10px; }
   .marquee img { width: 88px; border-radius: 10px; }
@@ -287,11 +287,12 @@ main { max-width: 1280px; margin: 0 auto; padding: 28px 20px 120px; min-height: 
 .map-btn { display: inline-flex; align-items: center; gap: 5px; margin-left: 12px; padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,.08); color: var(--text); font-size: .8rem; font-weight: 600; text-decoration: none; vertical-align: 1px; }
 .map-btn:hover { background: var(--mint); color: var(--on-accent); }
 .map-btn:active, .map:active { transform: scale(.96); }
-.notice { max-width: 760px; margin: 28px auto 0; padding: 14px 18px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--text-2); font-size: .86rem; line-height: 1.55; text-align: left; }
+.notice { max-width: 640px; margin: 24px auto 0; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--text-2); font-size: .76rem; line-height: 1.5; text-align: center; }
 .notice b { color: var(--text); }
 .notice a, footer a { color: var(--mint); }
 .notice { border-color: rgba(245,196,107,.22); background: rgba(245,196,107,.06); }
-.visits { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--text-2); font-variant-numeric: tabular-nums; }
+.visits { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 16px; z-index: 30; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 999px;
+  background: rgba(253,248,230,.08); border: 1px solid var(--line); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: var(--text-2); font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .visits[hidden] { display: none; }
 footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0 20px 48px; }
 
@@ -312,6 +313,8 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
   <button data-lang="en" aria-pressed="true" lang="en">English</button>
   <button data-lang="bn" aria-pressed="false" lang="bn">বাংলা</button>
 </div>
+
+<p class="visits" hidden aria-live="polite">👁 <span data-visits></span></p>
 
 <header class="hero">
   <p class="eyebrow" data-i18n="eyebrow">32nd Kolkata International Film Festival</p>
@@ -351,7 +354,6 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
 <footer>
   <p data-i18n="foot1"></p>
   <p data-i18n="foot2"></p>
-  <p class="visits" hidden>👁 <span data-visits></span></p>
 </footer>
 
 <div class="scrim"></div>
@@ -402,7 +404,7 @@ const I18N = {
     eyebrow: "32nd Kolkata International Film Festival", h1a: "Eight days.", h1b: "Endless stories.", dates: "16 – 23 December 2026 · Kolkata",
     films: "Films", shows: "Screenings", venues: "Venues", brand: "KIFF <em>32</em> Schedule", byDate: "Date", byVenue: "Venue",
     search: "Search films, directors, countries", searchShort: "Search films…", filter: "Filter by section", allSections: "All sections",
-    notice: u => `<b>Unofficial guide.</b> All schedule details, posters and synopses are fetched from the official festival website, ${KIFF_A}. This page was made with the help of AI agents and updates daily from kiff.in. <b>Last updated ${u}.</b> Always check kiff.in before you travel to a show.`,
+    notice: u => `<b>Unofficial guide.</b> Data from ${KIFF_A}, refreshed daily · Made with AI agents · Updated ${u}`,
     foot1: u => `All data fetched from the official KIFF website, ${SCHED_A} and ${SEL_A}. Updates daily · last updated ${u}.`,
     foot2: "Unofficial page, made with the help of AI agents. Not affiliated with the festival. Spellings of some names corrected against IMDb and Wikipedia.",
     programmes: n => `${n} ${n === 1 ? "programme" : "programmes"}`, nVenues: n => `${n} venue${n > 1 ? "s" : ""}`, nDays: n => `${n} day${n > 1 ? "s" : ""}`,
@@ -420,7 +422,7 @@ const I18N = {
     eyebrow: "৩২তম কলকাতা আন্তর্জাতিক চলচ্চিত্র উৎসব", h1a: "আট দিন।", h1b: "অফুরন্ত গল্প।", dates: "১৬ – ২৩ ডিসেম্বর ২০২৬ · কলকাতা",
     films: "ছবি", shows: "প্রদর্শন", venues: "প্রেক্ষাগৃহ", brand: "KIFF <em>৩২</em> সূচি", byDate: "তারিখ", byVenue: "প্রেক্ষাগৃহ",
     search: "ছবি, পরিচালক, দেশ খুঁজুন", searchShort: "খুঁজুন…", filter: "বিভাগ অনুযায়ী দেখুন", allSections: "সব বিভাগ",
-    notice: u => `<b>অনানুষ্ঠানিক গাইড।</b> সূচি, পোস্টার ও কাহিনিসংক্ষেপ — সব তথ্য উৎসবের অফিসিয়াল ওয়েবসাইট ${KIFF_A} থেকে নেওয়া। এই পেজটি এআই এজেন্টের সাহায্যে তৈরি এবং প্রতিদিন kiff.in থেকে আপডেট হয়। <b>শেষ আপডেট: ${u}।</b> শো দেখতে যাওয়ার আগে kiff.in-এ মিলিয়ে নিন।`,
+    notice: u => `<b>অনানুষ্ঠানিক গাইড।</b> তথ্য ${KIFF_A} থেকে, প্রতিদিন আপডেট · এআই এজেন্টের সাহায্যে তৈরি · শেষ আপডেট ${u}`,
     foot1: u => `সব তথ্য KIFF-এর অফিসিয়াল ওয়েবসাইট ${SCHED_A} ও ${SEL_A} থেকে নেওয়া। প্রতিদিন আপডেট হয় · শেষ আপডেট: ${u}।`,
     foot2: "অনানুষ্ঠানিক পেজ, এআই এজেন্টের সাহায্যে তৈরি। উৎসব কর্তৃপক্ষের সঙ্গে যুক্ত নয়। কিছু নামের বানান IMDb ও উইকিপিডিয়া মিলিয়ে সংশোধিত।",
     programmes: n => `${num(n)}টি অনুষ্ঠান`, nVenues: n => `${num(n)}টি প্রেক্ষাগৃহ`, nDays: n => `${num(n)} দিন`,
