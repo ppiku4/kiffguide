@@ -1,10 +1,14 @@
 // Rebuilds the schedule inside index.html from the official KIFF website (kiff.in).
 // Run daily:  node sync.mjs        (exits non-zero and leaves index.html untouched on any problem)
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 
 const YEAR = 2026;
 const BASE = "https://www.kiff.in";
 const PAGE = new URL("./index.html", import.meta.url);
+// Bengali synopses, keyed by film id; used only while the English text still matches (en = sha1 prefix of it)
+const BN = JSON.parse(fs.readFileSync(new URL("./synopses-bn.json", import.meta.url), "utf8"));
+const sha = t => createHash("sha1").update(t).digest("hex").slice(0, 12);
 
 // ---------- corrections: spellings checked against IMDb / Wikipedia (Dec 2026) ----------
 const DIRECTOR_FIX = {
@@ -126,6 +130,7 @@ for (const x of sched) for (const f of x.films) {
     poster: s.film_poster ? `${BASE}/uploads/film_poster/${s.film_poster}` : "",
     thumb: s.poster_url ? BASE + s.poster_url : "",
     synopsis: clean(m.synopsis),
+    synopsis_bn: BN[id] && m.synopsis && BN[id].en === sha(clean(m.synopsis)) ? BN[id].bn : "",
     trailer: (m.trailer_link || "").trim().split(/\s+/)[0].match(/^https?:\/\/\S+$/)?.[0] ?? "", // URL only: some entries have notes pasted after it
   };
 }
