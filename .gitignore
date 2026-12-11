@@ -1,2 +1,6 @@
 index.html.tmp
 node_modules/
+.vercel
+
+.vercel
+.env*
