@@ -1,0 +1,16 @@
+# KIFF 32 Schedule
+
+> Unofficial, fan-made schedule for the 32nd Kolkata International Film Festival (KIFF), held 16–23 December 2026 in Kolkata, India. One page lists every screening (283 shows, 180 films, 15 venues), sortable by date or venue, with posters, synopses in English and Bengali, director, country, runtime and a Google Maps link for each venue.
+
+- All schedule data, posters and synopses come from the official festival website, https://www.kiff.in, and are refreshed once a day (about 06:00 IST). Bengali synopses are AI translations.
+- The site was made with the help of AI agents and is not affiliated with the festival. For anything time-critical, check https://www.kiff.in/schedule.
+- The page is a single HTML file; the full schedule is embedded as JSON in `window.SCHEDULE` inside `<script id="data">`.
+
+## Pages
+
+- [KIFF 32 Schedule](https://kiffguide.vercel.app/): every screening by date or venue, film details, search, English / Bengali.
+
+## Official sources
+
+- [KIFF schedule](https://www.kiff.in/schedule): official festival schedule.
+- [KIFF official selection](https://www.kiff.in/official-selection): official list of films.

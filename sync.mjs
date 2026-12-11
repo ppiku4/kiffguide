@@ -178,4 +178,7 @@ const out = html.replace(re, (m, a, b) => `${a}\nwindow.SCHEDULE = ${json};\n${b
 const TMP = new URL("./index.html.tmp", import.meta.url);
 fs.writeFileSync(TMP, out);
 fs.renameSync(TMP, PAGE); // atomic: never leaves a half-written page
+// keep the sitemap's lastmod in step with the data
+const SITEMAP = new URL("./sitemap.xml", import.meta.url);
+fs.writeFileSync(SITEMAP, fs.readFileSync(SITEMAP, "utf8").replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${data.generatedAt.slice(0, 10)}</lastmod>`));
 console.log(`${new Date().toLocaleString()}  synced ${screenings.length} screenings, ${Object.keys(films).length} films, ${venues.length} venues`);
