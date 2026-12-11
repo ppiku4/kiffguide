@@ -39,11 +39,12 @@ const EVENT_NOTES = {
   "Nandan-III|2026-12-22|2:00 PM": "Panel: FIPRESCI Jury Members, Sekhar Das, Swapan Mallick",
   "Sisir Mancha|2026-12-22|3:00 PM": "Conducted by Ratnottama Sengupta & Kaushik Ganguly",
 };
-// Venues in display order, with the Google Maps search each one opens.
+// Venues in display order, with the Google Maps link each one opens: a full URL is used as-is, other text becomes a Maps search.
+const NANDAN = "https://maps.app.goo.gl/ScM7bYJZqgt1SjWG7"; // pin chosen by the site owner
 const VENUES = [
-  ["Nandan-I", "Nandan, 1/1 AJC Bose Road, Kolkata"],
-  ["Nandan-II", "Nandan, 1/1 AJC Bose Road, Kolkata"],
-  ["Nandan-III", "Nandan, 1/1 AJC Bose Road, Kolkata"],
+  ["Nandan-I", NANDAN],
+  ["Nandan-II", NANDAN],
+  ["Nandan-III", NANDAN],
   ["Rabindra Sadan", "Rabindra Sadan, Kolkata"],
   ["Sisir Mancha", "Sisir Mancha, Kolkata"],
   ["Mohar Kunja", "Mohor Kunja, Kolkata"],
@@ -157,7 +158,9 @@ const screenings = rows.map(({ x, venue, time }, id) => {
   return s;
 });
 const venueList = [...new Set(screenings.map(s => s.venue))].sort((a, b) => (order.get(a) ?? 99) - (order.get(b) ?? 99));
-const venues = venueList.map(v => ({ name: v, maps: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((VENUES.find(([n]) => n === v)?.[1]) ?? v + ", Kolkata") }));
+const mapsFor = v => { const q = VENUES.find(([n]) => n === v)?.[1] ?? v + ", Kolkata";
+  return /^https:\/\//.test(q) ? q : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); };
+const venues = venueList.map(v => ({ name: v, maps: mapsFor(v) }));
 
 const data = { generatedAt: new Date().toISOString(), source: `${BASE}/schedule`, venues, films, screenings };
 
