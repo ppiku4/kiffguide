@@ -328,6 +328,60 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
 @media (prefers-reduced-motion: reduce) {
   .card:hover .poster img { transform: none; }
 }
+/* ---------- my list ---------- */
+.cell { position: relative; }
+.add { position: absolute; top: 8px; right: 8px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(18,13,12,.6); -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); transition: transform .1s ease-out, background .2s; -webkit-tap-highlight-color: transparent; }
+.add svg { width: 16px; height: 16px; }
+.add:active { transform: scale(.86); }
+.add[aria-pressed="true"] { background: var(--mint); color: var(--on-accent); box-shadow: none; }
+.add:focus-visible, .add-big:focus-visible, .next:focus-visible { outline: 2px solid var(--butter); outline-offset: 2px; }
+.add.row { position: static; grid-column: 3; grid-row: 1 / span 2; align-self: center; background: rgba(255,255,255,.1); }
+.add.row[aria-pressed="true"] { background: var(--mint); }
+.show { grid-template-columns: 1fr auto auto; align-items: center; }
+.show .v { grid-column: 1; }
+.btn.add-big { background: var(--mint); color: var(--on-accent); }
+.btn.add-big[aria-pressed="true"] { background: rgba(144,220,202,.14); color: var(--mint); }
+.btn svg { width: 15px; height: 15px; flex: none; }
+.seg .badge { display: inline-block; margin-left: 6px; min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--coral); color: #fff; font-size: .7rem; line-height: 18px; text-align: center; }
+.seg .badge[hidden], .pills[hidden] { display: none; }
+.mine-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 22px; }
+.mine-bar .summary { flex: 1 0 100%; margin: 0; }
+.share-box { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px var(--line); }
+.share-box[hidden] { display: none; }
+.share-box input { flex: 1 1 100%; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(144,220,202,.4); background: rgba(0,0,0,.25); color: var(--text); font: inherit; font-size: 16px; }
+.btn.wa { background: #25d366; color: #0b2b17; }
+.alts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; font-size: .74rem; color: var(--text-3); }
+.alts span { flex-basis: 100%; }
+.alts.none { display: block; }
+.alt { padding: 6px 10px; border-radius: 999px; background: rgba(144,220,202,.12); color: var(--mint); font-size: .74rem; font-weight: 600; text-align: left; line-height: 1.3; }
+.alt::after { content: " ⇄"; }
+.alt:active { transform: scale(.96); }
+.btn.clear { background: none; color: var(--text-3); padding-inline: 12px; }
+.btn.clear:hover { color: var(--coral); background: rgba(230,87,71,.1); }
+.summary .bad, .warn { color: var(--coral); }
+.warn { font-size: .74rem; line-height: 1.3; margin-top: 6px; }
+.warn.tight { color: var(--mustard); }
+.warn-ico { width: 1.15em; height: 1.15em; vertical-align: -.2em; margin-right: 5px; }
+.stale { padding: 10px 14px; border-radius: 12px; background: rgba(245,196,107,.08); }
+.next { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; width: calc(100% - 40px); max-width: 1240px; margin: 16px auto 0; padding: 12px 16px; border-radius: 14px; background: rgba(144,220,202,.1); box-shadow: inset 0 0 0 1px rgba(144,220,202,.35); color: var(--text-2); text-align: left; font-size: .88rem; }
+.next[hidden] { display: none; }
+.next b { color: var(--mint); font-weight: 700; }
+.next strong { color: var(--text); font-weight: 600; }
+.toast { position: fixed; left: 0; right: 0; margin: 0 auto; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 100; display: flex; align-items: center; gap: 16px; width: max-content; max-width: min(92vw, 480px); padding: 12px 16px; border-radius: 14px; background: rgba(42,33,30,.94); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: var(--text); font-size: .86rem; line-height: 1.35; box-shadow: 0 14px 34px -10px rgba(0,0,0,.75), inset 0 0 0 1px rgba(255,255,255,.08); }
+.toast[hidden] { display: none; }
+.toast { flex-wrap: wrap; row-gap: 8px; }
+.toast span { flex: 1 1 200px; }
+.toast button { flex: none; margin-left: auto; color: var(--butter); font-weight: 700; }
+@media (min-width: 641px) and (max-width: 1180px) { .seg svg { display: none; } } /* keeps the toolbar on one row on small laptops */
+@media (max-width: 640px) {
+  .seg button { padding: 8px 9px; }
+  .seg [data-mode="mine"] svg { display: inline-block; margin-right: 0; }
+  .seg [data-mode="mine"] span { display: none; }
+  .seg .badge { position: absolute; top: -4px; right: -5px; margin: 0; min-width: 16px; padding: 0 4px; line-height: 16px; font-size: .64rem; }
+  .sec-wrap, .dl { width: 38px; }
+  .add { width: 34px; height: 34px; top: 6px; right: 6px; }
+  .next { width: calc(100% - 32px); }
+}
 </style>
 </head>
 <body>
@@ -361,6 +415,7 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
       <span class="pill"></span>
       <button data-mode="date" aria-pressed="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5.5 1.5v3M10.5 1.5v3"/></svg><span data-i18n="byDate">Date</span></button>
       <button data-mode="venue" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 14.5s5-4.3 5-8.2A5 5 0 0 0 3 6.3c0 3.9 5 8.2 5 8.2Z"/><circle cx="8" cy="6.3" r="1.8"/></svg><span data-i18n="byVenue">Venue</span></button>
+      <button data-mode="mine" aria-pressed="false"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5l1.95 4.1 4.45.55-3.3 3.05.85 4.4L8 11.4l-3.95 2.2.85-4.4-3.3-3.05 4.45-.55z"/></svg><span data-i18n="myList">My list</span><b class="badge" hidden></b></button>
     </div>
     <label class="search"><span class="sr" data-i18n="search">Search films, directors, countries</span>
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg>
@@ -377,7 +432,9 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
   <div class="pills" role="tablist"></div>
 </nav>
 
+<button class="next" hidden></button>
 <main id="schedule" aria-live="polite"></main>
+<div class="toast" role="status" aria-live="polite" hidden></div>
 
 <footer>
   <a class="tea" href="https://buymeatea.in/guinsubham" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> <span data-i18n="tea">Buy Me a Cha</span></a>
@@ -443,6 +500,16 @@ const I18N = {
     matches: (n, q, sec) => `${n} match${n === 1 ? "" : "es"}${q ? ` for “${q}”` : ""}${sec ? ` in ${sec}` : ""}`,
     filmShows: (n, f) => `${n} screening${n === 1 ? "" : "s"} of <b>${f}</b>`, showAll: "Show all films", seeShows: f => `See screenings of ${f}`,
     nothing: "Nothing found", tryAnother: "Try another title, director or country.",
+    myList: "My list", addTo: (n, w) => `Add ${n}, ${w} to my list`, removeFrom: (n, w) => `Remove ${n}, ${w} from my list`,
+    addThis: "Add to my list", inList: "In my list", added: "Added to my list", removed: "Removed from my list", undo: "Undo",
+    overlaps: (n, tm) => `Overlaps ${n} (${tm})`, tight: (m, n) => m ? `Only ${m} min between this and ${n}, at another venue` : `No time between this and ${n}, at another venue`,
+    mineSum: (n, c) => `<b>${n} show${n === 1 ? "" : "s"}</b> in your list${c ? ` · <b class="bad">${c} clash${c === 1 ? "" : "es"}</b>` : ""}`,
+    exportPdf: "Export PDF", share: "Share list", shareTitle: "My KIFF 32 list", copied: "Link copied",
+    pdfFail: "Couldn't make the PDF. Check your connection and try again.",
+    emptyMine: "Your list is empty", emptyMineHint: "Tap + on any screening to add it here.", imported: n => `Added ${n} show${n === 1 ? "" : "s"} from the shared link`,
+    stale: n => `${n} saved show${n === 1 ? " is" : "s are"} no longer in the schedule: the festival changed or removed ${n === 1 ? "it" : "them"}.`, dismiss: "Remove", clearAll: "Clear all", copyLink: "Copy link", moreShare: "More…", shareLink: "Link to your list",
+    altLabel: "Other screenings that fit your list:", noAlt: "No other screening fits your list", swapTo: w => `Switch to ${w}`, swapped: w => `Moved to ${w}`, cleared: n => `Cleared ${n} show${n === 1 ? "" : "s"} from your list`,
+    nextUp: "Next up", today: "Today", tomorrow: "Tomorrow", inMin: m => `In ${m} min`,
     pkgTitle: "Short &amp; Documentary programme", dir: "Dir.", screenings: "Screenings", thisShow: "This show", inShorts: " · in shorts programme",
     trailer: "▶ Watch trailer", onKiff: "View on kiff.in ↗", inProgramme: "In this programme", also: "Also screening", synopsis: "Synopsis",
     map: "Map", onMaps: v => `${v} on Google Maps`, poster: t => `Poster for ${t}`, visits: n => `${n} visit${n === 1 ? "" : "s"}`, close: "Close",
@@ -461,6 +528,16 @@ const I18N = {
     matches: (n, q, sec) => `${q ? `“${q}”-এর জন্য ` : ""}${num(n)}টি ফল${sec ? ` · ${sec}` : ""}`,
     filmShows: (n, f) => `<b>${f}</b>-এর ${num(n)}টি প্রদর্শন`, showAll: "সব ছবি দেখুন", seeShows: f => `${f}-এর প্রদর্শন দেখুন`,
     nothing: "কিছু পাওয়া যায়নি", tryAnother: "অন্য কোনো ছবি, পরিচালক বা দেশের নাম লিখে দেখুন।",
+    myList: "আমার তালিকা", addTo: (n, w) => `${n}, ${w} আমার তালিকায় যোগ করুন`, removeFrom: (n, w) => `${n}, ${w} আমার তালিকা থেকে সরান`,
+    addThis: "আমার তালিকায় যোগ করুন", inList: "আমার তালিকায় আছে", added: "আমার তালিকায় যোগ হয়েছে", removed: "আমার তালিকা থেকে সরানো হয়েছে", undo: "ফিরিয়ে আনুন",
+    overlaps: (n, tm) => `${n} (${tm})-এর সঙ্গে সময় মিলে যাচ্ছে`, tight: (m, n) => m ? `${n}-এর সঙ্গে মাঝে মাত্র ${num(m)} মিনিট, অন্য হলে` : `${n}-এর সঙ্গে মাঝে কোনো সময় নেই, অন্য হলে`,
+    mineSum: (n, c) => `আপনার তালিকায় <b>${num(n)}টি শো</b>${c ? ` · <b class="bad">${num(c)}টি সময়ের সংঘাত</b>` : ""}`,
+    exportPdf: "PDF ডাউনলোড", share: "তালিকা শেয়ার করুন", shareTitle: "আমার KIFF ৩২ তালিকা", copied: "লিঙ্ক কপি হয়েছে",
+    pdfFail: "PDF তৈরি করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+    emptyMine: "আপনার তালিকা খালি", emptyMineHint: "যেকোনো প্রদর্শনের + চাপলে এখানে যোগ হবে।", imported: n => `শেয়ার করা লিঙ্ক থেকে ${num(n)}টি শো যোগ হয়েছে`,
+    stale: n => `সংরক্ষিত ${num(n)}টি শো আর সূচিতে নেই: উৎসব কর্তৃপক্ষ সেগুলি বদলেছে বা বাদ দিয়েছে।`, dismiss: "সরান", clearAll: "সব মুছুন", copyLink: "লিঙ্ক কপি করুন", moreShare: "আরও…", shareLink: "আপনার তালিকার লিঙ্ক",
+    altLabel: "আপনার তালিকার সঙ্গে মেলে এমন অন্য প্রদর্শন:", noAlt: "আপনার তালিকার সঙ্গে মেলে এমন অন্য প্রদর্শন নেই", swapTo: w => `${w}-এ বদলান`, swapped: w => `${w}-এ সরানো হয়েছে`, cleared: n => `তালিকা থেকে ${num(n)}টি শো মুছে ফেলা হয়েছে`,
+    nextUp: "পরের শো", today: "আজ", tomorrow: "আগামীকাল", inMin: m => `${num(m)} মিনিট পরে`,
     pkgTitle: "স্বল্পদৈর্ঘ্য ও তথ্যচিত্রের অনুষ্ঠান", dir: "পরিচালক:", screenings: "প্রদর্শনী", thisShow: "এই শো", inShorts: " · স্বল্পদৈর্ঘ্যের অনুষ্ঠানে",
     trailer: "▶ ট্রেলার দেখুন", onKiff: "kiff.in-এ দেখুন ↗", inProgramme: "এই অনুষ্ঠানে", also: "অন্য প্রদর্শন", synopsis: "কাহিনিসংক্ষেপ",
     map: "ম্যাপ", onMaps: v => `গুগল ম্যাপে ${v}`, poster: t => `${t}-এর পোস্টার`, visits: n => `${n.toLocaleString("bn-IN")} বার দেখা হয়েছে`, close: "বন্ধ করুন",
@@ -523,8 +600,8 @@ const ICON = {
 
 // ---------- state ----------
 const state = { mode: "date", group: { date: DAYS.find(d => d === new Date().getDate() && new Date().getMonth() === 11 && new Date().getFullYear() === 2026) ?? DAYS[0], venue: VENUES[0] }, q: "", section: "", film: "" };
-const groupsFor = mode => mode === "date" ? DAYS : VENUES;
-const groupKey = (s, mode = state.mode) => mode === "date" ? s.day : s.venue;
+const groupsFor = mode => mode === "venue" ? VENUES : DAYS;
+const groupKey = (s, mode = state.mode) => mode === "venue" ? s.venue : s.day;
 
 function matches(s) {
   if (state.film && !filmsOf(s).some(f => f.title === state.film)) return false;
@@ -532,6 +609,209 @@ function matches(s) {
   if (!state.q) return true;
   const hay = [s.title, s.venue, s.section, vName(s.venue), secName(s.section), s.note, ...filmsOf(s).flatMap(f => [f.title, f.eng, f.dir, f.country, f.year])].join(" ").toLowerCase();
   return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+}
+
+// ---------- my list (saved in this browser; key = day|time|venue, which stays stable across daily syncs) ----------
+const keyOf = s => `${s.day}|${s.time}|${s.venue}`;
+const BY_KEY = new Map(screenings.map(s => [keyOf(s), s]));
+let mine; try { mine = new Set(JSON.parse(localStorage.getItem("kiff-list")) || []); } catch { mine = new Set(); }
+const saveMine = () => { try { localStorage.setItem("kiff-list", JSON.stringify([...mine])); } catch {} };
+const startMin = s => { const [h, m] = s.time.split(":").map(Number); return s.day * 1440 + h * 60 + m; };
+// shortcut: talks have no listed length, so they count as 60 min, and a film without a runtime as 120; refine if kiff.in adds durations
+const lenMin = s => s.kind === "film" ? s.film.mins || 120 : s.kind === "package" ? pkgMins(s) : 60;
+const myShows = () => [...mine].map(k => BY_KEY.get(k)).filter(Boolean).sort((a, b) => startMin(a) - startMin(b));
+const showName = s => s.kind === "film" ? s.film.title : s.kind === "package" ? t("pkgTitle").replace("&amp;", "&") : s.title;
+const TRAVEL = 30; // minutes needed to get from one hall to another
+function conflicts(list) { // key -> [{ o: other show, tight: minutes between, when they don't overlap }]
+  const out = new Map(list.map(s => [keyOf(s), []]));
+  for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length && list[j].day === list[i].day; j++) {
+    const a = list[i], b = list[j], gap = startMin(b) - startMin(a) - lenMin(a); // list is sorted, so a starts first
+    if (gap < 0) { out.get(keyOf(a)).push({ o: b }); out.get(keyOf(b)).push({ o: a }); }
+    else if (gap < TRAVEL && a.venue !== b.venue) { out.get(keyOf(a)).push({ o: b, tight: gap }); out.get(keyOf(b)).push({ o: a, tight: gap }); }
+  }
+  return out;
+}
+// other screenings of the same film or programme that clash with nothing else saved and haven't started yet
+function alternatives(s) {
+  if (s.kind === "event") return [];
+  const others = myShows().filter(o => o !== s), now = Date.now();
+  const fits = o => others.every(x => { if (x.day !== o.day) return true;
+    const [a, b] = startMin(x) < startMin(o) ? [x, o] : [o, x], gap = startMin(b) - startMin(a) - lenMin(a);
+    return gap >= TRAVEL || (gap >= 0 && a.venue === b.venue); });
+  return screenings.filter(o => o !== s && !mine.has(keyOf(o)) && atIST(o) > now && fits(o) &&
+    (s.kind === "film" ? o.kind === "film" && o.film.title === s.film.title : o.kind === "package" && o.films === s.films))
+    .sort((a, b) => startMin(a) - startMin(b));
+}
+const whenWhere = s => `${t("pillDate", s.day)} · ${fmtTime(s.time)} · ${vName(s.venue)}`;
+function altHTML(s, c) {
+  if (!(c || []).some(x => x.tight === undefined) || s.kind === "event") return "";
+  const alts = alternatives(s).slice(0, 3);
+  return alts.length ? `<div class="alts"><span>${t("altLabel")}</span>${alts.map(o => `<button class="alt" data-swap="${esc(keyOf(s))}" data-to="${esc(keyOf(o))}">${esc(whenWhere(o))}</button>`).join("")}</div>`
+    : `<p class="alts none">${t("noAlt")}</p>`;
+}
+function swapShow(from, to, quiet) {
+  mine.delete(from); mine.add(to); saveMine(); syncAdd(from); syncAdd(to); updateBadge(); updateNext();
+  if (state.mode === "mine") render({ animate: false });
+  if (!quiet) toast(t("swapped", esc(whenWhere(BY_KEY.get(to)))), t("undo"), () => swapShow(to, from, true));
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-swap]"); if (b) swapShow(b.dataset.swap, b.dataset.to); });
+const clashText = ({ o, tight }) => tight === undefined ? t("overlaps", esc(showName(o)), fmtTime(o.time)) : t("tight", tight, esc(showName(o)));
+const WARN = '<svg class="warn-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 15.2 14.2H.8z" fill="#F5C46B" stroke="#F5C46B" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 6.2v3.9" stroke="#1f1512" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="12.2" r="1" fill="#1f1512"/></svg>';
+const warnHTML = c => (c || []).map(x => `<p class="warn${x.tight === undefined ? "" : " tight"}">${WARN}${clashText(x)}</p>`).join("");
+const PLUS = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>';
+const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.2 3L13 4.5"/></svg>';
+const addLabel = s => t(mine.has(keyOf(s)) ? "removeFrom" : "addTo", showName(s), `${t("medDate", s.day)}, ${fmtTime(s.time)}`);
+const addBtn = (s, cls = "add") => `<button class="${cls}" data-add="${esc(keyOf(s))}" aria-pressed="${mine.has(keyOf(s))}" aria-label="${esc(addLabel(s))}" title="${esc(addLabel(s))}">${mine.has(keyOf(s)) ? CHECK : PLUS}</button>`;
+const bigAdd = s => `<button class="btn add-big" data-add="${esc(keyOf(s))}" aria-pressed="${mine.has(keyOf(s))}">${mine.has(keyOf(s)) ? CHECK + t("inList") : PLUS + t("addThis")}</button>`;
+function syncAdd(k) {
+  const s = BY_KEY.get(k), on = mine.has(k);
+  document.querySelectorAll("[data-add]").forEach(b => { if (b.dataset.add !== k) return;
+    b.setAttribute("aria-pressed", on);
+    if (b.classList.contains("add-big")) b.innerHTML = on ? CHECK + t("inList") : PLUS + t("addThis");
+    else { b.innerHTML = on ? CHECK : PLUS; b.title = addLabel(s); b.setAttribute("aria-label", b.title); }
+  });
+}
+function updateBadge() {
+  const n = myShows().length, b = $(".seg .badge");
+  b.hidden = !n; b.textContent = num(n); moveSegPill(true);
+}
+function toggleMine(k, quiet) {
+  if (!BY_KEY.has(k)) return;
+  const on = !mine.has(k);
+  on ? mine.add(k) : mine.delete(k);
+  saveMine(); syncAdd(k); updateBadge(); updateNext();
+  if (state.mode === "mine") render({ animate: false });
+  if (quiet) return;
+  if (!on) return toast(t("removed"), t("undo"), () => toggleMine(k, true));
+  const c = conflicts(myShows()).get(k) || [], s = BY_KEY.get(k);
+  const alt = c.some(x => x.tight === undefined) && alternatives(s)[0];
+  const msg = c.length ? `${t("added")} · <span class="${c[0].tight === undefined ? "bad" : ""}">${WARN}${clashText(c[0])}</span>` : t("added");
+  alt ? toast(msg, t("swapTo", `${t("pillDate", alt.day)}, ${fmtTime(alt.time)}`), () => swapShow(k, keyOf(alt))) : toast(msg);
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-add]"); if (b) toggleMine(b.dataset.add); });
+
+const toastEl = $(".toast"); let toastTimer;
+const hideToast = () => gsap.to(toastEl, { autoAlpha: 0, duration: 0.25, onComplete: () => { toastEl.hidden = true; } });
+function toast(html, action, fn) {
+  toastEl.innerHTML = `<span>${html}</span>${action ? `<button type="button">${action}</button>` : ""}`;
+  if (action) toastEl.querySelector("button").onclick = () => { fn(); hideToast(); };
+  toastEl.hidden = false; clearTimeout(toastTimer);
+  gsap.fromTo(toastEl, { y: RM ? 0 : 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.3, ease: "power3.out" });
+  toastTimer = setTimeout(hideToast, action ? 5000 : 3200);
+}
+
+// next saved show, only while the festival runs (show times are Kolkata time, UTC+5:30)
+const atIST = s => Date.UTC(2026, 11, s.day, ...s.time.split(":").map(Number)) - 330 * 60000;
+const nextBtn = $(".next");
+function updateNext() {
+  const now = Date.now(), live = now >= Date.UTC(2026, 11, 16) - 330 * 60000 && now < Date.UTC(2026, 11, 24) - 330 * 60000;
+  const s = live && myShows().find(s => atIST(s) > now);
+  nextBtn.hidden = !s; if (!s) return;
+  const mins = Math.round((atIST(s) - now) / 60000), today = new Date(now + 330 * 60000).getUTCDate();
+  const when = mins < 120 ? t("inMin", mins) : s.day === today ? t("today") : s.day === today + 1 ? t("tomorrow") : t("medDate", s.day);
+  nextBtn.dataset.id = s.id;
+  nextBtn.innerHTML = `<b>${t("nextUp")}</b><span>${when} · ${fmtTime(s.time)} · <strong>${esc(showName(s))}</strong> · ${esc(vName(s.venue))}</span>`;
+}
+setInterval(updateNext, 60000);
+nextBtn.addEventListener("click", () => openSheet(nextBtn));
+
+// share link: #list=17-1900-MoharKunja,…  (venue names without spaces or punctuation, so links survive venue reordering)
+const vSlug = v => v.replace(/[^A-Za-z0-9]/g, "");
+const SITE = location.protocol.startsWith("http") ? location.href.split("#")[0] : "https://kiffguide.vercel.app/"; // a file:// link would only open on this PC
+const shareURL = () => SITE + "#list=" + myShows().map(s => `${s.day}-${s.time.replace(":", "")}-${vSlug(s.venue)}`).join(",");
+// Share opens a panel with the link itself, so it works even where the share sheet or clipboard is blocked
+function toggleShareBox() {
+  const box = $(".share-box"); if (!box) return;
+  box.hidden = !box.hidden; if (box.hidden) return;
+  const url = shareURL(), input = box.querySelector("input");
+  input.value = url;
+  box.querySelector(".wa").href = "https://wa.me/?text=" + encodeURIComponent(`${t("shareTitle")}: ${url}`);
+  input.focus(); input.select();
+}
+async function copyLink() {
+  const input = $(".share-box input");
+  try { await navigator.clipboard.writeText(input.value); }
+  catch { input.select(); if (!document.execCommand("copy")) return input.focus(); } // last resort: the link stays selected for a manual copy
+  toast(t("copied"));
+}
+async function nativeShare() {
+  try { await navigator.share({ title: t("shareTitle"), url: shareURL() }); } catch {} // dismissed or blocked: the panel is still there
+}
+function importShared() { // adds the shows in a shared link to this browser's list; returns how many were new, or -1 without a link
+  const m = location.hash.match(/^#list=(.*)$/); if (!m) return -1;
+  const venues = new Map(VENUES.map(v => [vSlug(v), v]));
+  let n = 0, raw = m[1];
+  try { raw = decodeURIComponent(raw); } catch {} // a mangled link just matches fewer shows
+  for (const it of raw.split(",")) {
+    const [d, hm, vs] = it.split("-"), k = `${+d}|${String(hm).slice(0, 2)}:${String(hm).slice(2)}|${venues.get(vs)}`;
+    if (BY_KEY.has(k) && !mine.has(k)) { mine.add(k); n++; }
+  }
+  saveMine(); history.replaceState(null, "", location.pathname + location.search);
+  return n;
+}
+
+// PDF of the list, built in the browser; the library and font load only when asked
+const loadScript = src => new Promise((ok, fail) => { const el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = fail; document.head.append(el); });
+async function exportPDF(btn) {
+  btn.disabled = true;
+  try {
+    if (!window.jspdf) await loadScript("vendor/jspdf.umd.min.js");
+    if (!window.DEJAVU) await loadScript("vendor/dejavu-latin.js");
+    listPDF(myShows()).save("my-kiff32-schedule.pdf");
+  } catch (e) { console.error(e); toast(t("pdfFail")); }
+  finally { btn.disabled = false; }
+}
+// English only: the PDF font has no Bengali shaping. shortcut: Latin font subset, so a title in another script would print blank; widen vendor/dejavu-latin.js if kiff.in adds one
+function listPDF(list) {
+  const W = 100, H = 178, M = 7, TW = 19, doc = new jspdf.jsPDF({ unit: "mm", format: [W, H] });
+  doc.addFileToVFS("dv.ttf", DEJAVU.r); doc.addFont("dv.ttf", "DV", "normal");
+  doc.addFileToVFS("dvb.ttf", DEJAVU.b); doc.addFont("dvb.ttf", "DV", "bold");
+  const INK = "#1f1512", GREY = "#6b5d58", CORAL = "#c8402f", MUSTARD = "#9a6a10", LINK = "#1d7f6c";
+  const lh = size => size * 0.42; // mm per line at 1.2 line height
+  const time12 = tm => { const [h, m] = tm.split(":").map(Number); return `${(h + 11) % 12 + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
+  const nameEn = s => s.kind === "film" ? s.film.title : s.kind === "package" ? "Short & Documentary programme" : s.title;
+  let y = M;
+  const ICO = 4; // mm taken by a warning triangle
+  const put = (lines, x0) => { for (const [txt, size, style, color, url, warn] of lines) {
+    const x = warn ? x0 + ICO : x0;
+    if (warn) { doc.setFillColor("#F5C46B").triangle(x0, y + 3, x0 + 1.7, y + 0.1, x0 + 3.4, y + 3, "F");
+      doc.setFont("DV", "bold").setFontSize(6.5).setTextColor(INK).text("!", x0 + 1.7, y + 0.85, { align: "center", baseline: "top" }); }
+    doc.setFont("DV", style).setFontSize(size).setTextColor(color);
+    for (const l of doc.splitTextToSize(txt, W - M - x)) { url ? doc.textWithLink(l, x, y, { url, baseline: "top" }) : doc.text(l, x, y, { baseline: "top" }); y += lh(size); }
+    y += 0.6;
+  } };
+  const height = (lines, x) => lines.reduce((t, [txt, size, style, , , warn]) => { doc.setFont("DV", style).setFontSize(size); return t + doc.splitTextToSize(txt, W - M - x - (warn ? ICO : 0)).length * lh(size) + 0.6; }, 0);
+  const keep = hgt => { if (y + hgt > H - M) { doc.addPage(); y = M; } };
+
+  put([["My KIFF 32 schedule", 17, "bold", CORAL], ["32nd Kolkata International Film Festival · 16–23 December 2026", 8, "normal", GREY],
+       [`${list.length} show${list.length === 1 ? "" : "s"} · saved ${new Date().toLocaleString("en-GB", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })} IST`, 8, "normal", GREY],
+       ["Times change: check kiffguide.vercel.app before you go", 8, "normal", LINK, "https://kiffguide.vercel.app"]], M);
+  const conf = conflicts(list);
+  let day = 0;
+  for (const s of list) {
+    const f = s.kind === "film" ? s.film : null, x = M + TW;
+    const lines = [[nameEn(s), 10, "bold", INK]];
+    if (f?.eng) lines.push([f.eng, 8, "normal", GREY]);
+    if (f) lines.push([[f.dir, f.country, f.year, f.mins && `${f.mins} min`].filter(Boolean).join(" · "), 7.5, "normal", GREY]);
+    if (s.kind === "package") lines.push([s.films.map(p => p.title).join(" · ") + ` (${pkgMins(s)} min)`, 7.5, "normal", GREY]);
+    lines.push([s.venue + " · map", 8.5, "bold", LINK, MAPS[s.venue]], [s.section, 7, "normal", GREY]);
+    const cs = conf.get(keyOf(s)) || [];
+    for (const c of cs) lines.push([c.tight === undefined ? `Overlaps ${nameEn(c.o)} (${time12(c.o.time)})` : `${c.tight ? `Only ${c.tight} min` : "No time"} between this and ${nameEn(c.o)}, at another venue`, 7.5, "bold", c.tight === undefined ? CORAL : MUSTARD, null, true]);
+    if (cs.some(c => c.tight === undefined)) for (const o of alternatives(s).slice(0, 3))
+      lines.push([`Also free: ${new Date(2026, 11, o.day).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}, ${time12(o.time)}, ${o.venue}`, 7.5, "normal", LINK, MAPS[o.venue]]);
+    const block = Math.max(height(lines, x), 8) + 3.5;
+    if (s.day !== day) { // a day heading never sits alone at the foot of a page
+      day = s.day; keep(4 + lh(11.5) + 3.1 + block); y += 4;
+      put([[new Date(2026, 11, day).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }), 11.5, "bold", INK]], M);
+      doc.setDrawColor("#e6d9cf").setLineWidth(0.3).line(M, y, W - M, y); y += 2.5;
+    } else keep(block);
+    const top = y; y += 1.5;
+    doc.setFont("DV", "bold").setFontSize(9.5).setTextColor(INK).text(time12(s.time), M, y, { baseline: "top" });
+    put(lines, x); y = Math.max(y, top + 8) + 2;
+  }
+  keep(12); y += 3;
+  put([["Unofficial guide. All data from kiff.in, the official festival website.", 7, "normal", GREY], ["Made with kiffguide.vercel.app", 7, "normal", LINK, "https://kiffguide.vercel.app"]], M);
+  return doc;
 }
 
 // ---------- rendering ----------
@@ -550,7 +830,7 @@ function posterHTML(s) {
 
 function cardHTML(s) {
   const f = s.film;
-  const corner = state.mode === "date" ? fmtTime(s.time) : `${t("shortDate", s.day)} · ${fmtTime(s.time)}`;
+  const corner = state.mode !== "venue" ? fmtTime(s.time) : `${t("shortDate", s.day)} · ${fmtTime(s.time)}`;
   let body = "";
   if (s.kind === "film") body = `<h3>${esc(f.title)}</h3>${f.eng ? `<p class="eng">${esc(f.eng)}</p>` : ""}
       <p class="sub">${esc(f.dir)}<br>${esc([f.country, f.year && num(f.year), f.mins && t("mins", f.mins)].filter(Boolean).join(" · "))}</p>`;
@@ -559,53 +839,84 @@ function cardHTML(s) {
   return `<button class="card" data-id="${s.id}" style="--c:${tone(s.section)}">
     <div class="poster">${posterHTML(s)}<span class="chip">${corner}</span></div>
     <div><span class="sec">${esc(secName(s.section))}</span>${body}
-    ${state.mode === "date" ? `<p class="where">${ICON.pin}${esc(vName(s.venue))}</p>` : ""}</div>
+    ${state.mode !== "venue" ? `<p class="where">${ICON.pin}${esc(vName(s.venue))}</p>` : ""}</div>
   </button>`;
 }
 
-function groupHTML(g, list) {
-  const title = state.mode === "date" ? t("longDate", g) : vName(g);
-  const others = new Set(list.map(s => groupKey(s, state.mode === "date" ? "venue" : "date")));
-  const sub = `${t("programmes", list.length)} · ${t(state.mode === "date" ? "nVenues" : "nDays", others.size)}`;
+function groupHTML(g, list, conf) {
+  const title = state.mode !== "venue" ? t("longDate", g) : vName(g);
+  const others = new Set(list.map(s => groupKey(s, state.mode === "venue" ? "date" : "venue")));
+  const sub = `${t("programmes", list.length)} · ${t(state.mode !== "venue" ? "nVenues" : "nDays", others.size)}`;
   // date mode: slots by time; venue mode: slots by day
-  const slotKey = s => state.mode === "date" ? s.time : s.day;
+  const slotKey = s => state.mode !== "venue" ? s.time : s.day;
   const slots = new Map();
   for (const s of [...list].sort((a, b) => (a.day - b.day) || a.time.localeCompare(b.time) || VENUES.indexOf(a.venue) - VENUES.indexOf(b.venue)))
     (slots.get(slotKey(s)) || slots.set(slotKey(s), []).get(slotKey(s))).push(s);
-  const label = k => state.mode === "date" ? `${fmtTime(k)}` : `${t("shortDate", k)}<small>${t("month")}</small>`;
+  const label = k => state.mode !== "venue" ? `${fmtTime(k)}` : `${t("shortDate", k)}<small>${t("month")}</small>`;
   return `<section class="group"><h2 class="group-h">${esc(title)}</h2><p class="group-sub">${sub}${state.mode === "venue" ? mapLink(g, "map-btn") : ""}</p>
-    ${[...slots].map(([k, items]) => `<div class="slot"><div class="slot-label">${label(k)}${state.mode === "date" ? `<small>${t("nShows", items.length)}</small>` : ""}</div>
-      <div class="grid">${items.map(cardHTML).join("")}</div></div>`).join("")}
+    ${[...slots].map(([k, items]) => `<div class="slot"><div class="slot-label">${label(k)}${state.mode !== "venue" ? `<small>${t("nShows", items.length)}</small>` : ""}</div>
+      <div class="grid">${items.map(s => `<div class="cell">${cardHTML(s)}${addBtn(s)}${conf ? warnHTML(conf.get(keyOf(s))) + altHTML(s, conf.get(keyOf(s))) : ""}</div>`).join("")}</div></div>`).join("")}
   </section>`;
 }
 
 const main = $("#schedule");
 let lastGroupIndex = 0;
 function render({ animate = true, dir = 0 } = {}) {
+  const isMine = state.mode === "mine", saved = isMine ? myShows() : null;
   const filtering = !!(state.q || state.section || state.film);
-  const visible = screenings.filter(matches);
+  const visible = (saved || screenings).filter(matches);
+  const conf = isMine ? conflicts(saved) : null;
+  $(".pills").hidden = isMine;
   const groups = groupsFor(state.mode);
   const counts = new Map(groups.map(g => [g, visible.filter(s => groupKey(s) === g).length]));
   renderPills(counts, filtering);
 
-  const shown = filtering ? groups.filter(g => counts.get(g)) : [state.group[state.mode]];
-  main.innerHTML = (state.film ? `<p class="summary"><span>${t("filmShows", visible.length, esc(state.film))}</span><button class="clear-film">${t("showAll")}</button></p>`
+  const shown = filtering || isMine ? groups.filter(g => counts.get(g)) : [state.group[state.mode]];
+  main.innerHTML = (isMine ? mineBarHTML(saved, conf) : "") + (state.film ? `<p class="summary"><span>${t("filmShows", visible.length, esc(state.film))}</span><button class="clear-film">${t("showAll")}</button></p>`
     : filtering ? `<p class="summary">${t("matches", visible.length, esc(state.q), esc(secName(state.section)))}</p>` : "") +
-    (shown.length ? shown.map(g => groupHTML(g, visible.filter(s => groupKey(s) === g))).join("")
+    (shown.length ? shown.map(g => groupHTML(g, visible.filter(s => groupKey(s) === g), conf)).join("")
+      : isMine && !saved.length ? `<div class="empty-state"><b>${t("emptyMine")}</b>${t("emptyMineHint")}</div>`
       : `<div class="empty-state"><b>${t("nothing")}</b>${t("tryAnother")}</div>`);
 
   if (animate && !RM) {
-    const cards = [...main.querySelectorAll(".group-h, .group-sub, .card")];
+    const cards = [...main.querySelectorAll(".group-h, .group-sub, .cell")];
     const inView = cards.filter(c => c.getBoundingClientRect().top < innerHeight + 100);
     gsap.fromTo(inView, { autoAlpha: 0, x: dir * 40, y: dir ? 0 : 18 }, { autoAlpha: 1, x: 0, y: 0, duration: 0.55, stagger: { each: 0.025, amount: 0.4 }, clearProps: "transform,opacity,visibility" });
   }
 }
 
+function mineBarHTML(saved, conf) {
+  const stale = [...mine].filter(k => !BY_KEY.has(k)).length;
+  const clashes = [...conf.values()].reduce((n, c) => n + c.filter(x => x.tight === undefined).length, 0) / 2;
+  return (stale ? `<p class="summary stale">${t("stale", stale)} <button class="btn" data-act="drop-stale">${t("dismiss")}</button></p>` : "") +
+    (saved.length ? `<div class="mine-bar"><p class="summary"><span>${t("mineSum", saved.length, clashes)}</span></p>
+      <button class="btn primary" data-act="pdf"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M2.5 13.5h11"/></svg>${t("exportPdf")}</button>
+      <button class="btn" data-act="share"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="3.5" r="2"/><circle cx="4" cy="8" r="2"/><circle cx="12" cy="12.5" r="2"/><path d="m5.8 7 4.4-2.5M5.8 9l4.4 2.5"/></svg>${t("share")}</button>
+      <button class="btn clear" data-act="clear">${t("clearAll")}</button>
+      <div class="share-box" hidden><input readonly aria-label="${t("shareLink")}">
+        <button class="btn primary" data-act="copy">${t("copyLink")}</button>
+        <a class="btn wa" target="_blank" rel="noopener">WhatsApp</a>
+        ${navigator.share ? `<button class="btn" data-act="native-share">${t("moreShare")}</button>` : ""}</div></div>` : "");
+}
+main.addEventListener("click", e => {
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  if (a.dataset.act === "pdf") exportPDF(a);
+  if (a.dataset.act === "share") toggleShareBox();
+  if (a.dataset.act === "copy") copyLink();
+  if (a.dataset.act === "native-share") nativeShare();
+  if (a.dataset.act === "clear") { // no confirm dialog: the toast offers Undo instead
+    const before = [...mine], n = myShows().length;
+    mine.clear(); saveMine(); updateBadge(); updateNext(); render({ animate: false });
+    toast(t("cleared", n), t("undo"), () => { before.forEach(k => mine.add(k)); saveMine(); updateBadge(); updateNext(); if (state.mode === "mine") render({ animate: false }); });
+  }
+  if (a.dataset.act === "drop-stale") { [...mine].forEach(k => BY_KEY.has(k) || mine.delete(k)); saveMine(); render({ animate: false }); }
+});
+
 function renderPills(counts, filtering) {
   const box = $(".pills");
   const cur = state.group[state.mode];
   box.innerHTML = [...counts].map(([g, n]) => {
-    const label = state.mode === "date" ? t("pillDate", g) : esc(vName(g));
+    const label = state.mode !== "venue" ? t("pillDate", g) : esc(vName(g));
     return `<button role="tab" data-group="${esc(g)}" aria-current="${!filtering && g === cur}" class="${n ? "" : "empty"}">${label}<small>${t("nShows", n)}</small></button>`;
   }).join("");
   const active = box.querySelector('[aria-current="true"]');
@@ -625,6 +936,7 @@ seg.addEventListener("pointerdown", e => { // respond on press, not release
 seg.addEventListener("click", e => { const b = e.target.closest("button[data-mode]"); if (b && b.dataset.mode !== state.mode) setMode(b.dataset.mode); }); // keyboard
 function setMode(mode) {
   state.mode = mode;
+  if (mode === "mine") state.film = "";
   seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
   moveSegPill();
   render();
@@ -634,7 +946,7 @@ function setMode(mode) {
 $(".pills").addEventListener("click", e => {
   const b = e.target.closest("button[data-group]"); if (!b) return;
   const groups = groupsFor(state.mode);
-  const g = state.mode === "date" ? +b.dataset.group : b.dataset.group;
+  const g = state.mode !== "venue" ? +b.dataset.group : b.dataset.group;
   const from = groups.indexOf(state.group[state.mode]), to = groups.indexOf(g);
   // clear filters when a group is chosen, so the pill always does what it says
   state.q = ""; $(".search input").value = ""; state.section = ""; secSel.value = ""; secSel.parentElement.classList.remove("on"); state.film = "";
@@ -660,7 +972,7 @@ function scrollToSchedule() {
 
 // keyboard: ← → move between days / venues
 addEventListener("keydown", e => {
-  if (sheetOpen || e.target.matches("input, select") || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  if (sheetOpen || state.mode === "mine" || e.target.matches("input, select") || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
   const groups = groupsFor(state.mode), i = groups.indexOf(state.group[state.mode]);
   const j = Math.min(groups.length - 1, Math.max(0, i + (e.key === "ArrowRight" ? 1 : -1)));
   if (j !== i) $(".pills").children[j].click();
@@ -676,7 +988,7 @@ function screeningsOfFilm(title) {
 function showsHTML(list, current) {
   return `<div class="shows">${list.map(s => `<div class="show ${s.id === current.id ? "current" : ""}">
     <b>${t("medDate", s.day)} · ${fmtTime(s.time)}</b>${s.id === current.id ? `<span class="tag">${t("thisShow")}</span>` : `<span></span>`}
-    <span>${esc(vName(s.venue))}${s.kind === "package" ? t("inShorts") : ""} ${mapLink(s.venue)}</span></div>`).join("")}</div>`;
+    <span class="v">${esc(vName(s.venue))}${s.kind === "package" ? t("inShorts") : ""} ${mapLink(s.venue)}</span>${addBtn(s, "add row")}</div>`).join("")}</div>`;
 }
 
 // full-size poster, falling back to the thumbnail if the original fails to load
@@ -694,7 +1006,7 @@ function sheetHTML(s) {
         <div class="facts"><span>${t("dir")} ${esc(f.dir)}</span>${f.country ? `<span>${esc(f.country)}</span>` : ""}${f.year ? `<span>${num(f.year)}</span>` : ""}${f.mins ? `<span>${t("mins", f.mins)}</span>` : ""}</div>
         ${k.synopsis ? `<p class="synopsis"${syn(k) === k.synopsis ? "" : ' lang="bn"'}>${esc(syn(k))}</p>` : ""}
         <h4>${t("screenings")}</h4>${showsHTML(screeningsOfFilm(f.title), s)}
-        <div class="actions">${k.trailer ? `<a class="btn primary" href="${esc(k.trailer)}" target="_blank" rel="noopener">${t("trailer")}</a>` : ""}
+        <div class="actions">${bigAdd(s)}${k.trailer ? `<a class="btn primary" href="${esc(k.trailer)}" target="_blank" rel="noopener">${t("trailer")}</a>` : ""}
           ${k.id ? `<a class="btn" href="https://www.kiff.in/movie/${k.id}" target="_blank" rel="noopener">${t("onKiff")}</a>` : ""}</div>
       </div>`;
   }
@@ -702,6 +1014,7 @@ function sheetHTML(s) {
     return `<div class="big-poster"><div class="collage">${s.films.slice(0, 4).map(f => bigImg(f, "")).join("")}</div></div>
       <div>${head}<h2 id="sheet-title">${t("pkgTitle")}</h2>
         <div class="facts"><span>${t("medDate", s.day)}</span><span>${fmtTime(s.time)}</span><span>${esc(vName(s.venue))} ${mapLink(s.venue)}</span><span>${t("nFilms", s.films.length)} · ${t("mins", pkgMins(s))}</span></div>
+        <div class="actions" style="margin:0 0 6px">${bigAdd(s)}</div>
         <h4>${t("inProgramme")}</h4><div class="pkg-list">${s.films.map(f => { const k = KIFF[f.title] || {}; return `<div class="pkg-item">
           <img src="${esc(k.thumb || "")}" alt="" loading="lazy"><div><b>${esc(f.title)}</b>${f.eng ? ` <span class="eng" style="font-size:.85rem">${esc(f.eng)}</span>` : ""}
           <p>${esc([f.dir, f.country, f.year && num(f.year), f.mins && t("mins", f.mins)].filter(Boolean).join(" · "))}</p>
@@ -712,7 +1025,7 @@ function sheetHTML(s) {
   return `<div class="big-poster"><div class="fallback" style="--c:${tone(s.section)}">${ICON.mic}<b>${esc(secName(s.section))}</b></div></div>
     <div>${head}<h2 id="sheet-title">${esc(s.title)}</h2>
       <div class="facts"><span>${t("medDate", s.day)}</span><span>${fmtTime(s.time)}</span><span>${esc(vName(s.venue))} ${mapLink(s.venue)}</span></div>
-      <p class="synopsis">${esc(s.note)}</p></div>`;
+      <p class="synopsis">${esc(s.note)}</p><div class="actions">${bigAdd(s)}</div></div>`;
 }
 
 function openSheet(card) {
@@ -769,6 +1082,7 @@ const drawMarquee = () => marquee.innerHTML = [...picks, ...picks].map((f, i) =>
   : `<button data-film="${esc(f.title)}" tabindex="-1" aria-hidden="true"><img src="${esc(KIFF[f.title].thumb)}" alt="" loading="lazy" draggable="false"></button>`).join(""); // second copy only makes the loop seamless
 drawMarquee();
 function showFilm(title) {
+  if (state.mode === "mine") setMode("date");
   Object.assign(state, { film: title, q: "", section: "" });
   $(".search input").value = ""; secSel.value = ""; secSel.parentElement.classList.remove("on");
   render(); scrollToSchedule();
@@ -826,6 +1140,7 @@ function applyLang() {
   $(".search input").placeholder = t(matchMedia("(max-width: 640px)").matches ? "searchShort" : "search");
   $(".close").setAttribute("aria-label", t("close"));
   $(".dl").setAttribute("aria-label", t("pdf")); $(".dl").title = t("pdf");
+  updateBadge(); updateNext();
   if (visits) $("[data-visits]").textContent = t("visits", visits);
   langBox.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   writeStats(); fillSections(); drawMarquee();
@@ -856,6 +1171,8 @@ applyLang();
 render({ animate: !RM });
 requestAnimationFrame(() => { moveSegPill(true); moveLangPill(true); });
 addEventListener("resize", () => { moveSegPill(true); moveLangPill(true); });
+const shared = importShared();
+if (shared >= 0) { updateBadge(); setMode("mine"); if (shared) toast(t("imported", shared)); }
 </script>
 </body>
 </html>
