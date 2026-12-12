@@ -30,7 +30,6 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#120d0c">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 /* Tiro Bangla (Google Fonts), Bengali characters only: English text keeps the system font */
 @font-face { font-family: "Tiro Bangla KIFF"; font-style: normal; font-weight: 400; font-display: swap;
@@ -56,7 +55,7 @@
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 160px; }
 body {
-  font: 100%/1.5 "Tiro Bangla KIFF", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Noto Sans Bengali", "Nirmala UI", "Vrinda", sans-serif;
+  font: 100%/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Noto Sans Bengali", "Nirmala UI", "Vrinda", sans-serif;
   background: var(--bg); color: var(--text);
   -webkit-font-smoothing: antialiased; overflow-x: hidden; font-synthesis-weight: none;
 }
@@ -112,6 +111,8 @@ img { display: block; }
 .lang button:active { transform: scale(.95); }
 
 /* Bengali: no negative tracking (it breaks conjuncts), taller lines for vowel signs */
+/* Tiro Bangla only in Bengali mode, so English visitors don't download it for the বাংলা button */
+html:lang(bn) body { font-family: "Tiro Bangla KIFF", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Noto Sans Bengali", "Nirmala UI", "Vrinda", sans-serif; }
 :lang(bn) .hero h1 { letter-spacing: 0; line-height: 1.22; }
 :lang(bn) .group-h { line-height: 1.3; }
 :lang(bn) .notice b, :lang(bn) footer b { color: var(--butter); }
@@ -1181,16 +1182,22 @@ function setLang(l) {
 langBox.addEventListener("pointerdown", e => { const b = e.target.closest("button[data-lang]"); if (b) setLang(b.dataset.lang); });
 langBox.addEventListener("click", e => { const b = e.target.closest("button[data-lang]"); if (b) setLang(b.dataset.lang); }); // keyboard
 applyLang();
-// visitor counter (free abacus service); counts once per browser session
-(async () => {
+// visitor counter (free abacus service); counts once per browser session.
+// Shows the last number this browser saw at once, and asks the slow service only after the page has loaded.
+const showVisits = v => { visits = v; $("[data-visits]").textContent = t("visits", v); $(".visits").hidden = false; };
+const lastVisits = +localStorage.getItem("kiff-visits");
+if (lastVisits > 0) showVisits(lastVisits);
+const countVisit = async () => {
   const counted = sessionStorage.getItem("kiff-visit");
   try {
-    const r = await fetch(`https://abacus.jasoncameron.dev/${counted ? "get" : "hit"}/kiff32-sched-7f3a9c/visits`);
+    const r = await fetch(`https://abacus.jasoncameron.dev/${counted ? "get" : "hit"}/kiff32-sched-7f3a9c/visits`, { priority: "low" }); // not needed to show the page
     const { value } = await r.json(); if (!(value > 0)) return;
-    sessionStorage.setItem("kiff-visit", "1");
-    visits = value; $("[data-visits]").textContent = t("visits", value); $(".visits").hidden = false;
-  } catch {} // offline or service down: just hide the counter
-})();
+    sessionStorage.setItem("kiff-visit", "1"); localStorage.setItem("kiff-visits", value);
+    showVisits(value);
+  } catch {} // offline or service down: keep the saved number (or no counter)
+};
+const afterLoad = () => (window.requestIdleCallback || setTimeout)(countVisit, { timeout: 3000 });
+document.readyState === "complete" ? afterLoad() : addEventListener("load", afterLoad, { once: true });
 render({ animate: !RM });
 requestAnimationFrame(() => { moveSegPill(true); moveLangPill(true); });
 addEventListener("resize", () => { moveSegPill(true); moveLangPill(true); });
