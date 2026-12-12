@@ -100,16 +100,17 @@ footer { margin-top: 36px; text-align: center; color: var(--text-3); font-size: 
 <script>
 const UPI = "guinsubham-3@okicici", PAYEE = "KIFF Guide";
 const bn = localStorage.getItem("kiff-lang") === "bn"; // same language choice as the schedule page
-const T = bn ? { back: "← KIFF ৩২ সূচি", other: "অন্য পরিমাণ", name: "আপনার নাম", msg: "কিছু বলুন (ঐচ্ছিক)", pay: a => `UPI-তে ₹${a} পাঠান`,
+const T = bn ? { back: "← KIFF ৩২ সূচি", other: "অন্য পরিমাণ", name: "আপনার নাম", msg: "কিছু বলুন (ঐচ্ছিক)", pay: a => DESK ? `UPI-তে ₹${a} পাঠান` : `₹${a} পাঠাতে UPI ID কপি করুন`, paste: "UPI ID কপি হয়েছে: UPI অ্যাপে পেস্ট করুন", fail: "কপি হয়নি: নিচের ID ব্যবহার করুন",
     direct: "সরাসরি যাবে", copy: "UPI ID কপি করুন", copied: "UPI ID কপি হয়েছে", foot: "সরাসরি UPI-তে · এই সাইটের মধ্যে দিয়ে কিছু যায় না।" }
-  : { pay: a => `Send ₹${a} via UPI`, copied: "UPI ID copied" };
+  : { pay: a => DESK ? `Send ₹${a} via UPI` : `Copy UPI ID to send ₹${a}`, copied: "UPI ID copied",
+    paste: "UPI ID copied: paste it in your UPI app", fail: "Copy failed: use the ID below" };
 if (bn) { document.documentElement.lang = "bn"; document.body.classList.add("bn");
   document.querySelectorAll("[data-t]").forEach(e => { if (T[e.dataset.t]) e.textContent = T[e.dataset.t]; });
   document.querySelectorAll("[data-ph]").forEach(e => e.placeholder = T[e.dataset.ph]); }
 const $ = s => document.querySelector(s);
 const items = [...document.querySelectorAll(".item")], custom = $(".custom input"), out = $(".qty output"), pay = $(".pay"), qr = $(".qr");
 let price = 15, qty = 1;
-// phones open the UPI app from the button; computers can't, so the button points at the QR instead
+// UPI apps reject app-launch links to a personal ID, so phones copy the ID; computers jump to the QR
 const DESK = !matchMedia("(pointer: coarse)").matches;
 
 function amount() { const c = Math.floor(+custom.value); return c > 0 ? Math.min(c, 100000) : price * qty; }
@@ -122,8 +123,16 @@ function update() {
   pay.textContent = T.pay(a); pay.href = link(a); pay.setAttribute("aria-disabled", String(!(a > 0)));
   if (window.qrcode) { const q = qrcode(0, "M"); q.addData(pay.href); q.make(); qr.innerHTML = q.createSvgTag({ margin: 0, scalable: true }); }
 }
-pay.addEventListener("click", e => { if (!DESK) return; e.preventDefault(); update();
-  qr.scrollIntoView({ behavior: "smooth", block: "center" }); qr.classList.remove("flash"); void qr.offsetWidth; qr.classList.add("flash"); });
+pay.addEventListener("click", async e => {
+  e.preventDefault(); update();
+  if (DESK) {
+    qr.scrollIntoView({ behavior: "smooth", block: "center" });
+    qr.classList.remove("flash"); void qr.offsetWidth; qr.classList.add("flash");
+    return;
+  }
+  try { await navigator.clipboard.writeText(UPI); pay.textContent = T.paste; }
+  catch { pay.textContent = T.fail; }
+});
 items.forEach(b => b.addEventListener("click", () => {
   items.forEach(x => x.setAttribute("aria-pressed", String(x === b))); price = +b.dataset.price; custom.value = ""; update(); }));
 document.querySelectorAll(".qty button").forEach(b => b.addEventListener("click", () => { qty = Math.min(20, Math.max(1, qty + +b.dataset.d)); custom.value = ""; update(); }));
