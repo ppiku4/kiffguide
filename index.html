@@ -633,6 +633,12 @@ function matches(s) {
   return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
 }
 
+// posters come from kiff.in at full size; on the live site Vercel serves them resized as WebP (sizes allowed in vercel.json)
+const ON_VERCEL = location.protocol === "https:" && !/^(localhost|127\.)/.test(location.hostname);
+const img = (u, w) => u && ON_VERCEL ? `/_vercel/image?url=${encodeURIComponent(u)}&w=${w}&q=70` : u || "";
+// a resized copy that fails falls back to kiff.in's own file
+const IMG_FALLBACK = `onerror="if(this.dataset.o&&this.src!==this.dataset.o){this.src=this.dataset.o}else{this.remove()}"`;
+
 // ---------- my list (saved in this browser; key = day|time|venue, which stays stable across daily syncs) ----------
 const keyOf = s => `${s.day}|${s.time}|${s.venue}`;
 const BY_KEY = new Map(screenings.map(s => [keyOf(s), s]));
@@ -841,11 +847,11 @@ function listPDF(list) {
 function posterHTML(s) {
   if (s.kind === "film") {
     const k = KIFF[s.film.title];
-    return k ? `<img src="${esc(k.thumb)}" alt="" loading="lazy" decoding="async" data-loading onload="this.removeAttribute('data-loading')" onerror="this.remove()"><div class="fallback" style="z-index:-1">${ICON.film}<b>${esc(s.title)}</b></div>`
+    return k ? `<img src="${esc(img(k.thumb, 384))}" data-o="${esc(k.thumb)}" alt="" loading="lazy" decoding="async" data-loading onload="this.removeAttribute('data-loading')" ${IMG_FALLBACK}><div class="fallback" style="z-index:-1">${ICON.film}<b>${esc(s.title)}</b></div>`
              : `<div class="fallback">${ICON.film}<b>${esc(s.title)}</b></div>`;
   }
   if (s.kind === "package") {
-    return `<div class="collage">${s.films.slice(0, 4).map(f => `<img src="${esc(KIFF[f.title]?.thumb || "")}" alt="" loading="lazy">`).join("")}</div>
+    return `<div class="collage">${s.films.slice(0, 4).map(f => `<img src="${esc(img(KIFF[f.title]?.thumb, 256))}" data-o="${esc(KIFF[f.title]?.thumb || "")}" alt="" loading="lazy" ${IMG_FALLBACK}>`).join("")}</div>
             <span class="count-badge">${t("nFilms", s.films.length)}</span>`;
   }
   return `<div class="fallback">${ICON.mic}<b>${esc(s.title)}</b></div>`;
@@ -1016,7 +1022,7 @@ function showsHTML(list, current) {
 
 // full-size poster, falling back to the thumbnail if the original fails to load
 const bigImg = (f, alt) => { const k = KIFF[f.title] || {};
-  return `<img src="${esc(k.poster || k.thumb || "")}" alt="${esc(alt)}" onerror="if(this.src!==this.dataset.t){this.src=this.dataset.t}" data-t="${esc(k.thumb || "")}">`; };
+  return `<img src="${esc(img(k.poster || k.thumb, 640))}" alt="${esc(alt)}" onerror="const n=[this.dataset.p,this.dataset.t].filter(Boolean),i=+(this.dataset.i||0);if(i<n.length){this.dataset.i=i+1;this.src=n[i]}" data-p="${esc(k.poster || "")}" data-t="${esc(k.thumb || "")}">`; };
 
 // Bengali synopsis when বাংলা is on and a translation exists for the current English text
 const syn = k => lang === "bn" && k.synopsis_bn ? k.synopsis_bn : k.synopsis;
@@ -1039,7 +1045,7 @@ function sheetHTML(s) {
         <div class="facts"><span>${t("medDate", s.day)}</span><span>${fmtTime(s.time)}</span><span>${esc(vName(s.venue))} ${mapLink(s.venue)}</span><span>${t("nFilms", s.films.length)} · ${t("mins", pkgMins(s))}</span></div>
         <div class="actions" style="margin:0 0 6px">${bigAdd(s)}</div>
         <h4>${t("inProgramme")}</h4><div class="pkg-list">${s.films.map(f => { const k = KIFF[f.title] || {}; return `<div class="pkg-item">
-          <img src="${esc(k.thumb || "")}" alt="" loading="lazy"><div><b>${esc(f.title)}</b>${f.eng ? ` <span class="eng" style="font-size:.85rem">${esc(f.eng)}</span>` : ""}
+          <img src="${esc(img(k.thumb, 256))}" data-o="${esc(k.thumb || "")}" alt="" loading="lazy" ${IMG_FALLBACK}><div><b>${esc(f.title)}</b>${f.eng ? ` <span class="eng" style="font-size:.85rem">${esc(f.eng)}</span>` : ""}
           <p>${esc([f.dir, f.country, f.year && num(f.year), f.mins && t("mins", f.mins)].filter(Boolean).join(" · "))}</p>
           ${k.synopsis ? `<details><summary>${t("synopsis")}</summary>${esc(syn(k))}</details>` : ""}</div></div>`; }).join("")}</div>
         <h4>${t("also")}</h4>${showsHTML(screenings.filter(o => o.kind === "package" && o.films === s.films), s)}
@@ -1101,8 +1107,8 @@ const totalFilms = new Set(screenings.flatMap(s => filmsOf(s).map(f => f.title))
 const picks = gsap.utils.shuffle(featureFilms.slice()).slice(0, 22);
 const marquee = $(".marquee-track");
 const drawMarquee = () => marquee.innerHTML = [...picks, ...picks].map((f, i) => i < picks.length
-  ? `<button data-film="${esc(f.title)}" aria-label="${esc(t("seeShows", f.title))}"><img src="${esc(KIFF[f.title].thumb)}" alt="" loading="lazy" draggable="false"></button>`
-  : `<button data-film="${esc(f.title)}" tabindex="-1" aria-hidden="true"><img src="${esc(KIFF[f.title].thumb)}" alt="" loading="lazy" draggable="false"></button>`).join(""); // second copy only makes the loop seamless
+  ? `<button data-film="${esc(f.title)}" aria-label="${esc(t("seeShows", f.title))}"><img src="${esc(img(KIFF[f.title].thumb, 256))}" data-o="${esc(KIFF[f.title].thumb)}" alt="" loading="lazy" draggable="false" ${IMG_FALLBACK}></button>`
+  : `<button data-film="${esc(f.title)}" tabindex="-1" aria-hidden="true"><img src="${esc(img(KIFF[f.title].thumb, 256))}" data-o="${esc(KIFF[f.title].thumb)}" alt="" loading="lazy" draggable="false" ${IMG_FALLBACK}></button>`).join(""); // second copy only makes the loop seamless
 drawMarquee();
 function showFilm(title) {
   if (state.mode === "mine") setMode("date");
