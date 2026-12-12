@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm install --no-save --no-package-lock --no-audit --no-fund sharp@0.34   # resizes new posters; no package.json so Vercel skips npm
       - run: node sync.mjs
       - run: node pdf.mjs   # google-chrome is preinstalled on ubuntu runners
       - name: Commit the refreshed page (Vercel redeploys on push)
@@ -27,5 +28,6 @@ jobs:
           git config user.name "kiffguide-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html sitemap.xml kiff32-schedule.pdf
+          git add -A posters
           git commit -m "Daily sync from kiff.in" || echo "No changes"
           git push

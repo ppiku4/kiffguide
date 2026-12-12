@@ -134,6 +134,37 @@ for (const x of sched) for (const f of x.films) {
     trailer: (m.trailer_link || "").trim().split(/\s+/)[0].match(/^https?:\/\/\S+$/)?.[0] ?? "", // URL only: some entries have notes pasted after it
   };
 }
+// ---------- posters: kept in the repo as small WebP copies, so the page doesn't pull kiff.in's full-size files ----------
+// thumbs show at most ~170 css px (384 covers 2x screens); full posters only in the details panel
+const POSTER_DIR = new URL("./posters/", import.meta.url);
+fs.mkdirSync(POSTER_DIR, { recursive: true });
+const want = new Map(); // source URL -> [file, width]
+for (const f of Object.values(films)) {
+  if (f.thumb) want.set(f.thumb, [`${sha(f.thumb)}.webp`, 384]);
+  if (f.poster) want.set(f.poster, [`${sha(f.poster)}.webp`, 640]);
+}
+let sharp = null;
+try { sharp = (await import("sharp")).default; } catch { console.warn("sharp not installed: keeping saved posters, new ones load from kiff.in"); }
+const todo = [...want].filter(([, [file]]) => !fs.existsSync(new URL(file, POSTER_DIR)));
+let made = 0;
+if (sharp) for (let i = 0; i < todo.length; i += 4) await Promise.all(todo.slice(i, i + 4).map(async ([url, [file, width]]) => {
+  try {
+    if (!url.startsWith(BASE + "/uploads/")) return; // only the festival's own uploads
+    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (KIFF schedule sync)" }, signal: AbortSignal.timeout(30000) });
+    if (!r.ok || !/^image\//.test(r.headers.get("content-type") || "")) return;
+    const buf = Buffer.from(await r.arrayBuffer());
+    if (buf.length > 40e6) return; // some festival PNGs are ~16 MB
+    fs.writeFileSync(new URL(file, POSTER_DIR), await sharp(buf).resize({ width, withoutEnlargement: true }).webp({ quality: 72 }).toBuffer());
+    made++;
+  } catch (e) { console.warn("poster skipped:", url, e.message); } // page falls back to kiff.in's file
+}));
+const posters = {}; // what the page swaps in; only files that exist
+for (const [url, [file]] of want) if (fs.existsSync(new URL(file, POSTER_DIR))) posters[url] = "posters/" + file;
+const keep = new Set(Object.values(posters).map(p => p.slice(8)));
+let removed = 0;
+for (const file of fs.readdirSync(POSTER_DIR)) if (!keep.has(file)) { fs.unlinkSync(new URL(file, POSTER_DIR)); removed++; }
+console.log(`posters: ${Object.keys(posters).length} saved (${made} new, ${removed} removed, ${want.size - Object.keys(posters).length} from kiff.in)`);
+
 const titles = Object.values(films).map(f => f.title);
 const dupTitles = titles.filter((t, i) => titles.indexOf(t) !== i);
 if (dupTitles.length) throw new Error("two films share a title (page looks films up by title): " + dupTitles.join(", "));
@@ -167,7 +198,7 @@ const mapsFor = v => { const q = VENUES.find(([n]) => n === v)?.[1] ?? v + ", Ko
   return /^https:\/\//.test(q) ? q : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); };
 const venues = venueList.map(v => ({ name: v, maps: mapsFor(v) }));
 
-const data = { generatedAt: new Date().toISOString(), source: `${BASE}/schedule`, venues, films, screenings };
+const data = { generatedAt: new Date().toISOString(), source: `${BASE}/schedule`, venues, films, posters, screenings };
 
 // ---------- write ----------
 const html = fs.readFileSync(PAGE, "utf8");
