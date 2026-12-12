@@ -9,6 +9,7 @@
 ## Pages
 
 - [KIFF 32 Schedule](https://kiffguide.vercel.app/): every screening by date or venue, film details, search, English / Bengali.
+- [Full schedule as text](https://kiffguide.vercel.app/llms-full.txt): every screening day by day, plus every film with director, country, runtime, synopsis and its screenings.
 
 ## Official sources
 

@@ -205,11 +205,45 @@ const html = fs.readFileSync(PAGE, "utf8");
 const re = /(<script id="data">)[\s\S]*?(<\/script>)/;
 if (!re.test(html)) throw new Error('index.html has no <script id="data"> block');
 const json = JSON.stringify(data).replace(/</g, "\\u003c"); // can't close the script tag early
-const out = html.replace(re, (m, a, b) => `${a}\nwindow.SCHEDULE = ${json};\n${b}`);
+// Plain-text copy of the schedule for crawlers and AI tools that don't run JavaScript.
+// It sits inside <main>, which the page's script replaces with the interactive view.
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const t12 = tm => { const [h, m] = tm.split(":").map(Number); return `${(h + 11) % 12 + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
+const dayLabel = d => new Date(Date.UTC(YEAR, 11, d)).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+const filmsOf = s => (s.filmIds || []).map(id => films[id]).filter(Boolean);
+const byTime = (a, b) => a.day - b.day || a.time.localeCompare(b.time) || a.venue.localeCompare(b.venue);
+const sorted = [...screenings].sort(byTime);
+const days = [...new Set(sorted.map(s => s.day))];
+const filmLine = f => [f.eng && f.eng !== f.title ? `“${f.eng}”` : "", f.dir && `dir. ${f.dir}`, f.country, f.year, f.mins && `${f.mins} min`].filter(Boolean).join(", ");
+const showText = s => { const fs_ = filmsOf(s);
+  const extra = s.kind === "event" ? s.note || "" : fs_.length === 1 ? filmLine(fs_[0]) : fs_.length ? "Short films: " + fs_.map(f => f.title).join("; ") : "";
+  return { head: `${t12(s.time)} · ${s.venue} · ${s.title}`, extra }; };
+const staticHTML = `<section class="static-sched"><h2>KIFF 2026 schedule: all ${screenings.length} screenings, day by day</h2>` +
+  days.map(d => `<h3>${dayLabel(d)} 2026</h3><ul>` + sorted.filter(s => s.day === d).map(s => { const { head, extra } = showText(s);
+    return `<li>${esc(head)}${extra ? ` <small>(${esc(extra)})</small>` : ""}</li>`; }).join("") + "</ul>").join("") + "</section>";
+const totalFilms = new Set(screenings.flatMap(s => filmsOf(s).map(f => f.title))).size;
+const stat = { films: totalFilms, shows: screenings.length, venues: venues.length };
+let out = html.replace(re, (m, a, b) => `${a}\nwindow.SCHEDULE = ${json};\n${b}`);
+if (!/<!--static-->[\s\S]*?<!--\/static-->/.test(out)) throw new Error("index.html has no <!--static--> block");
+out = out.replace(/<!--static-->[\s\S]*?<!--\/static-->/, () => `<!--static-->${staticHTML}<!--/static-->`)
+  .replace(/(<b data-count="(\w+)">)[^<]*(<\/b>)/g, (m, a, k, b) => a + (stat[k] ?? 0) + b);
 const TMP = new URL("./index.html.tmp", import.meta.url);
 fs.writeFileSync(TMP, out);
 fs.renameSync(TMP, PAGE); // atomic: never leaves a half-written page
 // keep the sitemap's lastmod in step with the data
 const SITEMAP = new URL("./sitemap.xml", import.meta.url);
+// llms-full.txt: the whole schedule and every film as plain text, for AI tools
+const filmScreens = id => sorted.filter(s => (s.filmIds || []).includes(+id)).map(s => `${dayLabel(s.day)}, ${t12(s.time)}, ${s.venue}`);
+const full = [
+  "# KIFF 32 Schedule — full text", "",
+  `> Unofficial guide to the 32nd Kolkata International Film Festival (KIFF), 16–23 December 2026, Kolkata, India. ${stat.shows} screenings, ${stat.films} films, ${stat.venues} venues. Data from the official website ${BASE}/schedule, last fetched ${data.generatedAt.slice(0, 16).replace("T", " ")} UTC. Interactive version: https://kiffguide.vercel.app/`, "",
+  "## Venues", "", ...venues.map(v => `- ${v.name}: ${v.maps}`), "",
+  "## Schedule by day", "",
+  ...days.flatMap(d => [`### ${dayLabel(d)} 2026`, "", ...sorted.filter(s => s.day === d).map(s => { const { head, extra } = showText(s); return `- ${head}${extra ? ` (${extra})` : ""}`; }), ""]),
+  "## Films A–Z", "",
+  ...Object.entries(films).sort((a, b) => a[1].title.localeCompare(b[1].title)).flatMap(([id, f]) => [
+    `### ${f.title}`, "", filmLine(f) ? `- ${filmLine(f)}` : "", ...filmScreens(id).map(x => `- Screening: ${x}`), "", f.synopsis ? clean(f.synopsis) : "", ""].filter((x, i, a) => x !== "" || a[i - 1] !== "")),
+].join("\n");
+fs.writeFileSync(new URL("./llms-full.txt", import.meta.url), full + "\n");
 fs.writeFileSync(SITEMAP, fs.readFileSync(SITEMAP, "utf8").replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${data.generatedAt.slice(0, 10)}</lastmod>`));
 console.log(`${new Date().toLocaleString()}  synced ${screenings.length} screenings, ${Object.keys(films).length} films, ${venues.length} venues`);
