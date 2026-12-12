@@ -61,6 +61,7 @@ h1 { font-size: clamp(2rem, 8vw, 2.6rem); line-height: 1.1; color: var(--butter)
 .qr svg { display: block; width: 200px; height: 200px; }
 .qr.flash { animation: flash .5s var(--ease); }
 @keyframes flash { 50% { box-shadow: 0 0 0 6px var(--coral); } }
+.save { display: block; margin: 12px auto 0; padding: 11px 18px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); background: var(--surface); color: var(--mint); font-size: .88rem; }
 .note { margin-top: 12px; text-align: center; color: var(--text-3); font-size: .82rem; }
 .upi { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--text-2); }
 .upi button { color: var(--mint); font-size: .82rem; }
@@ -93,6 +94,7 @@ footer { margin-top: 36px; text-align: center; color: var(--text-3); font-size: 
 
   <a class="pay" href="#">Send ₹15 via UPI</a>
   <div class="qr" aria-hidden="true"></div>
+  <button type="button" class="save" data-t="save">Download QR (works from Gallery)</button>
   <p class="note"><span data-t="direct">Goes straight to</span><br><span class="upi"><b>guinsubham-3@okicici</b> <button type="button" class="copy" data-t="copy">Copy UPI ID</button></span></p>
 
   <footer data-t="foot">Paid directly over UPI · nothing goes through this site.</footer>
@@ -102,7 +104,7 @@ footer { margin-top: 36px; text-align: center; color: var(--text-3); font-size: 
 const UPI = "guinsubham-3@okicici", PAYEE = "KIFF Guide";
 const bn = localStorage.getItem("kiff-lang") === "bn"; // same language choice as the schedule page
 const T = bn ? { back: "← KIFF ৩২ সূচি", other: "অন্য পরিমাণ", name: "আপনার নাম", msg: "কিছু বলুন (ঐচ্ছিক)", pay: a => DESK ? `UPI-তে ₹${a} পাঠান` : `₹${a} পাঠাতে UPI ID কপি করুন`, paste: "UPI ID কপি হয়েছে: UPI অ্যাপে পেস্ট করুন", fail: "কপি হয়নি: নিচের ID ব্যবহার করুন",
-    direct: "সরাসরি যাবে", copy: "UPI ID কপি করুন", copied: "UPI ID কপি হয়েছে", foot: "সরাসরি UPI-তে · এই সাইটের মধ্যে দিয়ে কিছু যায় না।" }
+    direct: "সরাসরি যাবে", save: "QR ডাউনলোড করুন (গ্যালারি থেকে কাজ করে)", copy: "UPI ID কপি করুন", copied: "UPI ID কপি হয়েছে", foot: "সরাসরি UPI-তে · এই সাইটের মধ্যে দিয়ে কিছু যায় না।" }
   : { pay: a => DESK ? `Send ₹${a} via UPI` : `Copy UPI ID to send ₹${a}`, copied: "UPI ID copied",
     paste: "UPI ID copied: paste it in your UPI app", fail: "Copy failed: use the ID below" };
 if (bn) { document.documentElement.lang = "bn"; document.body.classList.add("bn");
@@ -139,6 +141,22 @@ items.forEach(b => b.addEventListener("click", () => {
 document.querySelectorAll(".qty button").forEach(b => b.addEventListener("click", () => { qty = Math.min(20, Math.max(1, qty + +b.dataset.d)); custom.value = ""; update(); }));
 custom.addEventListener("input", () => { items.forEach(x => x.setAttribute("aria-pressed", "false")); update(); });
 ["#name", "#msg"].forEach(s => $(s).addEventListener("input", update));
+// draw the current QR as a PNG, with the white border that image scanners need
+$(".save").addEventListener("click", () => {
+  if (!window.qrcode || !(amount() > 0)) return;
+  const q = qrcode(0, "M"); q.addData(link(amount())); q.make();
+  const n = q.getModuleCount(), px = 12, m = 4 * px, c = document.createElement("canvas");
+  c.width = c.height = n * px + 2 * m;
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#000";
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect(m + k * px, m + r * px, px, px);
+  const url = c.toDataURL("image/png"), name = `kiff-cha-qr-${amount()}.png`;
+  // iPhone downloads land in Files, so use the share sheet ("Save Image") to reach Photos
+  if (/iP(hone|ad|od)/.test(navigator.userAgent) && navigator.canShare) {
+    const file = new File([Uint8Array.from(atob(url.split(",")[1]), x => x.charCodeAt(0))], name, { type: "image/png" });
+    if (navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(() => {}); return; }
+  }
+  const a = document.createElement("a"); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+});
 $(".copy").addEventListener("click", async e => { try { await navigator.clipboard.writeText(UPI); e.target.textContent = T.copied; } catch {} });
 addEventListener("load", update); update();
 </script>
