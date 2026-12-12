@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buy Me a Cha — KIFF 32 Schedule</title>
+<meta name="description" content="Liked the KIFF 32 schedule guide? Send its maker a cha over UPI.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#120d0c">
+<style>
+@font-face { font-family: "Tiro Bangla KIFF"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(https://fonts.gstatic.com/s/tirobangla/v8/IFSgHe1Tm95E3O8b5i2V8PGo80Luuw.woff2) format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE; }
+:root {
+  --coral: #e65747; --mustard: #f5c46b; --butter: #faeb95; --mint: #90dcca;
+  --bg: #120d0c; --surface: #1d1614; --surface-2: #261d1a; --line: rgba(250,235,149,.09);
+  --text: #fdf8e6; --text-2: rgba(253,248,230,.68); --text-3: rgba(253,248,230,.52);
+  --on-accent: #1f0906; --ease: cubic-bezier(.2,.8,.2,1);
+}
+* { box-sizing: border-box; margin: 0; }
+body { font: 100%/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Noto Sans Bengali", "Nirmala UI", sans-serif;
+  background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+.bn { font-family: "Tiro Bangla KIFF", -apple-system, system-ui, "Noto Sans Bengali", "Nirmala UI", sans-serif; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 10px; }
+main { max-width: 460px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 20px 48px; }
+.back { color: var(--text-2); text-decoration: none; font-size: .85rem; }
+.back:hover { color: var(--text); }
+header { text-align: center; margin: 28px 0 26px; }
+h1 { font-size: clamp(2rem, 8vw, 2.6rem); line-height: 1.1; color: var(--butter); font-weight: 400; }
+.who { margin-top: 8px; color: var(--text-2); font-size: .92rem; }
+.menu { display: grid; gap: 10px; }
+.item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; width: 100%; text-align: left;
+  padding: 14px 16px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
+  transition: background .2s var(--ease), box-shadow .2s var(--ease), transform .1s; }
+.item:active { transform: scale(.985); }
+.item b { font-weight: 600; }
+.item small { grid-column: 1; color: var(--text-3); font-size: .8rem; }
+.item .price { grid-row: 1 / span 2; grid-column: 2; font-weight: 700; color: var(--mustard); }
+.item[aria-pressed="true"] { background: var(--coral); box-shadow: none; color: var(--on-accent); }
+.item[aria-pressed="true"] small, .item[aria-pressed="true"] .price { color: var(--on-accent); }
+.row { display: flex; gap: 10px; margin-top: 14px; }
+.custom { flex: 1; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.custom span { color: var(--text-3); }
+.custom input { width: 100%; min-width: 0; height: 48px; background: none; border: 0; outline: 0; }
+.qty { display: flex; align-items: center; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.qty button { width: 44px; height: 48px; font-size: 1.2rem; color: var(--text-2); }
+.qty output { min-width: 22px; text-align: center; font-weight: 600; }
+.field { display: block; width: 100%; margin-top: 10px; padding: 13px 14px; border-radius: 14px; border: 0; background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line); resize: vertical; }
+.field::placeholder { color: var(--text-3); }
+.pay { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 18px; width: 100%; min-height: 54px; border-radius: 999px;
+  background: var(--coral); color: var(--on-accent); font-weight: 700; font-size: 1.02rem; text-decoration: none; transition: filter .2s, transform .1s; }
+.pay:hover { filter: brightness(1.08); }
+.pay:active { transform: scale(.97); }
+.pay[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.qr { margin: 18px auto 0; padding: 14px; width: fit-content; border-radius: 18px; background: #fff; }
+.qr svg { display: block; width: 200px; height: 200px; }
+.qr.flash { animation: flash .5s var(--ease); }
+@keyframes flash { 50% { box-shadow: 0 0 0 6px var(--coral); } }
+.note { margin-top: 12px; text-align: center; color: var(--text-3); font-size: .82rem; }
+.upi { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--text-2); }
+.upi button { color: var(--mint); font-size: .82rem; }
+footer { margin-top: 36px; text-align: center; color: var(--text-3); font-size: .76rem; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./" data-t="back">← KIFF 32 Schedule</a>
+  <header>
+    <h1 class="bn">এক ভাঁড় চা?</h1>
+  </header>
+
+  <div class="menu" role="group" aria-label="Pick one">
+    <!-- the tip menu; prices in rupees -->
+    <button class="item" data-price="10"><b>Bhaanr-er cha</b><small>clay cup, smash after</small><span class="price">₹10</span></button>
+    <button class="item" data-price="15" aria-pressed="true"><b>Lebu cha</b><small>lemon, salt, black, no argument</small><span class="price">₹15</span></button>
+    <button class="item" data-price="35"><b>Cha + Dim toast</b><small>Egg + bread + cha</small><span class="price">₹35</span></button>
+    <button class="item" data-price="40"><b>Cha + Gold Flake</b><small>Cha + Cig</small><span class="price">₹40</span></button>
+    <button class="item" data-price="50"><b>Cha + Bapuji + Choto Gold Flake</b><small>Cha fha</small><span class="price">₹50</span></button>
+    <button class="item" data-price="200"><b>Biriyani</b><small>&nbsp;</small><span class="price">₹200</span></button>
+  </div>
+
+  <div class="row">
+    <label class="custom"><span>₹</span><input type="number" inputmode="numeric" min="1" max="100000" step="1" placeholder="Other amount" data-ph="other" aria-label="Other amount"></label>
+    <div class="qty" aria-label="Quantity"><button type="button" data-d="-1" aria-label="Fewer">−</button><output>1</output><button type="button" data-d="1" aria-label="More">+</button></div>
+  </div>
+  <input class="field" id="name" maxlength="30" placeholder="Your name" data-ph="name" autocomplete="name">
+  <textarea class="field" id="msg" rows="2" maxlength="60" placeholder="Say something (optional)" data-ph="msg"></textarea>
+
+  <a class="pay" href="#">Send ₹15 via UPI</a>
+  <div class="qr" aria-hidden="true"></div>
+  <p class="note"><span data-t="direct">Goes straight to</span><br><span class="upi"><b>guinsubham-3@okicici</b> <button type="button" class="copy" data-t="copy">Copy UPI ID</button></span></p>
+
+  <footer data-t="foot">Paid directly over UPI · nothing goes through this site.</footer>
+</main>
+<script src="vendor/qrcode.js" defer></script>
+<script>
+const UPI = "guinsubham-3@okicici", PAYEE = "KIFF Guide";
+const bn = localStorage.getItem("kiff-lang") === "bn"; // same language choice as the schedule page
+const T = bn ? { back: "← KIFF ৩২ সূচি", other: "অন্য পরিমাণ", name: "আপনার নাম", msg: "কিছু বলুন (ঐচ্ছিক)", pay: a => `UPI-তে ₹${a} পাঠান`,
+    direct: "সরাসরি যাবে", copy: "UPI ID কপি করুন", copied: "UPI ID কপি হয়েছে", foot: "সরাসরি UPI-তে · এই সাইটের মধ্যে দিয়ে কিছু যায় না।" }
+  : { pay: a => `Send ₹${a} via UPI`, copied: "UPI ID copied" };
+if (bn) { document.documentElement.lang = "bn"; document.body.classList.add("bn");
+  document.querySelectorAll("[data-t]").forEach(e => { if (T[e.dataset.t]) e.textContent = T[e.dataset.t]; });
+  document.querySelectorAll("[data-ph]").forEach(e => e.placeholder = T[e.dataset.ph]); }
+const $ = s => document.querySelector(s);
+const items = [...document.querySelectorAll(".item")], custom = $(".custom input"), out = $(".qty output"), pay = $(".pay"), qr = $(".qr");
+let price = 15, qty = 1;
+// phones open the UPI app from the button; computers can't, so the button points at the QR instead
+const DESK = !matchMedia("(pointer: coarse)").matches;
+
+function amount() { const c = Math.floor(+custom.value); return c > 0 ? Math.min(c, 100000) : price * qty; }
+function link(a) {
+  const note = [$("#name").value.trim() && "Cha from " + $("#name").value.trim(), $("#msg").value.trim()].filter(Boolean).join(": ").slice(0, 70) || "Cha via KIFF guide";
+  return "upi://pay?" + new URLSearchParams({ pa: UPI, pn: PAYEE, am: a.toFixed(2), cu: "INR", tn: note }).toString().replace(/\+/g, "%20").replace("%40", "@"); // some UPI apps want a plain @ in the UPI ID
+}
+function update() {
+  const a = amount(); out.value = qty;
+  pay.textContent = T.pay(a); pay.href = link(a); pay.setAttribute("aria-disabled", String(!(a > 0)));
+  if (window.qrcode) { const q = qrcode(0, "M"); q.addData(pay.href); q.make(); qr.innerHTML = q.createSvgTag({ margin: 0, scalable: true }); }
+}
+pay.addEventListener("click", e => { if (!DESK) return; e.preventDefault(); update();
+  qr.scrollIntoView({ behavior: "smooth", block: "center" }); qr.classList.remove("flash"); void qr.offsetWidth; qr.classList.add("flash"); });
+items.forEach(b => b.addEventListener("click", () => {
+  items.forEach(x => x.setAttribute("aria-pressed", String(x === b))); price = +b.dataset.price; custom.value = ""; update(); }));
+document.querySelectorAll(".qty button").forEach(b => b.addEventListener("click", () => { qty = Math.min(20, Math.max(1, qty + +b.dataset.d)); custom.value = ""; update(); }));
+custom.addEventListener("input", () => { items.forEach(x => x.setAttribute("aria-pressed", "false")); update(); });
+["#name", "#msg"].forEach(s => $(s).addEventListener("input", update));
+$(".copy").addEventListener("click", async e => { try { await navigator.clipboard.writeText(UPI); e.target.textContent = T.copied; } catch {} });
+addEventListener("load", update); update();
+</script>
+</body>
+</html>
