@@ -2,7 +2,8 @@ name: Daily sync from kiff.in
 
 on:
   schedule:
-    - cron: "30 0 * * *" # 06:00 IST every day
+    # four times a day, off the hour: GitHub delays or skips scheduled runs, so one missed run is covered by the next
+    - cron: "17 0,6,12,18 * * *" # 05:47, 11:47, 17:47, 23:47 IST
   workflow_dispatch: # "Run workflow" button for a manual refresh
 
 permissions:
