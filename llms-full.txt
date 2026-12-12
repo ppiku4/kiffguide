@@ -1,6 +1,6 @@
 # KIFF 32 Schedule — full text
 
-> Unofficial guide to the 32nd Kolkata International Film Festival (KIFF), 16–23 December 2026, Kolkata, India. 283 screenings, 180 films, 15 venues. Data from the official website https://www.kiff.in/schedule, last fetched 2026-12-12 09:33 UTC. Interactive version: https://kiffguide.vercel.app/
+> Unofficial guide to the 32nd Kolkata International Film Festival (KIFF), 16–23 December 2026, Kolkata, India. 283 screenings, 180 films, 15 venues. Data from the official website https://www.kiff.in/schedule, last fetched 2026-12-12 10:42 UTC. Interactive version: https://kiffguide.vercel.app/
 
 ## Venues
 

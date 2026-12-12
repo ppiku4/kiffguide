@@ -102,6 +102,20 @@ const details = new Map();
 for (let i = 0; i < ids.length; i += 4) // 4 at a time: polite to the festival server
   await Promise.all(ids.slice(i, i + 4).map(async id => details.set(id, (await get(`/api/public/movie/${id}`)).movie ?? {})));
 
+// ---------- trailers ----------
+// Only public YouTube / Vimeo links become trailers; Drive, Dropbox and password-protected links were sent privately to the festival.
+const EXTRA_TRAILERS = JSON.parse(fs.readFileSync(new URL("./trailers-extra.json", import.meta.url), "utf8")); // film id -> YouTube id, checked by hand
+const videoOf = raw => { raw = String(raw || "").trim(); if (/password|pwd/i.test(raw)) return null;
+  const u = raw.match(/https?:\/\/\S+/)?.[0] || "";
+  const yt = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/);
+  if (yt) return { yt: yt[1] };
+  const vm = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/);
+  return vm ? { vm: vm[1], ...(vm[2] && { h: vm[2] }) } : null; };
+const videoURL = v => v.yt ? `https://www.youtube.com/watch?v=${v.yt}` : `https://vimeo.com/${v.vm}${v.h ? "/" + v.h : ""}`;
+// oEmbed answers only for public videos that may be embedded; a network failure keeps the trailer
+const embeddable = async v => { try { const ep = v.yt ? "https://www.youtube.com/oembed?format=json&url=" : "https://vimeo.com/api/oembed.json?url=";
+  const r = await fetch(ep + encodeURIComponent(videoURL(v)), { signal: AbortSignal.timeout(15000) }); return r.ok || r.status >= 500; } catch { return true; } };
+
 // ---------- build ----------
 const films = {};
 for (const x of sched) for (const f of x.films) {
@@ -131,7 +145,7 @@ for (const x of sched) for (const f of x.films) {
     thumb: s.poster_url ? BASE + s.poster_url : "",
     synopsis: clean(m.synopsis),
     synopsis_bn: BN[id] && m.synopsis && BN[id].en === sha(clean(m.synopsis)) ? BN[id].bn : "",
-    trailer: (m.trailer_link || "").trim().split(/\s+/)[0].match(/^https?:\/\/\S+$/)?.[0] ?? "", // URL only: some entries have notes pasted after it
+    trailer: videoOf(m.trailer_link) || (EXTRA_TRAILERS[id] ? { yt: EXTRA_TRAILERS[id] } : null),
   };
 }
 // ---------- posters: kept in the repo as small WebP copies, so the page doesn't pull kiff.in's full-size files ----------
@@ -199,6 +213,12 @@ const mapsFor = v => { const q = VENUES.find(([n]) => n === v)?.[1] ?? v + ", Ko
 const venues = venueList.map(v => ({ name: v, maps: mapsFor(v) }));
 
 const data = { generatedAt: new Date().toISOString(), source: `${BASE}/schedule`, venues, films, posters, screenings };
+
+const withTrailer = Object.values(films).filter(f => f.trailer);
+for (let i = 0; i < withTrailer.length; i += 4)
+  await Promise.all(withTrailer.slice(i, i + 4).map(async f => { if (await embeddable(f.trailer)) return;
+    const extra = EXTRA_TRAILERS[f.id]; f.trailer = extra && extra !== f.trailer.yt ? { yt: extra } : null; })); // dead kiff.in link: use the checked YouTube one
+console.log(`trailers: ${Object.values(films).filter(f => f.trailer).length} films`);
 
 // ---------- write ----------
 const html = fs.readFileSync(PAGE, "utf8");
