@@ -62,6 +62,9 @@ h1 { font-size: clamp(2rem, 8vw, 2.6rem); line-height: 1.1; color: var(--butter)
 .qr.flash { animation: flash .5s var(--ease); }
 @keyframes flash { 50% { box-shadow: 0 0 0 6px var(--coral); } }
 .save { display: block; margin: 12px auto 0; padding: 11px 18px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); background: var(--surface); color: var(--mint); font-size: .88rem; }
+.apps { display: none; gap: 8px; margin-top: 10px; }
+.apps a { flex: 1; text-align: center; padding: 11px 4px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font-size: .85rem; text-decoration: none; }
+@media (pointer: coarse) { .apps { display: flex; } }
 .note { margin-top: 12px; text-align: center; color: var(--text-3); font-size: .82rem; }
 .upi { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--text-2); }
 .upi button { color: var(--mint); font-size: .82rem; }
@@ -93,6 +96,8 @@ footer { margin-top: 36px; text-align: center; color: var(--text-3); font-size: 
   <textarea class="field" id="msg" rows="2" maxlength="60" placeholder="Say something (optional)" data-ph="msg"></textarea>
 
   <a class="pay" href="#">Send ₹15 via UPI</a>
+  <!-- phones only: these just open the app, with no UPI ID or amount -->
+  <nav class="apps" aria-label="Open a UPI app"><a href="tez://">Open GPay</a><a href="phonepe://">Open PhonePe</a><a href="paytmmp://">Open Paytm</a></nav>
   <div class="qr" aria-hidden="true"></div>
   <button type="button" class="save" data-t="save">Download QR (works from Gallery)</button>
   <p class="note"><span data-t="direct">Goes straight to</span><br><span class="upi"><b>guinsubham-3@okicici</b> <button type="button" class="copy" data-t="copy">Copy UPI ID</button></span></p>
