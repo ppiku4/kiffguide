@@ -36,7 +36,10 @@ state.group.venue = VENUES.find(v => todays.some(s => s.venue === v)) ?? VENUES[
 const groupsFor = `);
 sub("(saved || screenings).filter(matches)", "(saved || todays).filter(matches)");
 sub('$(".pills").hidden = isMine;', '$(".pills").hidden = isMine || state.mode === "date";');
-sub('href="today.html"><span aria-hidden="true">📅</span> <span>Today\'s screenings', 'href="./"><span aria-hidden="true">📅</span> <span>Full schedule');
+sub('<a class="top-link" href="today.html">', '<a class="top-link" href="./">');
+sub('data-i18n="todayLink">Today\'s screenings', 'data-i18n="todayLink">Full Schedule');
+sub('todayLink: "Today\'s screenings"', 'todayLink: "Full Schedule"');
+sub('todayLink: "আজকের প্রদর্শন"', 'todayLink: "পুরো সূচি"');
 sub("const featureFilms = [...new Map(screenings.filter(", "const featureFilms = [...new Map(todays.filter(");
 // header numbers follow the visitor's day too
 sub(/const stats = \{[^}]*\};/, `const stats = { films: new Set(todays.flatMap(s => s.filmIds || [])).size, shows: todays.length, venues: new Set(todays.map(s => s.venue)).size };`);

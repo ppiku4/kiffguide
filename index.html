@@ -104,6 +104,10 @@ img { display: block; }
 .clear-film { padding: 6px 14px; border-radius: 999px; background: var(--butter); color: var(--on-accent); font-size: .82rem; font-weight: 600; }
 .clear-film:active { transform: scale(.96); }
 
+.top-link { display: flex; width: fit-content; margin: 14px auto 4px; align-items: center; gap: 6px; min-height: 40px; padding: 0 18px; border-radius: 999px;
+  background: var(--coral); color: var(--on-accent); font-size: .85rem; font-weight: 600; text-decoration: none; }
+.top-link:active { transform: scale(.95); }
+
 /* ---------- Language switch (top of page) ---------- */
 .lang { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 16px; z-index: 30; display: inline-flex; padding: 3px; border-radius: 999px;
   background: rgba(253,248,230,.08); border: 1px solid var(--line); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
@@ -432,7 +436,8 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
 
 <header class="hero">
   <h1><span class="line"><span data-i18n="h1">32nd Kolkata<br class="dbr"> International Film Festival</span></span></h1>
-  <p class="subhead" data-i18n="subhead">KIFF 32 Schedule</p>
+  <p class="subhead" data-i18n="subhead">KIFF 2026 Schedule</p>
+  <a class="top-link" href="today.html"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5.5 1.5v3M10.5 1.5v3"/></svg><span data-i18n="todayLink">Today's screenings</span></a>
   <p class="howto" data-i18n="howto">Every screening in one place. Switch between <b>Date</b> and <b>Venue</b>, search by film, director or country, and tap any card or poster for its synopsis, all show times and a map.</p>
   <p class="dates" data-i18n="dates">16 – 23 December 2026 · Kolkata</p>
   <div class="stats">
@@ -473,7 +478,6 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
 <div class="toast" role="status" aria-live="polite" hidden></div>
 
 <footer>
-  <a class="tea" href="today.html"><span aria-hidden="true">📅</span> <span>Today's screenings</span></a>
   <a class="tea" href="cha.html"><span aria-hidden="true">☕</span> <span data-i18n="tea">Buy Me a Cha</span></a>
   <a class="tea report" data-report hidden target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> <span data-i18n="report">Suggestion / Report an error</span></a>
   <p data-i18n="foot1"></p>
@@ -527,7 +531,7 @@ const SEL_A = '<a href="https://www.kiff.in/official-selection" target="_blank" 
 const SCHED_A = '<a href="https://www.kiff.in/schedule" target="_blank" rel="noopener">kiff.in/schedule</a>';
 const I18N = {
   en: {
-    h1: "32nd Kolkata<br class=\"dbr\"> International Film Festival", subhead: "KIFF 32 Schedule", howto: "Every screening in one place. Switch between <b>Date</b> and <b>Venue</b>, search by film, director or country, and tap any card or poster for its synopsis, all show times and a map.", tea: "Buy Me a Cha", pdf: "Download schedule (PDF)", dates: "16 – 23 December 2026 · Kolkata",
+    h1: "32nd Kolkata<br class=\"dbr\"> International Film Festival", subhead: "KIFF 2026 Schedule", todayLink: "Today's screenings", howto: "Every screening in one place. Switch between <b>Date</b> and <b>Venue</b>, search by film, director or country, and tap any card or poster for its synopsis, all show times and a map.", tea: "Buy Me a Cha", pdf: "Download schedule (PDF)", dates: "16 – 23 December 2026 · Kolkata",
     films: "Films", shows: "Screenings", venues: "Venues", brand: "KIFF <em>32</em> Schedule", byDate: "Date", byVenue: "Venue",
     search: "Search films, directors, countries", searchShort: "Search…", filter: "Filter by section", allSections: "All sections",
     notice: u => `<b>Unofficial guide.</b> Data from ${KIFF_A}, refreshed daily · Made with AI agents · Updated ${u}`,
@@ -556,7 +560,7 @@ const I18N = {
     map: "Map", onMaps: v => `${v} on Google Maps`, poster: t => `Poster for ${t}`, visits: n => `${n} visit${n === 1 ? "" : "s"}`, close: "Close",
   },
   bn: {
-    h1: "৩২তম কলকাতা<br class=\"dbr\"> আন্তর্জাতিক চলচ্চিত্র উৎসব", subhead: "KIFF ৩২ সূচি", howto: "সব প্রদর্শন এক জায়গায়। <b>তারিখ</b> বা <b>প্রেক্ষাগৃহ</b> ধরে দেখুন, ছবি, পরিচালক বা দেশের নাম দিয়ে খুঁজুন, আর যেকোনো কার্ড বা পোস্টারে ট্যাপ করে কাহিনিসংক্ষেপ, সব শো-এর সময় ও ম্যাপ দেখুন।", tea: "এক কাপ চা খাওয়ান", pdf: "সূচি ডাউনলোড (PDF)", dates: "১৬ – ২৩ ডিসেম্বর ২০২৬ · কলকাতা",
+    h1: "৩২তম কলকাতা<br class=\"dbr\"> আন্তর্জাতিক চলচ্চিত্র উৎসব", subhead: "KIFF ২০২৬ সূচি", todayLink: "আজকের প্রদর্শন", howto: "সব প্রদর্শন এক জায়গায়। <b>তারিখ</b> বা <b>প্রেক্ষাগৃহ</b> ধরে দেখুন, ছবি, পরিচালক বা দেশের নাম দিয়ে খুঁজুন, আর যেকোনো কার্ড বা পোস্টারে ট্যাপ করে কাহিনিসংক্ষেপ, সব শো-এর সময় ও ম্যাপ দেখুন।", tea: "এক কাপ চা খাওয়ান", pdf: "সূচি ডাউনলোড (PDF)", dates: "১৬ – ২৩ ডিসেম্বর ২০২৬ · কলকাতা",
     films: "ছবি", shows: "প্রদর্শন", venues: "প্রেক্ষাগৃহ", brand: "KIFF <em>৩২</em> সূচি", byDate: "তারিখ", byVenue: "প্রেক্ষাগৃহ",
     search: "ছবি, পরিচালক, দেশ খুঁজুন", searchShort: "খুঁজুন…", filter: "বিভাগ অনুযায়ী দেখুন", allSections: "সব বিভাগ",
     notice: u => `<b>অনানুষ্ঠানিক গাইড।</b> তথ্য ${KIFF_A} থেকে, প্রতিদিন আপডেট · এআই এজেন্টের সাহায্যে তৈরি · শেষ আপডেট ${u}`,
