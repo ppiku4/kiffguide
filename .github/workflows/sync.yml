@@ -4,6 +4,7 @@ on:
   schedule:
     # four times a day, off the hour: GitHub delays or skips scheduled runs, so one missed run is covered by the next
     - cron: "17 0,6,12,18 * * *" # 05:47, 11:47, 17:47, 23:47 IST
+    - cron: "37 18 * * *" # 00:07 IST, rolls today.html over
   workflow_dispatch: # "Run workflow" button for a manual refresh
 
 permissions:
@@ -22,12 +23,13 @@ jobs:
           node-version: 22
       - run: npm install --no-save --no-package-lock --no-audit --no-fund sharp@0.34   # resizes new posters; no package.json so Vercel skips npm
       - run: node sync.mjs
+      - run: node today.mjs
       - run: node pdf.mjs   # google-chrome is preinstalled on ubuntu runners
       - name: Commit the refreshed page (Vercel redeploys on push)
         run: |
           git config user.name "kiffguide-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html sitemap.xml kiff32-schedule.pdf llms-full.txt
+          git add index.html today.html sitemap.xml kiff32-schedule.pdf llms-full.txt
           git add -A posters
           git commit -m "Daily sync from kiff.in" || echo "No changes"
           git push
