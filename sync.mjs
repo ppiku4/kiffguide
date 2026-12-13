@@ -33,6 +33,15 @@ const CATEGORY_FIX = { "Alexzander Cluge": "Alexander Kluge", "Janesh Mukherjee"
 const EVENT_FIX = { "Fous Ireland": "Focus Ireland", "Utam Kumar at 100": "Uttam Kumar at 100", "opinoins": "opinions" };
 const SECTION_PREFIX = { "Focus: Ireland": "Focus Ireland: ", "Centenary Tribute": "Centenary Tribute: ", "Special Tribute": "Special Tribute: ", "Short & Documentary": "" };
 // Speaker details for talks, from the official KIFF programme PDF (the website lists none). Key: venue|date|time
+// kiff.in's synopsis for Kuroi Ame (Black Rain) lost its first words; the film is set five years after the bombing.
+// Each pair only applies while the broken text is still there.
+const SYNOPSIS_FIX = [
+  [/^e years following the atomic bombing/, "Five years following the atomic bombing"],
+  [/Set against the sacred Kotebetta hill, this heartfelt drama$/, "It is a heartfelt drama set against the sacred Kotebetta hill."], // Kote Betta: kiff.in cuts off the last sentence
+  ["nomination: Palme d'Or", "Nomination: Palme d'Or"],
+  ["হিরোশিমায় পরমাণু বোমা ফেলার পরের বছরগুলোয়", "হিরোশিমায় পরমাণু বোমা ফেলার পাঁচ বছর পরে"],
+];
+const fixSynopsis = t => SYNOPSIS_FIX.reduce((s, [from, to]) => s.replace(from, to), t);
 const EVENT_NOTES = {
   "Sisir Mancha|2026-12-17|3:00 PM": "Speaker: Anupam Kher · Introduced by Prosenjit Chatterjee",
   "Sisir Mancha|2026-12-18|3:00 PM": "Delegation from Ireland · Speaker: Swapan Mallick · Moderator: Ashoke Viswanathan",
@@ -143,8 +152,8 @@ for (const x of sched) for (const f of x.films) {
     mins: +f.film_length ? Math.round(+f.film_length) : null,
     poster: s.film_poster ? `${BASE}/uploads/film_poster/${s.film_poster}` : "",
     thumb: s.poster_url ? BASE + s.poster_url : "",
-    synopsis: clean(m.synopsis),
-    synopsis_bn: BN[id] && m.synopsis && BN[id].en === sha(clean(m.synopsis)) ? BN[id].bn : "",
+    synopsis: fixSynopsis(clean(m.synopsis)),
+    synopsis_bn: fixSynopsis(BN[id] && m.synopsis && BN[id].en === sha(clean(m.synopsis)) ? BN[id].bn : ""),
     trailer: videoOf(m.trailer_link) || (EXTRA_TRAILERS[id] ? { yt: EXTRA_TRAILERS[id] } : null),
   };
 }
