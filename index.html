@@ -91,6 +91,8 @@ img { display: block; }
 
 .marquee { margin: 34px -24px 0; padding: 14px 0 34px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; user-select: none; -webkit-user-select: none; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .marquee::-webkit-scrollbar { display: none; }
+.marquee { min-height: 240px; }
+@media (max-width: 640px) { .marquee { min-height: 166px; } }
 .marquee.dragging { cursor: grabbing; }
 .marquee-track { display: flex; gap: 14px; width: max-content; }
 .marquee button { flex: none; padding: 0; border-radius: 12px; transition: transform .25s var(--ease), box-shadow .25s; -webkit-tap-highlight-color: transparent; }
@@ -431,14 +433,14 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
 <header class="hero">
   <h1><span class="line"><span data-i18n="h1">32nd Kolkata<br class="dbr"> International Film Festival</span></span></h1>
   <p class="subhead" data-i18n="subhead">KIFF 32 Schedule</p>
-  <p class="howto" data-i18n="howto"></p>
+  <p class="howto" data-i18n="howto">Every screening in one place. Switch between <b>Date</b> and <b>Venue</b>, search by film, director or country, and tap any card or poster for its synopsis, all show times and a map.</p>
   <p class="dates" data-i18n="dates">16 – 23 December 2026 · Kolkata</p>
   <div class="stats">
     <div class="stat"><b data-count="films">180</b><span data-i18n="films">Films</span></div>
     <div class="stat"><b data-count="shows">283</b><span data-i18n="shows">Screenings</span></div>
     <div class="stat"><b data-count="venues">15</b><span data-i18n="venues">Venues</span></div>
   </div>
-  <p class="notice" role="note" data-i18n="notice"></p>
+  <p class="notice" role="note" data-i18n="notice"><b>Unofficial guide.</b> Data from <a href="https://www.kiff.in/schedule" target="_blank" rel="noopener">kiff.in</a>, refreshed daily · Made with AI agents · Updated …</p>
   <div class="marquee"><div class="marquee-track"></div></div>
 </header>
 
