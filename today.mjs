@@ -24,6 +24,9 @@ sub(/<!--static-->[\s\S]*?<!--\/static-->/, `<!--static--><section class="static
 for (const [k, v] of Object.entries({ films, shows: shows.length, venues }))
   html = html.replace(new RegExp(`(<b data-count="${k}">)[^<]*`), `$1${v}`);
 
+// the Q&A lives on the main page only
+sub(/<section class="faq">[\s\S]*?<\/section>\n/, "");
+
 // in the browser the day follows the visitor's clock (IST), even if this build is old
 sub("let lang = \"en\";", `const IST = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
 const TODAY = IST < "2026-12-16" ? 16 : Math.min(+IST.slice(8), 23);

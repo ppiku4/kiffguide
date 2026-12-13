@@ -357,6 +357,11 @@ footer .seo { max-width: 760px; margin: 14px auto 0; font-size: .7rem; line-heig
 .visits { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 16px; z-index: 30; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 999px;
   background: rgba(253,248,230,.08); border: 1px solid var(--line); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: var(--text-2); font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .visits[hidden] { display: none; }
+.faq { max-width: 760px; margin: 32px auto; padding: 0 20px; line-height: 1.55; }
+.faq h2 { font-size: 1.15rem; margin: 0 0 12px; }
+.faq h3 { font-size: .95rem; margin: 16px 0 4px; }
+.faq p { margin: 0; color: var(--text-3); font-size: .85rem; }
+.faq a { color: inherit; }
 footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0 20px 48px; }
 
 
@@ -481,6 +486,7 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
   <a class="tea report" data-report hidden target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> <span data-i18n="report">Suggestion / Report an error</span></a>
   <p data-i18n="foot1"></p>
   <p data-i18n="foot2"></p>
+  <p data-i18n="about">An independent guide for Kolkata's film lovers. Schedule sourced from kiff.in and refreshed four times a day.</p>
   <p class="seo">KIFF 2026 schedule: every film, talk and screening time of the 32nd Kolkata International Film Festival, 16–23 December 2026, by date or by venue, at Nandan-I, Nandan-II, Nandan-III, Rabindra Sadan, Sisir Mancha, Mohar Kunja, Radha Studio, New Empire, Nazrul Tirtha I, Nazrul Tirtha II, Rabindra Okakura Bhavan, PVR Diamond Plaza, PVR Mani Square, Inox South City and Inox Quest Mall.<br><span lang="bn">কলকাতা আন্তর্জাতিক চলচ্চিত্র উৎসব ২০২৬-এর সম্পূর্ণ সূচি: তারিখ ও প্রেক্ষাগৃহ অনুযায়ী প্রতিটি ছবি ও প্রদর্শনের সময়।</span></p>
 </footer>
 
@@ -535,6 +541,16 @@ const I18N = {
     search: "Search films, directors, countries", searchShort: "Search…", filter: "Filter by section", allSections: "All sections",
     notice: u => `<b>Unofficial guide.</b> Data from ${KIFF_A}, refreshed daily · Made with AI agents · Updated ${u}`,
     foot1: u => `All data fetched from the official KIFF website, ${SCHED_A} and ${SEL_A}. Updates daily · last updated ${u}.`,
+    faqH: 'Questions about KIFF 2026',
+    q1: 'When is KIFF 2026?',
+    a1: 'The 32nd Kolkata International Film Festival runs from 16 to 23 December 2026.',
+    q2: 'Where are the films shown?',
+    a2: 'At venues across Kolkata, including Nandan, Rabindra Sadan, Sisir Mancha, Radha Studio and selected multiplexes. Each screening above lists its venue.',
+    q3: 'How do I get in?',
+    a3: 'Online delegate registration on kiff.in was open from 5 to 30 November 2026 and has now closed. For other ways to attend, check kiff.in or ask at the venue.',
+    q4: 'Can I download the schedule?',
+    a4: 'Yes. <a href="kiff32-schedule.pdf">Download the KIFF 2026 schedule as a PDF</a>.',
+    about: "An independent guide for Kolkata's film lovers. Schedule sourced from kiff.in and refreshed four times a day.",
     foot2: "Unofficial page, made with the help of AI agents. Not affiliated with the festival. Spellings of some names corrected against IMDb and Wikipedia.",
     programmes: n => `${n} ${n === 1 ? "programme" : "programmes"}`, nVenues: n => `${n} venue${n > 1 ? "s" : ""}`, nDays: n => `${n} day${n > 1 ? "s" : ""}`,
     nShows: n => `${n} show${n === 1 ? "" : "s"}`, nFilms: n => `${n} films`, mins: n => `${n} min`,
@@ -564,6 +580,16 @@ const I18N = {
     search: "ছবি, পরিচালক, দেশ খুঁজুন", searchShort: "খুঁজুন…", filter: "বিভাগ অনুযায়ী দেখুন", allSections: "সব বিভাগ",
     notice: u => `<b>অনানুষ্ঠানিক গাইড।</b> তথ্য ${KIFF_A} থেকে, প্রতিদিন আপডেট · এআই এজেন্টের সাহায্যে তৈরি · শেষ আপডেট ${u}`,
     foot1: u => `সব তথ্য KIFF-এর অফিসিয়াল ওয়েবসাইট ${SCHED_A} ও ${SEL_A} থেকে নেওয়া। প্রতিদিন আপডেট হয় · শেষ আপডেট: ${u}।`,
+    faqH: 'KIFF ২০২৬ নিয়ে প্রশ্ন',
+    q1: 'KIFF ২০২৬ কবে?',
+    a1: '৩২তম কলকাতা আন্তর্জাতিক চলচ্চিত্র উৎসব চলবে ১৬ থেকে ২৩ ডিসেম্বর ২০২৬।',
+    q2: 'ছবিগুলো কোথায় দেখানো হবে?',
+    a2: 'কলকাতার নানা প্রেক্ষাগৃহে, যেমন নন্দন, রবীন্দ্র সদন, শিশির মঞ্চ, রাধা স্টুডিও ও কয়েকটি মাল্টিপ্লেক্সে। উপরের প্রতিটি প্রদর্শনের সঙ্গে প্রেক্ষাগৃহের নাম আছে।',
+    q3: 'কীভাবে ঢুকব?',
+    a3: 'kiff.in-এ অনলাইন ডেলিগেট রেজিস্ট্রেশন ৫ থেকে ৩০ নভেম্বর ২০২৬ পর্যন্ত খোলা ছিল, এখন বন্ধ। অন্য উপায় জানতে kiff.in দেখুন বা প্রেক্ষাগৃহে খোঁজ নিন।',
+    q4: 'সূচি কি ডাউনলোড করা যায়?',
+    a4: 'হ্যাঁ। <a href="kiff32-schedule.pdf">KIFF ২০২৬ সূচি PDF ডাউনলোড করুন</a>।',
+    about: 'কলকাতার সিনেমাপ্রেমীদের জন্য একটি স্বাধীন গাইড। সূচি kiff.in থেকে নেওয়া, দিনে চারবার আপডেট হয়।',
     foot2: "অনানুষ্ঠানিক পেজ, এআই এজেন্টের সাহায্যে তৈরি। উৎসব কর্তৃপক্ষের সঙ্গে যুক্ত নয়। কিছু নামের বানান IMDb ও উইকিপিডিয়া মিলিয়ে সংশোধিত।",
     programmes: n => `${num(n)}টি অনুষ্ঠান`, nVenues: n => `${num(n)}টি প্রেক্ষাগৃহ`, nDays: n => `${num(n)} দিন`,
     nShows: n => `${num(n)}টি শো`, nFilms: n => `${num(n)}টি ছবি`, mins: n => `${num(n)} মিনিট`,
