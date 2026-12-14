@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="qS7EUPnlGusSeib6dweY15hucqaXrKEsrN3cshCTFKg">
-<title>KIFF 2026 Schedule (PDF) | 32nd Kolkata Film Festival</title>
-<meta name="description" content="KIFF 2026 movie list and show timings: unofficial schedule for the 32nd Kolkata Film Festival, 16–23 Dec, by date or venue, with posters and maps.">
+<title>KIFF 2026 | Movies | Screens | Schedule – Kolkata Film Fest</title>
+<meta name="description" content="KIFF 2026 schedule: 180 movies on 15 Kolkata screens, 16–23 Dec. Browse every show by date or venue, watch trailers and plan your festival.">
 <link rel="canonical" href="https://kiffguide.vercel.app/">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KIFF 32 Schedule">
-<meta property="og:title" content="KIFF 2026 Schedule (PDF) | 32nd Kolkata Film Festival">
-<meta property="og:description" content="KIFF 2026 movie list and show timings: unofficial schedule for the 32nd Kolkata Film Festival, 16–23 Dec, by date or venue, with posters and maps.">
+<meta property="og:title" content="KIFF 2026 | Movies | Screens | Schedule – Kolkata Film Fest">
+<meta property="og:description" content="KIFF 2026 schedule: 180 movies on 15 Kolkata screens, 16–23 Dec. Browse every show by date or venue, watch trailers and plan your festival.">
 <meta property="og:url" content="https://kiffguide.vercel.app/">
 <meta property="og:image" content="https://kiffguide.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -20,8 +20,8 @@
 <meta property="og:locale" content="en_IN">
 <meta property="og:locale:alternate" content="bn_IN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="KIFF 2026 Schedule (PDF) | 32nd Kolkata Film Festival">
-<meta name="twitter:description" content="KIFF 2026 movie list and show timings: unofficial schedule for the 32nd Kolkata Film Festival, 16–23 Dec, by date or venue, with posters and maps.">
+<meta name="twitter:title" content="KIFF 2026 | Movies | Screens | Schedule – Kolkata Film Fest">
+<meta name="twitter:description" content="KIFF 2026 schedule: 180 movies on 15 Kolkata screens, 16–23 Dec. Browse every show by date or venue, watch trailers and plan your festival.">
 <meta name="twitter:image" content="https://kiffguide.vercel.app/og-image.png">
 <!-- festival facts for search engines; static on purpose (dates and venues don't change daily) -->
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"KIFF 32 Schedule (unofficial guide)","url":"https://kiffguide.vercel.app/","inLanguage":["en","bn"],"description":"Unofficial schedule guide for the 32nd Kolkata International Film Festival, with data from the official website kiff.in."},{"@context":"https://schema.org","@type":"Festival","name":"32nd Kolkata International Film Festival","alternateName":["KIFF 2026","KIFF 32"],"startDate":"2026-12-16","endDate":"2026-12-23","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","description":"Eight days of film screenings, talks and master classes across 15 venues in Kolkata.","image":["https://kiffguide.vercel.app/og-image.png"],"url":"https://www.kiff.in/","location":[{"@type":"Place","name":"Nandan-I","address":{"@type":"PostalAddress","addressLocality":"Kolkata","addressRegion":"West Bengal","addressCountry":"IN"}},{"@type":"Place","name":"Nandan-II","address":{"@type":"PostalAddress","addressLocality":"Kolkata","addressRegion":"West Bengal","addressCountry":"IN"}},{"@type":"Place","name":"Nandan-III","address":{"@type":"PostalAddress","addressLocality":"Kolkata","addressRegion":"West Bengal","addressCountry":"IN"}},{"@type":"Place","name":"Rabindra Sadan","address":{"@type":"PostalAddress","addressLocality":"Kolkata","addressRegion":"West Bengal","addressCountry":"IN"}},{"@type":"Place","name":"Sisir Mancha","address":{"@type":"PostalAddress","addressLocality":"Kolkata","addressRegion":"West Bengal","addressCountry":"IN"}},{"@type":"Place","name":"Mohar Kunja","address":{"@type":"PostalAddress","addressLocality":"Kolkata","addressRegion":"West Bengal","addressCountry":"IN"}},{"@type":"Place","name":"Radha Studio","address":{"@type":"PostalAddress","addressLocality":"Kolkata","addressRegion":"West Bengal","addressCountry":"IN"}},{"@type":"Place","name":"New Empire","address":{"@type":"PostalAddress","addressLocality":"Kolkata","addressRegion":"West Bengal","addressCountry":"IN"}},{"@type":"Place","name":"Nazrul Tirtha I","address":{"@type":"PostalAddress","addressLocality":"Kolkata","addressRegion":"West Bengal","addressCountry":"IN"}},{"@type":"Place","name":"Nazrul Tirtha II","address":{"@type":"PostalAddress","addressLocality":"Kolkata","addressRegion":"West Bengal","addressCountry":"IN"}},{"@type":"Place","name":"Rabindra Okakura Bhavan","address":{"@type":"PostalAddress","addressLocality":"Kolkata","addressRegion":"West Bengal","addressCountry":"IN"}},{"@type":"Place","name":"PVR Diamond Plaza","address":{"@type":"PostalAddress","addressLocality":"Kolkata","addressRegion":"West Bengal","addressCountry":"IN"}},{"@type":"Place","name":"PVR Mani Square","address":{"@type":"PostalAddress","addressLocality":"Kolkata","addressRegion":"West Bengal","addressCountry":"IN"}},{"@type":"Place","name":"Inox South City","address":{"@type":"PostalAddress","addressLocality":"Kolkata","addressRegion":"West Bengal","addressCountry":"IN"}},{"@type":"Place","name":"Inox Quest Mall","address":{"@type":"PostalAddress","addressLocality":"Kolkata","addressRegion":"West Bengal","addressCountry":"IN"}}],"organizer":{"@type":"Organization","name":"Kolkata International Film Festival","url":"https://www.kiff.in/"}}]</script>
@@ -518,6 +518,8 @@ window.SCHEDULE = {"generatedAt":"2026-12-14T00:30:44.942Z","source":"https://ww
 // data comes from kiff.in via sync.mjs
 const D = window.SCHEDULE;
 const KIFF = Object.fromEntries(Object.values(D.films).map(f => [f.title, f]));
+// poster alt text: "Poster for Nayak (The Hero), Satyajit Ray, 1966"
+const altOf = title => { const k = KIFF[title] || {}; return t("poster", title + (k.eng && k.eng !== title ? ` (${k.eng})` : "")) + (k.dir ? `, ${k.dir}` : "") + (k.year ? `, ${k.year}` : ""); };
 const PKG = {}; // one shared array per programme, so "Also screening" can match programmes by identity
 const screenings = D.screenings.map(s => { const fs = (s.filmIds || []).map(i => D.films[i]);
   return s.kind === "film" ? { ...s, film: fs[0] } : s.kind === "package" ? { ...s, films: PKG[s.filmIds.join()] ??= fs } : s; });
@@ -898,11 +900,11 @@ function listPDF(list) {
 function posterHTML(s) {
   if (s.kind === "film") {
     const k = KIFF[s.film.title];
-    return k ? `<img src="${esc(img(k.thumb, 384))}" data-o="${esc(k.thumb)}" alt="" loading="lazy" decoding="async" data-loading onload="this.removeAttribute('data-loading')" ${IMG_FALLBACK}><div class="fallback" style="z-index:-1">${ICON.film}<b>${esc(s.title)}</b></div>`
+    return k ? `<img src="${esc(img(k.thumb, 384))}" data-o="${esc(k.thumb)}" alt="${esc(altOf(s.film.title))}" loading="lazy" decoding="async" data-loading onload="this.removeAttribute('data-loading')" ${IMG_FALLBACK}><div class="fallback" style="z-index:-1">${ICON.film}<b>${esc(s.title)}</b></div>`
              : `<div class="fallback">${ICON.film}<b>${esc(s.title)}</b></div>`;
   }
   if (s.kind === "package") {
-    return `<div class="collage">${s.films.slice(0, 4).map(f => `<img src="${esc(img(KIFF[f.title]?.thumb, 256))}" data-o="${esc(KIFF[f.title]?.thumb || "")}" alt="" loading="lazy" ${IMG_FALLBACK}>`).join("")}</div>
+    return `<div class="collage">${s.films.slice(0, 4).map(f => `<img src="${esc(img(KIFF[f.title]?.thumb, 256))}" data-o="${esc(KIFF[f.title]?.thumb || "")}" alt="${esc(altOf(f.title))}" loading="lazy" ${IMG_FALLBACK}>`).join("")}</div>
             <span class="count-badge">${t("nFilms", s.films.length)}</span>`;
   }
   return `<div class="fallback">${ICON.mic}<b>${esc(s.title)}</b></div>`;
@@ -1081,7 +1083,7 @@ function sheetHTML(s) {
   const head = `<span class="sec" style="--c:${tone(s.section)}">${esc(secName(s.section))}</span>`;
   if (s.kind === "film") {
     const f = s.film, k = KIFF[f.title] || {};
-    return `<div class="big-poster">${k.poster ? bigImg(f, t("poster", f.title)) : `<div class="fallback" style="--c:${tone(s.section)}">${ICON.film}<b>${esc(f.title)}</b></div>`}</div>
+    return `<div class="big-poster">${k.poster ? bigImg(f, altOf(f.title)) : `<div class="fallback" style="--c:${tone(s.section)}">${ICON.film}<b>${esc(f.title)}</b></div>`}</div>
       <div>${head}<h2 id="sheet-title">${esc(f.title)}</h2>${f.eng ? `<p class="eng">${esc(f.eng)}</p>` : ""}
         <div class="facts"><span>${t("dir")} ${esc(f.dir)}</span>${f.country ? `<span>${esc(f.country)}</span>` : ""}${f.year ? `<span>${num(f.year)}</span>` : ""}${f.mins ? `<span>${t("mins", f.mins)}</span>` : ""}</div>
         ${k.synopsis ? `<p class="synopsis"${syn(k) === k.synopsis ? "" : ' lang="bn"'}>${esc(syn(k))}</p>` : ""}
@@ -1091,12 +1093,12 @@ function sheetHTML(s) {
       </div>`;
   }
   if (s.kind === "package") {
-    return `<div class="big-poster"><div class="collage">${s.films.slice(0, 4).map(f => bigImg(f, "")).join("")}</div></div>
+    return `<div class="big-poster"><div class="collage">${s.films.slice(0, 4).map(f => bigImg(f, altOf(f.title))).join("")}</div></div>
       <div>${head}<h2 id="sheet-title">${t("pkgTitle")}</h2>
         <div class="facts"><span>${t("medDate", s.day)}</span><span>${fmtTime(s.time)}</span><span>${esc(vName(s.venue))} ${mapLink(s.venue)}</span><span>${t("nFilms", s.films.length)} · ${t("mins", pkgMins(s))}</span></div>
         <div class="actions" style="margin:0 0 6px">${bigAdd(s)}</div>
         <h4>${t("inProgramme")}</h4><div class="pkg-list">${s.films.map(f => { const k = KIFF[f.title] || {}; return `<div class="pkg-item">
-          <img src="${esc(img(k.thumb, 256))}" data-o="${esc(k.thumb || "")}" alt="" loading="lazy" ${IMG_FALLBACK}><div><b>${esc(f.title)}</b>${f.eng ? ` <span class="eng" style="font-size:.85rem">${esc(f.eng)}</span>` : ""}
+          <img src="${esc(img(k.thumb, 256))}" data-o="${esc(k.thumb || "")}" alt="${esc(altOf(f.title))}" loading="lazy" ${IMG_FALLBACK}><div><b>${esc(f.title)}</b>${f.eng ? ` <span class="eng" style="font-size:.85rem">${esc(f.eng)}</span>` : ""}
           <p>${esc([f.dir, f.country, f.year && num(f.year), f.mins && t("mins", f.mins)].filter(Boolean).join(" · "))}</p>
           ${k.synopsis ? `<details><summary>${t("synopsis")}</summary>${esc(syn(k))}</details>` : ""}</div></div>`; }).join("")}</div>
         <h4>${t("also")}</h4>${showsHTML(screenings.filter(o => o.kind === "package" && o.films === s.films), s)}
@@ -1158,8 +1160,8 @@ const totalFilms = new Set(screenings.flatMap(s => filmsOf(s).map(f => f.title))
 const picks = gsap.utils.shuffle(featureFilms.slice()).slice(0, 22);
 const marquee = $(".marquee-track");
 const drawMarquee = () => marquee.innerHTML = [...picks, ...picks].map((f, i) => i < picks.length
-  ? `<button data-film="${esc(f.title)}" aria-label="${esc(t("seeShows", f.title))}"><img src="${esc(img(KIFF[f.title].thumb, 256))}" data-o="${esc(KIFF[f.title].thumb)}" alt="" loading="lazy" draggable="false" ${IMG_FALLBACK}></button>`
-  : `<button data-film="${esc(f.title)}" tabindex="-1" aria-hidden="true"><img src="${esc(img(KIFF[f.title].thumb, 256))}" data-o="${esc(KIFF[f.title].thumb)}" alt="" loading="lazy" draggable="false" ${IMG_FALLBACK}></button>`).join(""); // second copy only makes the loop seamless
+  ? `<button data-film="${esc(f.title)}" aria-label="${esc(t("seeShows", f.title))}"><img src="${esc(img(KIFF[f.title].thumb, 256))}" data-o="${esc(KIFF[f.title].thumb)}" alt="${esc(altOf(f.title))}" loading="lazy" draggable="false" ${IMG_FALLBACK}></button>`
+  : `<button data-film="${esc(f.title)}" tabindex="-1" aria-hidden="true"><img src="${esc(img(KIFF[f.title].thumb, 256))}" data-o="${esc(KIFF[f.title].thumb)}" alt="${esc(altOf(f.title))}" loading="lazy" draggable="false" ${IMG_FALLBACK}></button>`).join(""); // second copy only makes the loop seamless
 drawMarquee();
 // Suggestions and error reports go to a Google Form; its pre-filled link has __FILM__ where the film name goes. Empty = buttons hidden.
 const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSchfpqaGWaWK9xeOmChCOEueQdXF6jy3S7LXf2L9IJjUHUBiA/viewform?usp=pp_url&entry.791623975=__FILM__";
