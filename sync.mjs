@@ -113,6 +113,8 @@ for (let i = 0; i < ids.length; i += 4) // 4 at a time: polite to the festival s
 
 // ---------- trailers ----------
 // Only public YouTube / Vimeo links become trailers; Drive, Dropbox and password-protected links were sent privately to the festival.
+// "how hard to get in without a delegate card", from a festival-goer's guide; keyed venue|day|time, so a moved show loses its rating
+const ENTRY = JSON.parse(fs.readFileSync(new URL("./entry-guide.json", import.meta.url), "utf8"));
 const EXTRA_TRAILERS = JSON.parse(fs.readFileSync(new URL("./trailers-extra.json", import.meta.url), "utf8")); // film id -> YouTube id, checked by hand
 const videoOf = raw => { raw = String(raw || "").trim(); if (/password|pwd/i.test(raw)) return null;
   const u = raw.match(/https?:\/\/\S+/)?.[0] || "";
@@ -204,6 +206,7 @@ const rows = sched.filter(x => x.status == 1 && x.del == 0)
   .sort((a, b) => a.x.date.localeCompare(b.x.date) || a.time.localeCompare(b.time) || (order.get(a.venue) ?? 99) - (order.get(b.venue) ?? 99));
 const screenings = rows.map(({ x, venue, time }, id) => {
   const s = { id, venue, day: +x.date.slice(8, 10), time };
+  const entry = ENTRY[`${venue}|${s.day}|${time}`]; if (entry) s.entry = entry;
   if (x.films.length) {
     s.section = sectionOf(x.films[0].category);
     s.filmIds = x.films.map(f => +f.movie_id);
