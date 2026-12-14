@@ -90,18 +90,25 @@ img { display: block; }
 .nocard { display: block; width: calc(100% - 40px); max-width: 1240px; margin: 8px auto 28px; padding: 20px 22px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 .nocard h2 { font-size: 1.15rem; letter-spacing: -.01em; color: var(--butter); }
 .nocard p { margin-top: 8px; font-size: .9rem; line-height: 1.55; color: var(--text-2); }
-.nocard .nc-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.nocard .nc-legend { margin-top: 12px; display: grid; gap: 6px; font-size: .82rem; color: var(--text-2); }
+.nocard .nc-legend p { margin: 0 0 2px; font-size: .78rem; color: var(--text-3); }
+.nocard .nc-row { display: grid; grid-template-columns: 8.5em 1fr; gap: 10px; align-items: baseline; }
 .nocard .nc-legend .entry { margin: 0; font-size: .82rem; }
 .nocard .btn { margin-top: 14px; }
 .nocard .nc-note { font-size: .78rem; color: var(--text-3); }
 @media (min-width: 721px) {
-  .nc-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 40px; align-items: start; }
-  .nc-body .nc-p { grid-column: 1; grid-row: 1; max-width: 72ch; }
-  .nc-body .nc-legend { grid-column: 2; grid-row: 1; justify-content: flex-end; margin-top: 10px; }
-  .nc-body .btn { grid-column: 2; grid-row: 2; justify-self: end; margin-top: 4px; }
-  .nc-body .nc-note { grid-column: 1; grid-row: 2; align-self: end; max-width: 72ch; }
+  /* text, note, button stack on the left; the dot key is its own column */
+  .nc-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; column-gap: 48px; align-items: start; margin-top: 14px; }
+  .nc-body > * { justify-self: start; }
+  .nocard .nc-body .nc-p { grid-column: 1; grid-row: 1; max-width: 72ch; margin-top: 0; }
+  .nocard .nc-body .nc-note { grid-column: 1; grid-row: 2; max-width: 72ch; margin-top: 10px; }
+  .nocard .nc-body .btn { grid-column: 1; grid-row: 3; margin-top: 16px; }
+  .nocard .nc-body .nc-legend { grid-column: 2; grid-row: 1 / span 3; align-self: stretch; align-content: start; margin-top: 0; padding-left: 32px; border-left: 1px solid var(--line); }
 }
-@media (max-width: 720px) { .nocard { width: auto; margin: 0 16px 18px; padding: 12px 16px; border-radius: 16px; } .nocard h2 { font-size: 1rem; } }
+@media (max-width: 720px) { .nocard { width: auto; margin: 0 16px 18px; padding: 12px 16px; border-radius: 16px; } .nocard h2 { font-size: 1rem; }
+  /* open box says it all: fold the subtitle away */
+  .nocard .nc-sum { overflow: hidden; max-height: 3em; transition: max-height .3s var(--ease), opacity .2s, visibility .3s; }
+  .nocard[open] .nc-sum { max-height: 0; opacity: 0; visibility: hidden; } }
 .howto { max-width: 52ch; margin: 10px auto 0; font-size: .95rem; line-height: 1.55; color: var(--text-2); }
 .hero .dates { margin-top: 18px; font-size: clamp(1.05rem, 2.2vw, 1.35rem); color: var(--text-2); letter-spacing: -.01em; }
 .stats { display: flex; gap: clamp(24px, 6vw, 64px); justify-content: center; margin-top: 34px; }
@@ -482,10 +489,10 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
   <div class="marquee"><div class="marquee-track"></div></div>
 </header>
 <details class="nocard">
-  <summary><h2 data-i18n="ncH">No delegate card?</h2><span class="nc-sum" data-i18n="ncSum">Free pass at the counter · how crowded each show gets</span></summary>
+  <summary><h2 data-i18n="ncH">No delegate card?</h2><span class="nc-sum" data-i18n="ncSum">Free counter passes, plus a crowd guide</span></summary>
   <div class="nc-body">
   <p class="nc-p" data-i18n="ncP">Collect a <b>free pass</b> from the venue's ticket counter before each show. Popular shows draw big crowds, so the harder the rating, the longer the pass queue: from 30 minutes up to 2 hours. Early-morning shows are easiest. Sisir Mancha and the other non-Nandan venues have their own counters.</p>
-  <p class="nc-legend"><span class="entry e-easy" data-i18n="ncE">Easy</span><span class="entry e-moderate" data-i18n="ncM">Moderate</span><span class="entry e-difficult" data-i18n="ncD">Difficult</span><span class="entry e-very" data-i18n="ncV">Very difficult</span></p>
+  <div class="nc-legend"><p data-i18n="ncKey">What the dots on each show mean. No dot means no rating.</p><span class="nc-row"><span class="entry e-easy" data-i18n="ncE">Easy</span><span data-i18n="ncEx">Shortest queue, about 30 minutes</span></span><span class="nc-row"><span class="entry e-moderate" data-i18n="ncM">Moderate</span><span data-i18n="ncMx">Longer wait</span></span><span class="nc-row"><span class="entry e-difficult" data-i18n="ncD">Difficult</span><span data-i18n="ncDx">Long queue, go early</span></span><span class="nc-row"><span class="entry e-very" data-i18n="ncV">Very difficult</span><span data-i18n="ncVx">Longest queue, up to 2 hours</span></span></div>
   <button class="btn primary" type="button" data-show-easy data-i18n="ncBtn">Show easy-to-get-in shows</button>
   <p class="nc-note" data-i18n="ncNote">Ratings from a festival-goer's guide for non-card holders: personal guesswork, not official. Tip: the smaller films rarely screen outside the festival.</p>
   </div>
@@ -581,7 +588,7 @@ const I18N = {
     h1: "32nd Kolkata<br class=\"dbr\"> International Film Festival", subhead: "KIFF 2026 Schedule", todayLink: "Full Schedule", howto: "Every screening in one place. Switch between <b>Date</b> and <b>Venue</b>, search by film, director or country, and tap any card or poster for its synopsis, all show times and a map.", tea: "Buy Me a Cha", pdf: "Download schedule (PDF)", dates: "16 – 23 December 2026 · Kolkata",
     films: "Films", shows: "Screenings", venues: "Venues", brand: "KIFF <em>32</em> Schedule", byDate: "Date", byVenue: "Venue",
     search: "Search films, directors, countries", searchShort: "Search…", filter: "Filter by section", allSections: "All sections",
-    ncH: "No delegate card?", ncSum: "Free pass at the counter · how crowded each show gets", ncP: "Collect a <b>free pass</b> from the venue's ticket counter before each show. Popular shows draw big crowds, so the harder the rating, the longer the pass queue: from 30 minutes up to 2 hours. Early-morning shows are easiest. Sisir Mancha and the other non-Nandan venues have their own counters.",
+    ncH: "No delegate card?", ncSum: "Free counter passes, plus a crowd guide", ncKey: "What the dots on each show mean. No dot means no rating.", ncEx: "Shortest queue, about 30 minutes", ncMx: "Longer wait", ncDx: "Long queue, go early", ncVx: "Longest queue, up to 2 hours", ncP: "Collect a <b>free pass</b> from the venue's ticket counter before each show. Popular shows draw big crowds, so the harder the rating, the longer the pass queue: from 30 minutes up to 2 hours. Early-morning shows are easiest. Sisir Mancha and the other non-Nandan venues have their own counters.",
     ncE: "Easy", ncM: "Moderate", ncD: "Difficult", ncV: "Very difficult", ncBtn: "Show easy-to-get-in shows",
     ncNote: "Ratings from a festival-goer's guide for non-card holders: personal guesswork, not official. Tip: the smaller films rarely screen outside the festival.",
     entryGroup: "Getting in without a delegate card", entryOnlyEasy: "Easy to get in", entryEasyMod: "Easy or moderate queue",
@@ -628,7 +635,7 @@ const I18N = {
     h1: "৩২তম কলকাতা<br class=\"dbr\"> আন্তর্জাতিক চলচ্চিত্র উৎসব", subhead: "KIFF ২০২৬ সূচি", todayLink: "পুরো সূচি", howto: "সব প্রদর্শন এক জায়গায়। <b>তারিখ</b> বা <b>প্রেক্ষাগৃহ</b> ধরে দেখুন, ছবি, পরিচালক বা দেশের নাম দিয়ে খুঁজুন, আর যেকোনো কার্ড বা পোস্টারে ট্যাপ করে কাহিনিসংক্ষেপ, সব শো-এর সময় ও ম্যাপ দেখুন।", tea: "এক কাপ চা খাওয়ান", pdf: "সূচি ডাউনলোড (PDF)", dates: "১৬ – ২৩ ডিসেম্বর ২০২৬ · কলকাতা",
     films: "ছবি", shows: "প্রদর্শন", venues: "প্রেক্ষাগৃহ", brand: "KIFF <em>৩২</em> সূচি", byDate: "তারিখ", byVenue: "প্রেক্ষাগৃহ",
     search: "ছবি, পরিচালক, দেশ খুঁজুন", searchShort: "খুঁজুন…", filter: "বিভাগ অনুযায়ী দেখুন", allSections: "সব বিভাগ",
-    ncH: "ডেলিগেট কার্ড নেই?", ncSum: "কাউন্টারে বিনামূল্যের পাস · কোন শোয়ে কত ভিড়", ncP: "প্রতিটি শোয়ের আগে প্রেক্ষাগৃহের টিকিট কাউন্টার থেকে <b>বিনামূল্যের পাস</b> নিন। জনপ্রিয় শোয়ে ভিড় বেশি, তাই চিহ্ন যত কঠিন, পাসের লাইন তত লম্বা: আধ ঘণ্টা থেকে দু'ঘণ্টা পর্যন্ত। সকালের শোয়ে ঢোকা সবচেয়ে সহজ। শিশির মঞ্চ ও নন্দনের বাইরের প্রেক্ষাগৃহগুলির নিজস্ব কাউন্টার আছে।",
+    ncH: "ডেলিগেট কার্ড নেই?", ncSum: "বিনামূল্যের কাউন্টার পাস ও ভিড়ের গাইড", ncKey: "প্রতিটি শোয়ের পাশের বিন্দুর মানে। বিন্দু না থাকলে রেটিং নেই।", ncEx: "সবচেয়ে ছোট লাইন, প্রায় আধ ঘণ্টা", ncMx: "একটু বেশি অপেক্ষা", ncDx: "লম্বা লাইন, আগে যান", ncVx: "সবচেয়ে লম্বা লাইন, দু'ঘণ্টা পর্যন্ত", ncP: "প্রতিটি শোয়ের আগে প্রেক্ষাগৃহের টিকিট কাউন্টার থেকে <b>বিনামূল্যের পাস</b> নিন। জনপ্রিয় শোয়ে ভিড় বেশি, তাই চিহ্ন যত কঠিন, পাসের লাইন তত লম্বা: আধ ঘণ্টা থেকে দু'ঘণ্টা পর্যন্ত। সকালের শোয়ে ঢোকা সবচেয়ে সহজ। শিশির মঞ্চ ও নন্দনের বাইরের প্রেক্ষাগৃহগুলির নিজস্ব কাউন্টার আছে।",
     ncE: "সহজ", ncM: "মাঝারি", ncD: "কঠিন", ncV: "খুব কঠিন", ncBtn: "সহজে ঢোকা যায় এমন শো দেখুন",
     ncNote: "কার্ড ছাড়া দর্শকদের জন্য এক দর্শকের গাইড থেকে নেওয়া: ব্যক্তিগত অনুমান, সরকারি নয়। পরামর্শ: ছোট ছবিগুলো উৎসবের বাইরে খুব কমই দেখানো হয়।",
     entryGroup: "কার্ড ছাড়া ঢোকা", entryOnlyEasy: "সহজে ঢোকা যায়", entryEasyMod: "সহজ বা মাঝারি ভিড়",
