@@ -373,6 +373,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 28px 20px 120px; min-height: 
 .dl:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
 footer .tea { margin: 0 4px 18px; }
 .tea.wa-group { background: #25d366; color: #0b2b17; }
+footer mark.kcg { background: var(--mustard); color: var(--on-accent); font-weight: 600; padding: 1px 6px; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 footer .credit { margin-top: 14px; font-size: .78rem; color: var(--text-2); }
 .tea.report { background: rgba(255,255,255,.1); color: var(--text); }
 footer .seo { max-width: 760px; margin: 14px auto 0; font-size: .7rem; line-height: 1.5; color: var(--text-3); }
@@ -602,7 +603,7 @@ const I18N = {
     about: "An independent guide for Kolkata's film lovers. Schedule sourced from kiff.in and refreshed four times a day.",
     waGroup: "Join the KCG WhatsApp Group",
     credit: 'No-delegate-card free pass ratings prepared by <a href="https://www.sagnikdutta.com/index.html" target="_blank" rel="noopener">Sagnik Dutta</a>.',
-    foot2: "Unofficial page, made with the help of AI agents. Not affiliated with the festival. Spellings of some names corrected against IMDb and Wikipedia.",
+    foot2: "Unofficial page, made with the help of AI agents. Not affiliated with the festival. <mark class=\"kcg\">KCG is not affiliated with or connected to KIFF.</mark> Spellings of some names corrected against IMDb and Wikipedia.",
     programmes: n => `${n} ${n === 1 ? "programme" : "programmes"}`, nVenues: n => `${n} venue${n > 1 ? "s" : ""}`, nDays: n => `${n} day${n > 1 ? "s" : ""}`,
     nShows: n => `${n} show${n === 1 ? "" : "s"}`, nFilms: n => `${n} films`, mins: n => `${n} min`,
     longDate: d => `${dayName(d)}, ${d} December`, medDate: d => `${dayName(d)}, ${d} Dec`, pillDate: d => `${dayShort(d)} ${d} Dec`,
@@ -649,7 +650,7 @@ const I18N = {
     about: 'কলকাতার সিনেমাপ্রেমীদের জন্য একটি স্বাধীন গাইড। সূচি kiff.in থেকে নেওয়া, দিনে চারবার আপডেট হয়।',
     waGroup: "KCG হোয়াটসঅ্যাপ গ্রুপে যোগ দিন",
     credit: 'ডেলিগেট কার্ড ছাড়া ফ্রি পাসের রেটিং তৈরি করেছেন <a href="https://www.sagnikdutta.com/index.html" target="_blank" rel="noopener">সাগ্নিক দত্ত</a>।',
-    foot2: "অনানুষ্ঠানিক পেজ, এআই এজেন্টের সাহায্যে তৈরি। উৎসব কর্তৃপক্ষের সঙ্গে যুক্ত নয়। কিছু নামের বানান IMDb ও উইকিপিডিয়া মিলিয়ে সংশোধিত।",
+    foot2: "অনানুষ্ঠানিক পেজ, এআই এজেন্টের সাহায্যে তৈরি। উৎসব কর্তৃপক্ষের সঙ্গে যুক্ত নয়। <mark class=\"kcg\">KCG-র সঙ্গে KIFF-এর কোনও সম্পর্ক বা যোগাযোগ নেই।</mark> কিছু নামের বানান IMDb ও উইকিপিডিয়া মিলিয়ে সংশোধিত।",
     programmes: n => `${num(n)}টি অনুষ্ঠান`, nVenues: n => `${num(n)}টি প্রেক্ষাগৃহ`, nDays: n => `${num(n)} দিন`,
     nShows: n => `${num(n)}টি শো`, nFilms: n => `${num(n)}টি ছবি`, mins: n => `${num(n)} মিনিট`,
     longDate: d => `${dayName(d)}, ${num(d)} ডিসেম্বর`, medDate: d => `${dayName(d)}, ${num(d)} ডিসেম্বর`, pillDate: d => `${dayShort(d)} ${num(d)} ডিসে`,
