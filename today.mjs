@@ -69,7 +69,7 @@ const faq = {
 const entries = l => Object.entries(faq[l]).map(([k, v]) => `\n    ${k}: ${JSON.stringify(v)},`).join("");
 sub("\n    faqH: 'Questions about KIFF 2026',", `\n    faqH: 'Questions about KIFF 2026',${entries("en")}`);
 sub("\n    faqH: 'KIFF ২০২৬ নিয়ে প্রশ্ন',", `\n    faqH: 'KIFF ২০২৬ নিয়ে প্রশ্ন',${entries("bn")}`);
-const qa = [1, 2, 3, 4].map(i => `<h3 data-i18n="tq${i}">${faq.en["tq" + i]}</h3><p data-i18n="ta${i}">${faq.en["ta" + i]}</p>`).join("");
+const qa = [1, 2, 3, 4].map(i => `<details><summary data-i18n="tq${i}">${faq.en["tq" + i]}</summary><p data-i18n="ta${i}">${faq.en["ta" + i]}</p></details>`).join("");
 sub(/<section class="faq">[\s\S]*?<\/section>\n/, `<section class="faq"><h2 data-i18n="tfaqH">${faq.en.tfaqH}</h2>${qa}</section>\n`);
 
 // schema: this page, the festival (from the main page) and the Q&A above

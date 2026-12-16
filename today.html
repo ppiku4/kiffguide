@@ -153,12 +153,11 @@ html:lang(bn) body { font-family: "Tiro Bangla KIFF", -apple-system, BlinkMacSys
 :lang(bn) .group-h, :lang(bn) .sheet h2, :lang(bn) .stat b { letter-spacing: 0; }
 :lang(bn) .stat span, :lang(bn) .sheet h4 { letter-spacing: 0; }
 
-/* ---------- Toolbar (translucent, content scrolls under) ---------- */
+/* ---------- Toolbar (solid, so the page doesn't show through while scrolling) ---------- */
 .bar {
   position: sticky; top: 0; z-index: 20;
-  background: rgba(18,13,12,.74);
-  backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line); box-shadow: 0 8px 20px -12px rgba(0,0,0,.8);
 }
 .bar-row { max-width: 1280px; margin: 0 auto; padding: 12px 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .brand { font-weight: 700; letter-spacing: -.02em; font-size: 1.05rem; margin-right: auto; white-space: nowrap; }
@@ -186,6 +185,19 @@ select.sec-filter {
   color: var(--text); font: inherit; font-size: .88rem; cursor: pointer;
 }
 select.sec-filter option { background: #261d1a; }
+.filters { display: flex; gap: 8px; }
+.sec-wrap.on select.sec-filter { background-color: rgba(240,128,104,.22); box-shadow: inset 0 0 0 1px var(--coral); }
+.filter-btn { display: none; position: relative; }
+.fcount { position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: var(--butter); color: var(--on-accent); font-size: .66rem; line-height: 17px; text-align: center; }
+.fcount[hidden] { display: none; }
+.active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+.active-filters .summary { margin: 0 4px 0 0; }
+.fchip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px 6px 12px; border-radius: 999px; background: rgba(253,248,230,.1); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font-size: .8rem; font-weight: 500; max-width: 100%; }
+.fchip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fchip svg { width: 10px; height: 10px; flex: none; opacity: .7; }
+.fchip:hover { background: rgba(253,248,230,.16); }
+.fchip:active, .fclear:active { transform: scale(.96); }
+.fclear { padding: 6px 10px; font-size: .8rem; font-weight: 600; color: var(--butter); text-decoration: underline; text-underline-offset: 3px; }
 
 .pills { max-width: 1280px; margin: 0 auto; padding: 0 20px 12px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
 .pills::-webkit-scrollbar { display: none; }
@@ -198,7 +210,9 @@ select.sec-filter option { background: #261d1a; }
 .pills button:active { transform: scale(.96); }
 .pills button[aria-current="true"] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .pills button[aria-current="true"] small { color: rgba(31,9,6,.92); }
-.pills button.empty { opacity: .35; }
+.pills button.empty, .pills button:disabled { opacity: .35; cursor: default; }
+.pills button:disabled:hover { background: rgba(255,255,255,.06); color: var(--text-2); }
+.pills button:disabled:active { transform: none; }
 
 /* ---------- Schedule ---------- */
 main { max-width: 1280px; margin: 0 auto; padding: 28px 20px 120px; min-height: 70vh; }
@@ -233,14 +247,17 @@ main { max-width: 1280px; margin: 0 auto; padding: 28px 20px 120px; min-height: 
   .seg svg { display: none; }
   .search { flex: 1 1 0; min-width: 0; max-width: none; }
   .search input { font-size: 16px; padding: 8px 10px 8px 32px; } /* 16px stops iOS zooming in on focus */
-  .sec-wrap { flex: none; width: 40px; height: 38px; border-radius: 12px; background: rgba(253,248,230,.08); align-items: center; justify-content: center; }
-  .sec-wrap svg { display: block; width: 18px; color: var(--text-2); }
-  .sec-wrap.on { background: var(--coral); }
+  .bar-row { flex-wrap: wrap; }
+  .filter-btn { display: flex; flex: none; width: 40px; height: 38px; border-radius: 12px; background: rgba(253,248,230,.08); align-items: center; justify-content: center; color: var(--text-2); }
+  .filter-btn svg { width: 18px; }
+  .filter-btn[aria-expanded="true"] { background: rgba(253,248,230,.16); color: var(--text); }
+  .filters { display: none; order: 10; flex: 1 0 100%; }
+  .bar.filters-open .filters { display: flex; }
+  .filters .sec-wrap { flex: 1 1 0; min-width: 0; }
+  .filters select { width: 100%; max-width: none; font-size: 16px; }
   .dl { flex: none; width: 40px; padding: 0; justify-content: center; }
   .dl span { display: none; }
   .dl svg { width: 18px; }
-  .sec-wrap.on svg { color: var(--on-accent); }
-  .sec-wrap select.sec-filter { position: absolute; inset: 0; width: 100%; max-width: none; opacity: 0; font-size: 16px; }
   .pills { padding: 0 12px 10px; gap: 6px; scroll-padding: 12px; }
   .pills button { padding: 7px 12px; font-size: .82rem; }
 
@@ -266,6 +283,11 @@ main { max-width: 1280px; margin: 0 auto; padding: 28px 20px 120px; min-height: 
 .poster { position: relative; aspect-ratio: 2/3; border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 14px 30px -14px rgba(0,0,0,.8); }
 .poster img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease), opacity .4s; }
 .poster img[data-loading] { opacity: 0; }
+.poster { isolation: isolate; }
+.poster:has(img[data-loading]), .collage:has(img[data-loading]) { background: linear-gradient(100deg, #241b18 35%, #3a2e29 50%, #241b18 65%); background-size: 250% 100%; animation: shimmer 1.4s linear infinite; }
+.poster img[data-loading] ~ .fallback { visibility: hidden; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) { .poster:has(img[data-loading]), .collage:has(img[data-loading]) { animation: none; } }
 .card:hover .poster img { transform: scale(1.045); }
 .poster::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); pointer-events: none; }
 .chip {
@@ -277,8 +299,9 @@ main { max-width: 1280px; margin: 0 auto; padding: 28px 20px 120px; min-height: 
 .fallback { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 55%, #120d0c), #120d0c 92%); }
 .fallback b { font-size: 1.15rem; line-height: 1.1; letter-spacing: -.02em; }
 .fallback svg { width: 30px; height: 30px; margin-bottom: auto; opacity: .7; }
-.collage { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #000; }
-.collage img { width: 100%; height: 100%; object-fit: cover; }
+.collage { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--surface); }
+.collage img { width: 100%; height: 100%; object-fit: cover; transition: opacity .4s; }
+.collage img[data-loading] { opacity: 0; }
 .count-badge { position: absolute; right: 8px; bottom: 8px; padding: 4px 9px; border-radius: 999px; font-size: .72rem; font-weight: 600; background: var(--mustard); color: var(--on-accent); }
 
 .sec { display: inline-flex; align-items: baseline; gap: 6px; font-size: .7rem; font-weight: 600; letter-spacing: .02em; color: var(--c, var(--mustard)); line-height: 1.25; }
@@ -395,8 +418,14 @@ footer .seo { max-width: 760px; margin: 14px auto 0; font-size: .7rem; line-heig
 .visits[hidden] { display: none; }
 .faq { max-width: 760px; margin: 32px auto; padding: 0 20px; line-height: 1.55; }
 .faq h2 { font-size: 1.15rem; margin: 0 0 12px; }
-.faq h3 { font-size: .95rem; margin: 16px 0 4px; }
-.faq p { margin: 0; color: var(--text-3); font-size: .85rem; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 2px; font-size: .95rem; font-weight: 600; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 8px; height: 8px; border: solid var(--text-3); border-width: 0 1.6px 1.6px 0; rotate: 45deg; translate: 0 -3px; transition: rotate .25s var(--ease), translate .25s var(--ease); }
+.faq details[open] summary::after { rotate: -135deg; translate: 0 2px; }
+.faq summary:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; border-radius: 6px; }
+.faq p { margin: 0; padding: 0 2px 16px; color: var(--text-3); font-size: .85rem; }
 .faq a { color: inherit; }
 footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0 20px 48px; }
 
@@ -487,7 +516,7 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
     <div class="stat"><b data-count="shows">1</b><span data-i18n="shows">Screenings</span></div>
     <div class="stat"><b data-count="venues">1</b><span data-i18n="venues">Venues</span></div>
   </div>
-  <p class="notice" role="note" data-i18n="notice"><b>Unofficial guide.</b> Data from <a href="https://www.kiff.in/schedule" target="_blank" rel="noopener">kiff.in</a>, refreshed daily · Made with AI agents · Updated …</p>
+  <p class="notice" role="note" data-i18n="notice"><b>Unofficial guide.</b> Data from <a href="https://www.kiff.in/schedule" target="_blank" rel="noopener">kiff.in</a>, refreshed four times a day · Made with AI agents · Updated …</p>
   <div class="marquee"><div class="marquee-track"></div></div>
 </header>
 <details class="nocard">
@@ -513,10 +542,16 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg>
       <input type="search" placeholder="Search films, directors, countries" autocomplete="off" enterkeyhint="search">
     </label>
-    <label class="sec-wrap"><span class="sr" data-i18n="filter">Filter by section</span>
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>
-      <select class="sec-filter"><option value="" data-i18n="allSections">All sections</option></select>
-    </label>
+    <button class="filter-btn" type="button" aria-expanded="false" aria-controls="filters"><span class="sr" data-i18n="filters">Filters</span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg><b class="fcount" hidden></b></button>
+    <div class="filters" id="filters">
+      <label class="sec-wrap"><span class="sr" data-i18n="filter">Filter by section</span>
+        <select class="sec-filter"><option value="" data-i18n="allSections">All sections</option></select>
+      </label>
+      <label class="sec-wrap"><span class="sr" data-i18n="filterQueue">Filter by queue</span>
+        <select class="sec-filter queue-filter"><option value="" data-i18n="allQueues">Any queue</option></select>
+      </label>
+    </div>
     <a class="dl" href="kiff32-schedule.pdf" download aria-label="Download schedule (PDF)" title="Download schedule (PDF)">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M2.5 13.5h11"/></svg><span>PDF</span>
     </a>
@@ -528,7 +563,7 @@ footer { text-align: center; color: var(--text-3); font-size: .78rem; padding: 0
 <main id="schedule" aria-live="polite"><!--static--><section class="static-sched"><h2>KIFF 2026 schedule today: Wednesday 16 December</h2><p>KIFF 2026, the 32nd Kolkata International Film Festival, runs from 16 to 23 December 2026: 283 screenings across 15 venues. On Wednesday 16 December: 1 screening of 1 film at 1 venue. <a href="kiff32-schedule.pdf">Download the full schedule as a PDF</a>.</p><h3>Wednesday 16 December 2026</h3><ul><li>8:00 PM · Nandan-I · 500 Miles <small>(dir. Morgan Matthews, Ireland, 2026, 100 min)</small></li></ul></section><!--/static--></main>
 <div class="toast" role="status" aria-live="polite" hidden></div>
 
-<section class="faq"><h2 data-i18n="tfaqH">KIFF 2026 today: Wednesday 16 December</h2><h3 data-i18n="tq1">What's showing at KIFF 2026 today (Wednesday 16 December)?</h3><p data-i18n="ta1">1 screening of 1 film at 1 venue: 500 Miles. Every show is listed above.</p><h3 data-i18n="tq2">Where are today's screenings?</h3><p data-i18n="ta2">At Nandan-I.</p><h3 data-i18n="tq3">What time do shows start and end today?</h3><p data-i18n="ta3">The only show is at 8:00 PM at Nandan-I.</p><h3 data-i18n="tq4">Can I download the full KIFF 2026 schedule?</h3><p data-i18n="ta4">Yes. <a href="kiff32-schedule.pdf">Download the full schedule as a PDF</a>, or <a href="./">browse all 283 screenings</a> from 16 to 23 December.</p></section>
+<section class="faq"><h2 data-i18n="tfaqH">KIFF 2026 today: Wednesday 16 December</h2><details><summary data-i18n="tq1">What's showing at KIFF 2026 today (Wednesday 16 December)?</summary><p data-i18n="ta1">1 screening of 1 film at 1 venue: 500 Miles. Every show is listed above.</p></details><details><summary data-i18n="tq2">Where are today's screenings?</summary><p data-i18n="ta2">At Nandan-I.</p></details><details><summary data-i18n="tq3">What time do shows start and end today?</summary><p data-i18n="ta3">The only show is at 8:00 PM at Nandan-I.</p></details><details><summary data-i18n="tq4">Can I download the full KIFF 2026 schedule?</summary><p data-i18n="ta4">Yes. <a href="kiff32-schedule.pdf">Download the full schedule as a PDF</a>, or <a href="./">browse all 283 screenings</a> from 16 to 23 December.</p></details></section>
 <footer>
   <a class="tea" href="cha.html"><span aria-hidden="true">☕</span> <span data-i18n="tea">Buy Me a Cha</span></a>
   <a class="tea report" data-report hidden target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> <span data-i18n="report">Suggestion / Report an error</span></a>
@@ -597,8 +632,8 @@ const I18N = {
     entryGroup: "Getting in without a delegate card", entryOnlyEasy: "Easy to get in", entryEasyMod: "Easy or moderate queue",
     entry: { easy: "Easy to get in", moderate: "Moderate queue", difficult: "Difficult to get in", very: "Very difficult to get in" },
     entryTip: "How crowded the pass queue usually gets, from a festival-goer's guide for people without a delegate card: personal guesswork, not official",
-    notice: u => `<b>Unofficial guide.</b> Data from ${KIFF_A}, refreshed daily · Made with AI agents · Updated ${u}`,
-    foot1: u => `All data fetched from the official KIFF website, ${SCHED_A} and ${SEL_A}. Updates daily · last updated ${u}.`,
+    notice: u => `<b>Unofficial guide.</b> Data from ${KIFF_A}, refreshed four times a day · Made with AI agents · Updated ${u}`,
+    foot1: u => `All data fetched from the official KIFF website, ${SCHED_A} and ${SEL_A}. Updated four times a day · last updated ${u}.`,
     faqH: 'Questions about KIFF 2026',
     tfaqH: "KIFF 2026 today: Wednesday 16 December",
     tq1: "What's showing at KIFF 2026 today (Wednesday 16 December)?",
@@ -622,6 +657,7 @@ const I18N = {
     credit: 'No-delegate-card free pass ratings prepared by <a href="https://www.sagnikdutta.com/index.html" target="_blank" rel="noopener">Sagnik Dutta</a>.',
     foot2: "Unofficial page, made with the help of AI agents. Not affiliated with the festival. <mark class=\"kcg\">KCG is not affiliated with or connected to KIFF.</mark> Spellings of some names corrected against IMDb and Wikipedia.",
     programmes: n => `${n} ${n === 1 ? "programme" : "programmes"}`, nVenues: n => `${n} venue${n > 1 ? "s" : ""}`, nDays: n => `${n} day${n > 1 ? "s" : ""}`,
+    filters: "Filters", filterQueue: "Filter by queue", allQueues: "Any queue", clearFilters: "Clear all", removeFilter: f => `Remove filter: ${f}`,
     nShows: n => `${n} show${n === 1 ? "" : "s"}`, nFilms: n => `${n} films`, mins: n => `${n} min`,
     longDate: d => `${dayName(d)}, ${d} December`, medDate: d => `${dayName(d)}, ${d} Dec`, pillDate: d => `${dayShort(d)} ${d} Dec`,
     shortDate: d => `${dayShort(d)} ${d}`, month: "December",
@@ -653,8 +689,8 @@ const I18N = {
     entryGroup: "কার্ড ছাড়া ঢোকা", entryOnlyEasy: "সহজে ঢোকা যায়", entryEasyMod: "সহজ বা মাঝারি ভিড়",
     entry: { easy: "সহজে ঢোকা যায়", moderate: "মাঝারি ভিড়", difficult: "ঢোকা কঠিন", very: "ঢোকা খুব কঠিন" },
     entryTip: "পাসের লাইনে সাধারণত কত ভিড় হয়, ডেলিগেট কার্ড ছাড়া দর্শকদের জন্য এক দর্শকের গাইড থেকে: ব্যক্তিগত অনুমান, সরকারি নয়",
-    notice: u => `<b>অনানুষ্ঠানিক গাইড।</b> তথ্য ${KIFF_A} থেকে, প্রতিদিন আপডেট · এআই এজেন্টের সাহায্যে তৈরি · শেষ আপডেট ${u}`,
-    foot1: u => `সব তথ্য KIFF-এর অফিসিয়াল ওয়েবসাইট ${SCHED_A} ও ${SEL_A} থেকে নেওয়া। প্রতিদিন আপডেট হয় · শেষ আপডেট: ${u}।`,
+    notice: u => `<b>অনানুষ্ঠানিক গাইড।</b> তথ্য ${KIFF_A} থেকে, দিনে চারবার আপডেট · এআই এজেন্টের সাহায্যে তৈরি · শেষ আপডেট ${u}`,
+    foot1: u => `সব তথ্য KIFF-এর অফিসিয়াল ওয়েবসাইট ${SCHED_A} ও ${SEL_A} থেকে নেওয়া। দিনে চারবার আপডেট হয় · শেষ আপডেট: ${u}।`,
     faqH: 'KIFF ২০২৬ নিয়ে প্রশ্ন',
     tfaqH: "আজ KIFF ২০২৬: বুধবার ১৬ ডিসেম্বর",
     tq1: "আজ (বুধবার ১৬ ডিসেম্বর) KIFF ২০২৬-এ কী দেখানো হচ্ছে?",
@@ -678,6 +714,7 @@ const I18N = {
     credit: 'ডেলিগেট কার্ড ছাড়া ফ্রি পাসের রেটিং তৈরি করেছেন <a href="https://www.sagnikdutta.com/index.html" target="_blank" rel="noopener">সাগ্নিক দত্ত</a>।',
     foot2: "অনানুষ্ঠানিক পেজ, এআই এজেন্টের সাহায্যে তৈরি। উৎসব কর্তৃপক্ষের সঙ্গে যুক্ত নয়। <mark class=\"kcg\">KCG-র সঙ্গে KIFF-এর কোনও সম্পর্ক বা যোগাযোগ নেই।</mark> কিছু নামের বানান IMDb ও উইকিপিডিয়া মিলিয়ে সংশোধিত।",
     programmes: n => `${num(n)}টি অনুষ্ঠান`, nVenues: n => `${num(n)}টি প্রেক্ষাগৃহ`, nDays: n => `${num(n)} দিন`,
+    filters: "ফিল্টার", filterQueue: "ভিড় অনুযায়ী বাছুন", allQueues: "যেকোনো ভিড়", clearFilters: "সব মুছুন", removeFilter: f => `ফিল্টার সরান: ${f}`,
     nShows: n => `${num(n)}টি শো`, nFilms: n => `${num(n)}টি ছবি`, mins: n => `${num(n)} মিনিট`,
     longDate: d => `${dayName(d)}, ${num(d)} ডিসেম্বর`, medDate: d => `${dayName(d)}, ${num(d)} ডিসেম্বর`, pillDate: d => `${dayShort(d)} ${num(d)} ডিসে`,
     shortDate: d => `${dayShort(d)} ${num(d)}`, month: "ডিসেম্বর",
@@ -760,7 +797,7 @@ const ICON = {
 };
 
 // ---------- state ----------
-const state = { mode: "date", group: { date: DAYS.find(d => d === new Date().getDate() && new Date().getMonth() === 11 && new Date().getFullYear() === 2026) ?? DAYS[0], venue: VENUES[0] }, q: "", section: "", film: "" };
+const state = { mode: "date", group: { date: DAYS.find(d => d === new Date().getDate() && new Date().getMonth() === 11 && new Date().getFullYear() === 2026) ?? DAYS[0], venue: VENUES[0] }, q: "", section: "", entry: "", film: "" };
 state.group.date = TODAY;
 const todays = screenings.filter(s => s.day === TODAY);
 state.group.venue = VENUES.find(v => todays.some(s => s.venue === v)) ?? VENUES[0];
@@ -768,10 +805,10 @@ const groupsFor = mode => mode === "venue" ? VENUES : DAYS;
 const groupKey = (s, mode = state.mode) => mode === "venue" ? s.venue : s.day;
 
 function matches(s) {
-  if (state.section === "entry:easy" && s.entry !== "easy") return false;
-  if (state.section === "entry:easymod" && !["easy", "moderate"].includes(s.entry)) return false;
+  if (state.entry === "easy" && s.entry !== "easy") return false;
+  if (state.entry === "easymod" && !["easy", "moderate"].includes(s.entry)) return false;
   if (state.film && !filmsOf(s).some(f => f.title === state.film)) return false;
-  if (state.section && !state.section.startsWith("entry:") && s.section !== state.section) return false;
+  if (state.section && s.section !== state.section) return false;
   if (!state.q) return true;
   const hay = [s.title, s.venue, s.section, vName(s.venue), secName(s.section), s.note, ...filmsOf(s).flatMap(f => [f.title, f.eng, f.dir, f.country, f.year])].join(" ").toLowerCase();
   return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
@@ -995,7 +1032,7 @@ function posterHTML(s) {
              : `<div class="fallback">${ICON.film}<b>${esc(s.title)}</b></div>`;
   }
   if (s.kind === "package") {
-    return `<div class="collage">${s.films.slice(0, 4).map(f => `<img src="${esc(img(KIFF[f.title]?.thumb, 256))}" data-o="${esc(KIFF[f.title]?.thumb || "")}" alt="${esc(altOf(f.title))}" loading="lazy" ${IMG_FALLBACK}>`).join("")}</div>
+    return `<div class="collage">${s.films.slice(0, 4).map(f => `<img src="${esc(img(KIFF[f.title]?.thumb, 256))}" data-o="${esc(KIFF[f.title]?.thumb || "")}" alt="${esc(altOf(f.title))}" loading="lazy" decoding="async" data-loading onload="this.removeAttribute('data-loading')" ${IMG_FALLBACK}>`).join("")}</div>
             <span class="count-badge">${t("nFilms", s.films.length)}</span>`;
   }
   return `<div class="fallback">${ICON.mic}<b>${esc(s.title)}</b></div>`;
@@ -1037,7 +1074,7 @@ const main = $("#schedule");
 let lastGroupIndex = 0;
 function render({ animate = true, dir = 0 } = {}) {
   const isMine = state.mode === "mine", saved = isMine ? myShows() : null;
-  const filtering = !!(state.q || state.section || state.film);
+  const filtering = !!(state.q || state.section || state.entry || state.film);
   const visible = (saved || todays).filter(matches);
   const conf = isMine ? conflicts(saved) : null;
   $(".pills").hidden = isMine || state.mode === "date";
@@ -1047,7 +1084,7 @@ function render({ animate = true, dir = 0 } = {}) {
 
   const shown = filtering || isMine ? groups.filter(g => counts.get(g)) : [state.group[state.mode]];
   main.innerHTML = (isMine ? mineBarHTML(saved, conf) : "") + (state.film ? `<p class="summary"><span>${t("filmShows", visible.length, esc(state.film))}</span><button class="clear-film">${t("showAll")}</button></p>`
-    : filtering ? `<p class="summary">${t("matches", visible.length, esc(state.q), esc(state.section === "entry:easy" ? t("entryOnlyEasy") : state.section === "entry:easymod" ? t("entryEasyMod") : secName(state.section)))}</p>` : "") +
+    : filtering ? activeFiltersHTML(visible.length) : "") +
     (shown.length ? shown.map(g => groupHTML(g, visible.filter(s => groupKey(s) === g), conf)).join("")
       : isMine && !saved.length ? `<div class="empty-state"><b>${t("emptyMine")}</b>${t("emptyMineHint")}</div>`
       : `<div class="empty-state"><b>${t("nothing")}</b>${t("tryAnother")}</div>`);
@@ -1057,6 +1094,14 @@ function render({ animate = true, dir = 0 } = {}) {
     const inView = cards.filter(c => c.getBoundingClientRect().top < innerHeight + 100);
     gsap.fromTo(inView, { autoAlpha: 0, x: dir * 40, y: dir ? 0 : 18 }, { autoAlpha: 1, x: 0, y: 0, duration: 0.55, stagger: { each: 0.025, amount: 0.4 }, clearProps: "transform,opacity,visibility" });
   }
+}
+
+const X_ICON = '<svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg>';
+const entryLabel = e => e === "easy" ? t("entryOnlyEasy") : e === "easymod" ? t("entryEasyMod") : "";
+function activeFiltersHTML(n) {
+  const chips = [["q", state.q && `“${state.q}”`], ["section", state.section && secName(state.section)], ["entry", entryLabel(state.entry)]].filter(c => c[1]);
+  return `<div class="active-filters"><p class="summary">${t("matches", n)}</p>${chips.map(([k, l]) =>
+    `<button class="fchip" data-clear="${k}" aria-label="${esc(t("removeFilter", l))}"><span>${esc(l)}</span>${X_ICON}</button>`).join("")}${chips.length > 1 ? `<button class="fclear" data-clear="all">${t("clearFilters")}</button>` : ""}</div>`;
 }
 
 function mineBarHTML(saved, conf) {
@@ -1091,7 +1136,7 @@ function renderPills(counts, filtering) {
   const cur = state.group[state.mode];
   box.innerHTML = [...counts].map(([g, n]) => {
     const label = state.mode !== "venue" ? t("pillDate", g) : esc(vName(g));
-    return `<button role="tab" data-group="${esc(g)}" aria-current="${!filtering && g === cur}" class="${n ? "" : "empty"}">${label}<small>${t("nShows", n)}</small></button>`;
+    return `<button role="tab" data-group="${esc(g)}" aria-current="${!filtering && g === cur}" class="${n ? "" : "empty"}"${n ? "" : " disabled"}>${label}<small>${t("nShows", n)}</small></button>`;
   }).join("");
   const active = box.querySelector('[aria-current="true"]');
   if (active) box.scrollTo({ left: active.offsetLeft - box.clientWidth / 2 + active.offsetWidth / 2, behavior: RM ? "auto" : "smooth" });
@@ -1123,7 +1168,7 @@ $(".pills").addEventListener("click", e => {
   const g = state.mode !== "venue" ? +b.dataset.group : b.dataset.group;
   const from = groups.indexOf(state.group[state.mode]), to = groups.indexOf(g);
   // clear filters when a group is chosen, so the pill always does what it says
-  state.q = ""; $(".search input").value = ""; state.section = ""; secSel.value = ""; secSel.parentElement.classList.remove("on"); state.film = "";
+  state.q = ""; $(".search input").value = ""; state.section = ""; state.entry = ""; state.film = ""; syncFilters();
   state.group[state.mode] = g;
   render({ dir: Math.sign(to - from) });
   scrollToSchedule();
@@ -1135,13 +1180,32 @@ const secSel = $(".sec-filter");
 const fillSections = () => { // labels in the current language, values stay the English section names
   secSel.replaceChildren(secSel.options[0]); secSel.options[0].textContent = t("allSections");
   [...new Set(screenings.map(s => s.section))].map(s => [secName(s), s]).sort((a, b) => a[0].localeCompare(b[0], LOC())).forEach(([l, s]) => secSel.add(new Option(l, s)));
-  const g = document.createElement("optgroup"); g.label = t("entryGroup");
-  g.append(new Option(t("entryOnlyEasy"), "entry:easy"), new Option(t("entryEasyMod"), "entry:easymod")); secSel.append(g);
-  secSel.value = state.section; };
+  qSel.replaceChildren(new Option(t("allQueues"), ""), new Option(t("entryOnlyEasy"), "easy"), new Option(t("entryEasyMod"), "easymod"));
+  qSel.title = t("entryGroup");
+  syncFilters(); };
+// keeps both selects, their highlight and the phone filter button's count in step with state
+function syncFilters() {
+  secSel.value = state.section; qSel.value = state.entry;
+  secSel.parentElement.classList.toggle("on", !!state.section); qSel.parentElement.classList.toggle("on", !!state.entry);
+  const n = !!state.section + !!state.entry, c = $(".fcount");
+  c.hidden = !n; c.textContent = n;
+}
+const qSel = $(".queue-filter");
 fillSections();
+const bar = $(".bar"), fBtn = $(".filter-btn");
+fBtn.addEventListener("click", () => { const open = bar.classList.toggle("filters-open"); fBtn.setAttribute("aria-expanded", open); });
+qSel.addEventListener("change", () => { state.entry = qSel.value; state.film = ""; syncFilters(); render(); scrollToSchedule(); });
+main.addEventListener("click", e => {
+  const b = e.target.closest("[data-clear]"); if (!b) return;
+  const k = b.dataset.clear;
+  if (k === "q" || k === "all") { state.q = ""; $(".search input").value = ""; }
+  if (k === "section" || k === "all") state.section = "";
+  if (k === "entry" || k === "all") state.entry = "";
+  syncFilters(); render({ animate: false });
+});
 if (matchMedia("(min-width: 721px)").matches) document.querySelector(".nocard").open = true; // phones start folded to save space
-document.querySelector("[data-show-easy]").addEventListener("click", () => { secSel.value = "entry:easy"; secSel.dispatchEvent(new Event("change")); });
-secSel.addEventListener("change", () => { state.section = secSel.value; state.film = ""; secSel.parentElement.classList.toggle("on", !!state.section); render(); scrollToSchedule(); });
+document.querySelector("[data-show-easy]").addEventListener("click", () => { qSel.value = "easy"; qSel.dispatchEvent(new Event("change")); });
+secSel.addEventListener("change", () => { state.section = secSel.value; state.film = ""; syncFilters(); render(); scrollToSchedule(); });
 
 function scrollToSchedule() {
   const top = main.getBoundingClientRect().top + scrollY - $(".bar").offsetHeight - 8;
@@ -1152,8 +1216,9 @@ function scrollToSchedule() {
 addEventListener("keydown", e => {
   if (sheetOpen || state.mode === "mine" || e.target.matches("input, select") || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
   const groups = groupsFor(state.mode), i = groups.indexOf(state.group[state.mode]);
-  const j = Math.min(groups.length - 1, Math.max(0, i + (e.key === "ArrowRight" ? 1 : -1)));
-  if (j !== i) $(".pills").children[j].click();
+  const step = e.key === "ArrowRight" ? 1 : -1, pills = $(".pills").children;
+  let j = i + step; while (pills[j]?.disabled) j += step; // skip days/venues with no shows
+  if (pills[j]) pills[j].click();
 });
 
 // ---------- detail sheet ----------

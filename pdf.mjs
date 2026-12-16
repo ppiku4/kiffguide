@@ -100,7 +100,7 @@ ul { margin: 1mm 0 0; padding-left: 3.5mm; } li { margin: .6mm 0; font-size: 8.4
   <div class="when">16 – 23 December 2026 · Kolkata</div>
   ${switcher}
   <div class="upd">${shows.length} screenings · ${Object.keys(films).length} films · ${usedVenues.length} venues<br>Updated ${esc(updated)} IST</div>
-  <p class="note"><b>Unofficial guide.</b> All data is fetched daily from the official festival website, <a href="https://www.kiff.in/schedule">kiff.in</a>. Made with the help of AI agents; not affiliated with the festival. Check kiff.in before you travel. Latest version, posters and synopses: <a href="${SITE}">kiffguide.vercel.app</a></p>
+  <p class="note"><b>Unofficial guide.</b> All data is fetched four times a day from the official festival website, <a href="https://www.kiff.in/schedule">kiff.in</a>. Made with the help of AI agents; not affiliated with the festival. Check kiff.in before you travel. Latest version, posters and synopses: <a href="${SITE}">kiffguide.vercel.app</a></p>
 </div>
 <section id="by-date"><div class="sec-top">${switcher}</div><h1>By Date</h1>
   <div class="chips">${days.map(d => `<a href="#d${d}">${dayName(d)}</a>`).join("")}</div>${byDate}</section>
