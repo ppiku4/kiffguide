@@ -10,8 +10,8 @@ const films = new Set(shows.flatMap(s => s.filmIds || [])).size;
 const venues = new Set(shows.map(s => s.venue)).size;
 const sub = (from, to) => { if (!(typeof from === "string" ? html.includes(from) : from.test(html))) throw new Error("today.mjs: not found " + from); html = html.replace(from, () => to); };
 
-const title = "KIFF 2026 Today's Screenings | 32nd Kolkata Film Festival";
-const desc = "Today's screenings at the 32nd Kolkata International Film Festival: show times and venues. Unofficial guide.";
+const title = "KIFF 2026 Schedule Today: Show Times &amp; Venues | Kolkata Film Festival";
+const desc = "Today's KIFF 2026 schedule: every show time and venue at the 32nd Kolkata International Film Festival, plus the full movie list and PDF download. Unofficial guide.";
 html = html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
   .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*/g, `$1${title}`)
   .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*/g, `$1${desc}`)
