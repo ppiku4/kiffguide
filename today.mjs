@@ -15,17 +15,73 @@ const desc = "Today's KIFF 2026 schedule: every show time and venue at the 32nd 
 html = html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
   .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*/g, `$1${title}`)
   .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*/g, `$1${desc}`)
-  .replace(/(<link rel="canonical" href="|<meta property="og:url" content=")[^"]*/g, "$1https://kiffguide.vercel.app/today.html")
-  .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/, "");
+  .replace(/(<link rel="canonical" href="|<meta property="og:url" content=")[^"]*/g, "$1https://kiffguide.vercel.app/today.html");
 
 // crawler copy: only this day's list
 const list = html.match(new RegExp(`<h3>\\w+ ${day} December 2026</h3><ul>[\\s\\S]*?</ul>`))[0];
-sub(/<!--static-->[\s\S]*?<!--\/static-->/, `<!--static--><section class="static-sched"><h2>KIFF 2026 screenings</h2>${list}</section><!--/static-->`);
+const pl = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const dayLong = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(new Date(Date.UTC(2026, 11, day)));
+const facts = `<p>KIFF 2026, the 32nd Kolkata International Film Festival, runs from 16 to 23 December 2026: ${D.screenings.length} screenings across ${D.venues.length} venues. On ${dayLong}: ${pl(shows.length, "screening")} of ${pl(films, "film")} at ${pl(venues, "venue")}. <a href="kiff32-schedule.pdf">Download the full schedule as a PDF</a>.</p>`;
+sub(/<!--static-->[\s\S]*?<!--\/static-->/, `<!--static--><section class="static-sched"><h2>KIFF 2026 schedule today: ${dayLong}</h2>${facts}${list}</section><!--/static-->`);
 for (const [k, v] of Object.entries({ films, shows: shows.length, venues }))
   html = html.replace(new RegExp(`(<b data-count="${k}">)[^<]*`), `$1${v}`);
 
-// the Q&A lives on the main page only
-sub(/<section class="faq">[\s\S]*?<\/section>\n/, "");
+// Q&A about this day: visible on the page (en + bn) and as FAQPage schema, so search and AI answers can quote it
+const date = new Date(Date.UTC(2026, 11, day));
+const fmt = loc => new Intl.DateTimeFormat(loc, { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(date);
+const bnNum = n => new Intl.NumberFormat("bn-IN", { useGrouping: false }).format(n);
+const t12 = tm => { const [h, m] = tm.split(":").map(Number); return `${(h + 11) % 12 + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
+const tBn = tm => { const h = +tm.split(":")[0]; const part = h < 12 ? "সকাল" : h < 16 ? "দুপুর" : "সন্ধ্যে";
+  return `${part} ${t12(tm).replace(/ [AP]M$/, "").replace(/\d/g, d => bnNum(d))}`; };
+const byTime = [...shows].sort((a, b) => a.time.localeCompare(b.time));
+const first = byTime[0], last = byTime.at(-1);
+const dayVenues = [...new Set(byTime.map(s => s.venue))];
+const picks = [...new Set(byTime.filter(s => s.kind === "film").map(s => s.title))].slice(0, 3);
+const list3 = (a, and) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + ` ${and} ` + a.at(-1);
+const timesEn = first === last ? `The only show is at ${t12(first.time)} at ${first.venue}.`
+  : `The first show starts at ${t12(first.time)} at ${first.venue}, and the last at ${t12(last.time)} at ${last.venue}.`;
+const timesBn = first === last ? `একটিই শো, ${tBn(first.time)}-এ, ${first.venue}-এ।`
+  : `প্রথম শো ${tBn(first.time)}-এ, ${first.venue}-এ; শেষ শো ${tBn(last.time)}-এ, ${last.venue}-এ।`;
+const faq = {
+  en: {
+    tfaqH: `KIFF 2026 today: ${fmt("en-GB")}`,
+    tq1: `What's showing at KIFF 2026 today (${fmt("en-GB")})?`,
+    ta1: `${pl(shows.length, "screening")} of ${pl(films, "film")} at ${pl(venues, "venue")}${picks.length ? (picks.length >= films ? `: ${list3(picks, "and")}` : `, including ${list3(picks, "and")}`) : ""}. Every show is listed above.`,
+    tq2: "Where are today's screenings?",
+    ta2: `At ${list3(dayVenues, "and")}.`,
+    tq3: "What time do shows start and end today?",
+    ta3: timesEn,
+    tq4: "Can I download the full KIFF 2026 schedule?",
+    ta4: `Yes. <a href="kiff32-schedule.pdf">Download the full schedule as a PDF</a>, or <a href="./">browse all ${D.screenings.length} screenings</a> from 16 to 23 December.`,
+  },
+  bn: {
+    tfaqH: `আজ KIFF ২০২৬: ${fmt("bn-IN")}`,
+    tq1: `আজ (${fmt("bn-IN")}) KIFF ২০২৬-এ কী দেখানো হচ্ছে?`,
+    ta1: `${bnNum(venues)}টি প্রেক্ষাগৃহে ${bnNum(films)}টি ছবির ${bnNum(shows.length)}টি প্রদর্শনী${picks.length ? (picks.length >= films ? `: ${list3(picks, "ও")}` : `, যার মধ্যে আছে ${list3(picks, "ও")}`) : ""}। সব শো ওপরে দেওয়া আছে।`,
+    tq2: "আজকের প্রদর্শনী কোথায়?",
+    ta2: `${list3(dayVenues, "ও")}-এ।`,
+    tq3: "আজ শো কখন শুরু ও শেষ?",
+    ta3: timesBn,
+    tq4: "পুরো KIFF ২০২৬ সূচি কি ডাউনলোড করা যায়?",
+    ta4: `হ্যাঁ। <a href="kiff32-schedule.pdf">পুরো সূচি PDF ডাউনলোড করুন</a>, অথবা ১৬ থেকে ২৩ ডিসেম্বরের <a href="./">সব ${bnNum(D.screenings.length)}টি প্রদর্শনী দেখুন</a>।`,
+  },
+};
+const entries = l => Object.entries(faq[l]).map(([k, v]) => `\n    ${k}: ${JSON.stringify(v)},`).join("");
+sub("\n    faqH: 'Questions about KIFF 2026',", `\n    faqH: 'Questions about KIFF 2026',${entries("en")}`);
+sub("\n    faqH: 'KIFF ২০২৬ নিয়ে প্রশ্ন',", `\n    faqH: 'KIFF ২০২৬ নিয়ে প্রশ্ন',${entries("bn")}`);
+const qa = [1, 2, 3, 4].map(i => `<h3 data-i18n="tq${i}">${faq.en["tq" + i]}</h3><p data-i18n="ta${i}">${faq.en["ta" + i]}</p>`).join("");
+sub(/<section class="faq">[\s\S]*?<\/section>\n/, `<section class="faq"><h2 data-i18n="tfaqH">${faq.en.tfaqH}</h2>${qa}</section>\n`);
+
+// schema: this page, the festival (from the main page) and the Q&A above
+const festival = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]).find(x => x["@type"] === "Festival");
+const plain = s => s.replace(/<[^>]+>/g, "");
+const ld = [
+  { "@context": "https://schema.org", "@type": "WebPage", name: title.replace("&amp;", "&"), url: "https://kiffguide.vercel.app/today.html", description: desc,
+    inLanguage: ["en", "bn"], isPartOf: { "@type": "WebSite", name: "KIFF 32 Schedule (unofficial guide)", url: "https://kiffguide.vercel.app/" }, about: { "@type": "Festival", name: festival.name } },
+  festival,
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [1, 2, 3, 4].map(i => ({ "@type": "Question", name: faq.en["tq" + i], acceptedAnswer: { "@type": "Answer", text: plain(faq.en["ta" + i]) } })) },
+];
+sub(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/, `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n`);
 
 // in the browser the day follows the visitor's clock (IST), even if this build is old
 sub("let lang = \"en\";", `const IST = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
