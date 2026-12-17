@@ -102,5 +102,13 @@ sub('todayLink: "আজকের প্রদর্শন"', 'todayLink: "পু
 sub("const featureFilms = [...new Map(screenings.filter(", "const featureFilms = [...new Map(todays.filter(");
 // header numbers follow the visitor's day too
 sub(/const stats = \{[^}]*\};/, `const stats = { films: new Set(todays.flatMap(s => s.filmIds || [])).size, shows: todays.length, venues: new Set(todays.map(s => s.venue)).size };`);
+// open at the next show you can still catch: the first time slot that hasn't started yet (India time)
+sub('if (shared >= 0) { updateBadge(); setMode("mine"); if (shared) toast(t("imported", shared)); }', `if (shared >= 0) { updateBadge(); setMode("mine"); if (shared) toast(t("imported", shared)); }
+if (shared < 0) setTimeout(() => {
+  const ist = new Date(Date.now() + 330 * 60000), nowMin = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+  if (state.mode !== "date" || ist.getUTCMonth() !== 11 || ist.getUTCDate() !== TODAY) return; // only on a festival day
+  const slot = [...main.querySelectorAll(".slot[data-slot]")].find(el => { const [h, m] = el.dataset.slot.split(":").map(Number); return h * 60 + m >= nowMin; });
+  if (slot) scrollTo({ top: slot.getBoundingClientRect().top + scrollY - $(".bar").offsetHeight - 12, behavior: RM ? "auto" : "smooth" });
+}, 700); // after the opening animation`);
 fs.writeFileSync(at("today.html"), html);
 console.log(`today.html: day ${day}, ${shows.length} shows`);

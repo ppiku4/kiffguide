@@ -37,6 +37,7 @@
 @font-face { font-family: "Tiro Bangla KIFF"; font-style: italic; font-weight: 400; font-display: swap;
   src: url(https://fonts.gstatic.com/s/tirobangla/v8/IFSiHe1Tm95E3O8b5i2V8PG_w1L2vx4i.woff2) format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1; }
 :root {
+  --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
   /* palette: coral #E65747 · mustard #F5C46B · butter #FAEB95 · mint #90DCCA */
   --coral: #e65747; --mustard: #f5c46b; --butter: #faeb95; --mint: #90dcca;
   --bg: #120d0c;
@@ -122,6 +123,9 @@ img { display: block; }
 @media (max-width: 640px) { .marquee { min-height: 166px; } }
 .marquee.dragging { cursor: grabbing; }
 .marquee-track { display: flex; gap: 14px; width: max-content; }
+.marquee button { position: relative; }
+.mq-time { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); padding: 3px 9px; border-radius: 999px; white-space: nowrap; font-size: .68rem; font-weight: 700; color: #1f1512; background: var(--butter); box-shadow: 0 4px 12px rgba(0,0,0,.45); pointer-events: none; }
+@media (max-width: 720px) { .mq-time { bottom: 6px; padding: 2px 7px; font-size: .6rem; } }
 .marquee button { flex: none; padding: 0; border-radius: 12px; transition: transform .25s var(--ease), box-shadow .25s; -webkit-tap-highlight-color: transparent; }
 .marquee button:hover { transform: translateY(-4px); box-shadow: 0 0 0 2px var(--mustard); }
 .marquee button:active { transform: scale(.96); transition-duration: .1s; }
@@ -289,6 +293,34 @@ main { max-width: 1280px; margin: 0 auto; padding: 28px 20px 120px; min-height: 
 @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
 @media (prefers-reduced-motion: reduce) { .poster:has(img[data-loading]), .collage:has(img[data-loading]) { animation: none; } }
 .card:hover .poster img { transform: scale(1.045); }
+/* finished shows: only the poster goes grey; hover or keyboard focus brings the colour back */
+.card.past .poster { filter: grayscale(1) brightness(.65); transition: filter .3s var(--ease); }
+.card.past:hover .poster, .card.past:focus-visible .poster { filter: none; }
+.live-wrap { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; justify-content: center; pointer-events: none; }
+/* the bar is one painted gradient (no clipped layer on top), so no dark seam can show at the rounded edges */
+@property --fill { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+.live-tag { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 0; padding: 5px 11px; border-radius: 999px; font-size: .72rem; font-weight: 700; color: #fff; white-space: nowrap;
+  --fill: 100%; background: linear-gradient(90deg, var(--coral) var(--fill), #3a1a15 var(--fill)); box-shadow: 0 4px 14px rgba(0,0,0,.45);
+  transition: min-width .6s var(--ease-out-expo), --fill .9s var(--ease-out-expo) .06s, box-shadow .5s var(--ease-out-expo); }
+.live-tag .dot { width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #fff; flex: none; animation: livepulse 1.6s ease-in-out infinite;
+  transition: width .45s var(--ease-out-expo), margin .45s var(--ease-out-expo), opacity .25s ease; }
+@keyframes livepulse { 50% { opacity: .25; } }
+/* labels share one cell: the old one slides up and out while the new one slides up into place */
+.live-tag .lbls { display: grid; justify-items: center; overflow: hidden; }
+.live-tag .lbls > span { grid-area: 1 / 1; transition: transform .55s var(--ease-out-expo), opacity .4s ease; }
+.live-tag .l2 { transform: translateY(105%); opacity: 0; }
+/* hover: the pill stretches into a progress bar of how far the show has run */
+.card:hover .live-tag, .card:focus-visible .live-tag { min-width: 100%; --fill: calc(var(--p) * 100%); box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+.card:hover .live-tag .dot, .card:focus-visible .live-tag .dot { width: 0; margin-right: 0; opacity: 0; }
+.card:hover .live-tag .l1, .card:focus-visible .live-tag .l1 { transform: translateY(-105%); opacity: 0; }
+.card:hover .live-tag .l2, .card:focus-visible .live-tag .l2 { transform: none; opacity: 1; transition-delay: .07s; }
+@media (prefers-reduced-motion: reduce) { .live-tag, .live-tag *, .live-tag .lbls > span { transition: none; animation: none; } }
+/* film panel: finished screenings dim, the running one is tagged */
+.show.past { opacity: .45; transition: opacity .3s var(--ease); }
+.show.past:hover, .show.past:focus-within { opacity: 1; }
+.row-live { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; background: var(--coral); color: #fff; font-size: .68rem; font-weight: 700; }
+.row-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: livepulse 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .row-live::before { animation: none; } }
 .poster::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); pointer-events: none; }
 .chip {
   position: absolute; left: 8px; top: 8px; padding: 4px 9px; border-radius: 999px; font-size: .74rem; font-weight: 600;
@@ -656,6 +688,7 @@ const I18N = {
     filmShows: (n, f) => `${n} screening${n === 1 ? "" : "s"} of <b>${f}</b>`, showAll: "Show all films", seeShows: f => `See screenings of ${f}`,
     nothing: "Nothing found", tryAnother: "Try another title, director or country.",
     myList: "My list", addTo: (n, w) => `Add ${n}, ${w} to my list`, removeFrom: (n, w) => `Remove ${n}, ${w} from my list`,
+    liveNow: "Screening now", minLeft: n => `${n} min left`,
     addThis: "Add to my list", inList: "In my list", added: "Added to my list", removed: "Removed from my list", undo: "Undo",
     overlaps: (n, tm) => `Overlaps ${n} (${tm})`, tight: (m, n) => m ? `Only ${m} min between this and ${n}, at another venue` : `No time between this and ${n}, at another venue`,
     mineSum: (n, c) => `<b>${n} show${n === 1 ? "" : "s"}</b> in your list${c ? ` · <b class="bad">${c} clash${c === 1 ? "" : "es"}</b>` : ""}`,
@@ -704,6 +737,7 @@ const I18N = {
     filmShows: (n, f) => `<b>${f}</b>-এর ${num(n)}টি প্রদর্শন`, showAll: "সব ছবি দেখুন", seeShows: f => `${f}-এর প্রদর্শন দেখুন`,
     nothing: "কিছু পাওয়া যায়নি", tryAnother: "অন্য কোনো ছবি, পরিচালক বা দেশের নাম লিখে দেখুন।",
     myList: "আমার তালিকা", addTo: (n, w) => `${n}, ${w} আমার তালিকায় যোগ করুন`, removeFrom: (n, w) => `${n}, ${w} আমার তালিকা থেকে সরান`,
+    liveNow: "এখন চলছে", minLeft: n => `আর ${num(n)} মিনিট`,
     addThis: "আমার তালিকায় যোগ করুন", inList: "আমার তালিকায় আছে", added: "আমার তালিকায় যোগ হয়েছে", removed: "আমার তালিকা থেকে সরানো হয়েছে", undo: "ফিরিয়ে আনুন",
     overlaps: (n, tm) => `${n} (${tm})-এর সঙ্গে সময় মিলে যাচ্ছে`, tight: (m, n) => m ? `${n}-এর সঙ্গে মাঝে মাত্র ${num(m)} মিনিট, অন্য হলে` : `${n}-এর সঙ্গে মাঝে কোনো সময় নেই, অন্য হলে`,
     mineSum: (n, c) => `আপনার তালিকায় <b>${num(n)}টি শো</b>${c ? ` · <b class="bad">${num(c)}টি সময়ের সংঘাত</b>` : ""}`,
@@ -802,6 +836,10 @@ let mine; try { mine = new Set(JSON.parse(localStorage.getItem("kiff-list")) || 
 const saveMine = () => { try { localStorage.setItem("kiff-list", JSON.stringify([...mine])); } catch {} };
 const startMin = s => { const [h, m] = s.time.split(":").map(Number); return s.day * 1440 + h * 60 + m; };
 // shortcut: talks have no listed length, so they count as 60 min, and a film without a runtime as 120; refine if kiff.in adds durations
+// "past" once the show has ended, "now" while it runs (times are IST)
+const phaseOf = (s, now = Date.now()) => { const st = atIST(s); return now >= st + lenMin(s) * 60000 ? "past" : now >= st ? "now" : ""; };
+const LIVE_TAG = s => { const st = atIST(s), len = lenMin(s) * 60000, p = Math.min(1, Math.max(0, (Date.now() - st) / len));
+  return `<span class="live-wrap"><span class="live-tag" style="--p:${p.toFixed(3)}"><span class="dot"></span><span class="lbls"><span class="l1">${t("liveNow")}</span><span class="l2">${t("minLeft", Math.max(1, Math.ceil((st + len - Date.now()) / 60000)))}</span></span></span></span>`; };
 const lenMin = s => s.kind === "film" ? s.film.mins || 120 : s.kind === "package" ? pkgMins(s) : 60;
 const myShows = () => [...mine].map(k => BY_KEY.get(k)).filter(Boolean).sort((a, b) => startMin(a) - startMin(b));
 const showName = s => s.kind === "film" ? s.film.title : s.kind === "package" ? t("pkgTitle").replace("&amp;", "&") : s.title;
@@ -898,6 +936,12 @@ function updateNext() {
   nextBtn.innerHTML = `<b>${t("nextUp")}</b><span>${when} · ${fmtTime(s.time)} · <strong>${esc(showName(s))}</strong> · ${esc(vName(s.venue))}</span>`;
 }
 setInterval(updateNext, 60000);
+setInterval(() => document.querySelectorAll(".card[data-id]").forEach(c => {
+  const s = screenings[+c.dataset.id], ph = phaseOf(s);
+  c.classList.toggle("past", ph === "past"); c.classList.toggle("now", ph === "now");
+  c.querySelector(".live-wrap")?.remove(); // re-drawn so the progress and minutes left stay current
+  if (ph === "now") c.querySelector(".poster").insertAdjacentHTML("beforeend", LIVE_TAG(s));
+}), 60000);
 nextBtn.addEventListener("click", () => openSheet(nextBtn));
 
 // share link: #list=17-1900-MoharKunja,…  (venue names without spaces or punctuation, so links survive venue reordering)
@@ -1022,8 +1066,9 @@ function cardHTML(s) {
       <p class="sub">${esc(f.dir)}<br>${esc([f.country, f.year && num(f.year), f.mins && t("mins", f.mins)].filter(Boolean).join(" · "))}</p>`;
   else if (s.kind === "package") body = `<h3>${t("pkgTitle")}</h3><p class="sub">${t("nFilms", s.films.length)} · ${t("mins", pkgMins(s))}</p>`;
   else body = `<h3>${esc(s.title)}</h3><p class="sub">${esc(secName(s.section))}</p>`;
-  return `<button class="card" data-id="${s.id}" style="--c:${tone(s.section)}">
-    <div class="poster">${posterHTML(s)}<span class="chip">${corner}</span></div>
+  const ph = phaseOf(s);
+  return `<button class="card${ph ? " " + ph : ""}" data-id="${s.id}" style="--c:${tone(s.section)}">
+    <div class="poster">${posterHTML(s)}<span class="chip">${corner}</span>${ph === "now" ? LIVE_TAG(s) : ""}</div>
     <div><span class="sec">${esc(secName(s.section))}</span>${body}
     ${state.mode !== "venue" ? `<p class="where">${ICON.pin}${esc(vName(s.venue))}</p>` : ""}${entryHTML(s)}</div>
   </button>`;
@@ -1040,7 +1085,7 @@ function groupHTML(g, list, conf) {
     (slots.get(slotKey(s)) || slots.set(slotKey(s), []).get(slotKey(s))).push(s);
   const label = k => state.mode !== "venue" ? `${fmtTime(k)}` : `${t("shortDate", k)}<small>${t("month")}</small>`;
   return `<section class="group"><h2 class="group-h">${esc(title)}</h2><p class="group-sub">${sub}${state.mode === "venue" ? mapLink(g, "map-btn") : ""}</p>
-    ${[...slots].map(([k, items]) => `<div class="slot"><div class="slot-label">${label(k)}${state.mode !== "venue" ? `<small>${t("nShows", items.length)}</small>` : ""}</div>
+    ${[...slots].map(([k, items]) => `<div class="slot" data-slot="${esc(k)}"><div class="slot-label">${label(k)}${state.mode !== "venue" ? `<small>${t("nShows", items.length)}</small>` : ""}</div>
       <div class="grid">${items.map(s => `<div class="cell">${cardHTML(s)}${addBtn(s)}${conf ? warnHTML(conf.get(keyOf(s))) + altHTML(s, conf.get(keyOf(s))) : ""}</div>`).join("")}</div></div>`).join("")}
   </section>`;
 }
@@ -1204,9 +1249,9 @@ function screeningsOfFilm(title) {
   return screenings.filter(s => filmsOf(s).some(f => f.title === title)).sort((a, b) => (a.day - b.day) || a.time.localeCompare(b.time));
 }
 function showsHTML(list, current) {
-  return `<div class="shows">${list.map(s => `<div class="show ${s.id === current.id ? "current" : ""}">
+  return `<div class="shows">${list.map(s => `<div class="show ${s.id === current.id ? "current" : ""} ${phaseOf(s)}">
     <b>${t("medDate", s.day)} · ${fmtTime(s.time)}</b>${s.id === current.id ? `<span class="tag">${t("thisShow")}</span>` : `<span></span>`}
-    <span class="v">${esc(vName(s.venue))}${s.kind === "package" ? t("inShorts") : ""} ${mapLink(s.venue)} ${entryHTML(s)}</span>${addBtn(s, "add row")}</div>`).join("")}</div>`;
+    <span class="v">${esc(vName(s.venue))}${s.kind === "package" ? t("inShorts") : ""} ${mapLink(s.venue)} ${entryHTML(s)}${phaseOf(s) === "now" ? `<span class="row-live">${t("liveNow")}</span>` : ""}</span>${addBtn(s, "add row")}</div>`).join("")}</div>`;
 }
 
 // full-size poster, falling back to the thumbnail if the original fails to load
@@ -1293,11 +1338,13 @@ addEventListener("keydown", e => {
 // ---------- hero ----------
 const featureFilms = [...new Map(screenings.filter(s => s.kind === "film" && KIFF[s.film.title] && s.film.mins >= 60).map(s => [s.film.title, s.film])).values()];
 const totalFilms = new Set(screenings.flatMap(s => filmsOf(s).map(f => f.title))).size;
-const picks = gsap.utils.shuffle(featureFilms.slice()).slice(0, 22);
+// festival days: the strip leads with today's shows that haven't started yet (India time), earliest first, each with its start time
+const istToday = (d => d.getUTCMonth() === 11 && d.getUTCFullYear() === 2026 ? d.getUTCDate() : 0)(new Date(Date.now() + 330 * 60000));
+const upNext = screenings.filter(s => s.day === istToday && s.kind === "film" && KIFF[s.film.title] && atIST(s) > Date.now()).sort((a, b) => atIST(a) - atIST(b)).slice(0, 22);
+const picks = [...upNext.map(s => ({ f: s.film, s })), ...gsap.utils.shuffle(featureFilms.filter(f => !upNext.some(s => s.film === f))).slice(0, Math.max(0, 12 - upNext.length)).map(f => ({ f }))];
 const marquee = $(".marquee-track");
-const drawMarquee = () => marquee.innerHTML = [...picks, ...picks].map((f, i) => i < picks.length
-  ? `<button data-film="${esc(f.title)}" aria-label="${esc(t("seeShows", f.title))}"><img src="${esc(img(KIFF[f.title].thumb, 256))}" data-o="${esc(KIFF[f.title].thumb)}" alt="${esc(altOf(f.title))}" loading="lazy" draggable="false" ${IMG_FALLBACK}></button>`
-  : `<button data-film="${esc(f.title)}" tabindex="-1" aria-hidden="true"><img src="${esc(img(KIFF[f.title].thumb, 256))}" data-o="${esc(KIFF[f.title].thumb)}" alt="${esc(altOf(f.title))}" loading="lazy" draggable="false" ${IMG_FALLBACK}></button>`).join(""); // second copy only makes the loop seamless
+const mqItem = ({ f, s }, copy) => `<button data-film="${esc(f.title)}" ${copy ? 'tabindex="-1" aria-hidden="true"' : `aria-label="${esc(t("seeShows", f.title) + (s ? " · " + t("today") + " " + fmtTime(s.time) : ""))}"`}><img src="${esc(img(KIFF[f.title].thumb, 256))}" data-o="${esc(KIFF[f.title].thumb)}" alt="${esc(altOf(f.title))}" loading="lazy" draggable="false" ${IMG_FALLBACK}>${s ? `<span class="mq-time" aria-hidden="true">${t("today")} · ${fmtTime(s.time)}</span>` : ""}</button>`;
+const drawMarquee = () => marquee.innerHTML = [...picks.map(p => mqItem(p)), ...picks.map(p => mqItem(p, true))].join("");
 drawMarquee();
 // Suggestions and error reports go to a Google Form; its pre-filled link has __FILM__ where the film name goes. Empty = buttons hidden.
 const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSchfpqaGWaWK9xeOmChCOEueQdXF6jy3S7LXf2L9IJjUHUBiA/viewform?usp=pp_url&entry.791623975=__FILM__";
