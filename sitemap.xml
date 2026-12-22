@@ -6,4 +6,6 @@
     <changefreq>daily</changefreq>
   </url>
   <url><loc>https://kiffguide.vercel.app/today.html</loc></url>
+  <url><loc>https://kiffguide.vercel.app/piff.html</loc></url>
+  <url><loc>https://kiffguide.vercel.app/biffes.html</loc></url>
 </urlset>
