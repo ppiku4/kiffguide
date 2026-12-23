@@ -1,6 +1,6 @@
 # KIFF 32 Schedule — full text
 
-> Unofficial guide to the 32nd Kolkata International Film Festival (KIFF), 16–23 December 2026, Kolkata, India. 283 screenings, 180 films, 15 venues. Data from the official website https://www.kiff.in/schedule, last fetched 2026-12-23 05:58 UTC. Interactive version: https://kiffguide.vercel.app/
+> Unofficial guide to the 32nd Kolkata International Film Festival (KIFF), 16–23 December 2026, Kolkata, India. 285 screenings, 180 films, 15 venues. Data from the official website https://www.kiff.in/schedule, last fetched 2026-12-23 13:44 UTC. Interactive version: https://kiffguide.vercel.app/
 
 ## Venues
 
@@ -327,7 +327,9 @@
 - 6:30 PM · Nazrul Tirtha I · Geister (“Ghost Song”, dir. Fatih Akin, Germany, 2026, 105 min)
 - 6:30 PM · Rabindra Okakura Bhavan · Soudain (“All of a Sudden”, dir. Ryusuke Hamaguchi, France, 2026, 196 min)
 - 7:00 PM · Mohar Kunja · Diksha (“The Initiation”, dir. Arun Kaul, India, 1991, 112 min)
+- 7:00 PM · Nandan-I · Angh (dir. Theja Rio, India, 2026, 103 min)
 - 7:00 PM · Radha Studio · Midday Meal (dir. Majid Majidi, Iran, 2026, 133 min)
+- 7:15 PM · Nandan-II · Kaati Ri Raati (“Hunter's Moon”, dir. Ridham Janve, India, 2026, 99 min)
 
 ## Films A–Z
 
@@ -446,6 +448,7 @@ Rural Ireland, 1981. A quiet, neglected nine-year-old girl is sent away from her
 - Screening: Thursday 17 December, 11:30 AM, Nandan-I
 - Screening: Saturday 19 December, 4:00 PM, New Empire
 - Screening: Wednesday 23 December, 11:00 AM, Nazrul Tirtha I
+- Screening: Wednesday 23 December, 7:00 PM, Nandan-I
 
 Set in the remote jungles of Nagaland in the early 1960s, ANGH follows an ageing Konyak village chief and his son as they hold on to an ancestral faith and way of life while the world around them changes. Their isolation is challenged by the arrival of a Christian missionary, bringing the pressures of cultural transformation into the family’s intimate world. Rooted in Konyak language and community, the film explores tradition, faith, family, memory, belonging and the difficult passage between generations. The feature expands on Theja Rio’s earlier short film of the same name. The feature was shot on 16mm film, a visual choice that gives the images a tactile, archival quality suited to the period and the memory of a world undergoing profound change.
 
@@ -979,6 +982,7 @@ Young Julián spends the summer with his Dominican grandmother in Brooklyn. As h
 - “Hunter's Moon”, dir. Ridham Janve, India, 2026, 99 min
 - Screening: Friday 18 December, 1:00 PM, Nazrul Tirtha II
 - Screening: Sunday 20 December, 4:45 PM, Nandan-II
+- Screening: Wednesday 23 December, 7:15 PM, Nandan-II
 
 Concluding a successful season in the Upper Dhauladhar Mountains, a hunter stores his meat in a cave and heads home with his first load. There, his wife is upset over his absence and its toll on their disabled daughter. Promising a swift return, he sets out to retrieve the rest of his catch and leave the forest for the season. To his shock, he finds the cave empty and the meat stolen. Fuelled by survival instincts, he begins a desperate search through treacherous terrain, discovering his rival is just as cunning. Battling harsh conditions, the hunt becomes a brutal test of strength and resolve, where humans act no differently than animals. This allegorical tale of conflicting morals and twisted values reveals the raw, primal nature of man in the wild.
 
